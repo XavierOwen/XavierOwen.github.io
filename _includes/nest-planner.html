@@ -16,6 +16,7 @@
       <p class="nest__eyebrow">本地加密记录</p>
       <h2 id="gate-title">从你们的时间点开始</h2>
       <p id="gate-hint">家庭口令至少8个字符，可以用一句好记的长句。口令不会上传，也无法重置；请另存加密备份。</p>
+      <p class="nest__small"><a href="#fertility-basics-title">先读备孕常识：体位、易孕期与同房频率 ↓</a></p>
       <form id="nest-unlock-form" class="nest__form" hidden>
         <label class="nest__field">家庭口令<input id="nest-password" type="password" autocomplete="current-password" required minlength="8"></label>
         <label class="nest__field" id="nest-confirm-wrap" hidden>再次输入口令<input id="nest-confirm" type="password" autocomplete="new-password" minlength="8"></label>
@@ -33,6 +34,20 @@
       <p>演示假设预产期为 2027 年 7 月 1 日，仅说明日期如何落在清单上，不会保存也不代表你们的日期。</p>
       <ol><li>孕早期：联系产科，核对用药与补充剂。</li><li>孕 20 周附近：了解结构超声安排。</li><li>孕 28 周：确认分娩地点、通勤与待产协作。</li><li>宝宝出生后：儿科随访、喂养与安全睡眠。</li></ol>
     </details>
+    <section class="nest__fertility" aria-labelledby="fertility-basics-title">
+      <p class="nest__eyebrow">不用解锁，先了解自然受孕</p>
+      <h2 id="fertility-basics-title">备孕生理常识</h2>
+      <p class="nest__small">以下针对以阴道性交尝试自然受孕的情况。点开各题查看说明和依据。资料核对：{{ plan.fertility_basics.reviewed }}。</p>
+      {% for item in plan.fertility_basics.items %}
+      <details class="nest__fertility-topic">
+        <summary><span>{{ forloop.index }} · {{ item.question }}</span><strong>{{ item.answer }}</strong></summary>
+        <div class="nest__fertility-detail">
+          {% for paragraph in item.detail %}<p>{{ paragraph }}</p>{% endfor %}
+          <p class="nest__small">依据：{% for source_id in item.sources %}{% assign source = plan.sources[source_id] %}<a href="{{ source.url }}" rel="noreferrer">{{ source.title }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+        </div>
+      </details>
+      {% endfor %}
+    </section>
   </section>
 
   <div class="nest__workspace" id="nest-workspace" hidden>

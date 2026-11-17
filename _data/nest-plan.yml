@@ -1,5 +1,27 @@
 reviewed: '2026-11-02'
 intro: 从备孕到出生后六周，把就医、生活准备和家人分工放在同一条时间线上。孕周由末次月经第一天起算；用预产期时倒推280天。推算日期只帮助安排，医院更正的孕周和医嘱优先。
+fertility_basics:
+  reviewed: '2026-11-17'
+  items:
+    - question: 哪一种性交体位最容易怀孕？
+      answer: 目前没有证据表明某一种体位能提高自然受孕率。
+      detail:
+        - ASRM没有推荐一种“最高受孕率体位”；可以按双方的舒适度和意愿选择。没有证据支持某种体位更优，也不等于所有体位都已被逐一证明完全相同。
+        - 性交后刻意平躺、抬腿或垫高骨盆，没有已证实的助孕收益；不必把这些做法当成备孕步骤。
+      sources: [natural-fertility]
+    - question: 月经周期中，哪几天怀孕机会更高？
+      answer: 易孕期是排卵前5天到排卵当天，通常排卵前1–2天机会更高。
+      detail:
+        - 月经第一天记为周期第1天，一个周期算到下次月经开始。排卵是卵巢释放卵子；精子在女性生殖道内可存活3–5天，卵子排出后通常存活12–24小时，因此在排卵前同房也可能受孕。
+        - 排卵通常在下次月经来潮前约两周，但个人和不同月份都可能变化。不能把“月经开始后第14天”当成每个人固定的排卵日，月经App的预报也只是估算。
+        - 仅作示例：若某次周期确实在第14天排卵，易孕期约为第9–14天。实际日期可能提前或推后，这个示例不能用来判断“安全期”或避孕。
+      sources: [natural-fertility, menstrual-cycle, trying-to-conceive]
+    - question: 备孕时多久同房一次？
+      answer: 易孕期每1–2天一次；不想追踪排卵时，可在整个周期每2–3天一次。
+      detail:
+        - ASRM建议易孕期每1–2天同房，有助于覆盖受孕机会较高的几天；频率也要适合双方，不需要为了“攒精子”刻意长时间禁欲。
+        - 如果不想估排卵日，可参照NHS的日常安排，每2–3天有一次不避孕的阴道性交。重点是规律覆盖，不必只押某一个“最准的日子”，也不保证某次或某个周期一定怀孕。
+      sources: [natural-fertility, trying-to-conceive]
 sections:
   - id: before
     number: '00'
@@ -928,6 +950,14 @@ nutrition_reference:
     lactation: 550
     source: choline
 sources:
+  menstrual-cycle:
+    title: HHS／OWH · 月经周期、排卵与精卵存活
+    url: https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle
+    kind: 官方
+  trying-to-conceive:
+    title: NHS · 自然备孕的时间与同房频率
+    url: https://www.nhs.uk/pregnancy/trying-for-a-baby/trying-to-get-pregnant/
+    kind: 官方
   food-thermometer:
     title: FoodSafety.gov · 食物内部安全温度
     url: https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures
@@ -1081,7 +1111,7 @@ sources:
     url: https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm
     kind: 官方
   natural-fertility:
-    title: ASRM · 自然受孕、同房频率与排卵试纸
+    title: ASRM · 自然受孕、体位与同房频率（2022）
     url: https://www.asrm.org/practice-guidance/practice-committee-documents/optimizing-natural-fertility-a-committee-opinion-2021/
     kind: 官方
   fertility-evaluation:

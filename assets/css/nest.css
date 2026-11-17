@@ -23,6 +23,13 @@ body.nest-page { margin: 0; background: var(--nest-paper); color: var(--nest-ink
 .nest__preview summary, .nest__sources summary, .nest__backup summary { cursor: pointer; font-weight: 600; }
 .nest__preview p { margin: .75rem 0; }
 .nest__preview ol { margin-bottom: 0; padding-left: 1.25rem; }
+.nest__fertility { grid-column: 1 / -1; padding-top: 1.5rem; border-top: 1px solid var(--nest-line); }
+.nest__fertility > .nest__small { margin: .6rem 0 1rem; }
+.nest__fertility-topic { padding: 1rem 0; border-top: 1px solid var(--nest-line); }
+.nest__fertility-topic summary { cursor: pointer; color: var(--nest-muted); font-size: .9rem; }
+.nest__fertility-topic summary strong { display: block; margin: .35rem 0 0; color: var(--nest-ink); font-size: 1rem; font-weight: 600; }
+.nest__fertility-detail { max-width: 68ch; margin-top: .75rem; color: #333832; font-size: .9rem; }
+.nest__fertility-detail p { margin: 0 0 .65rem; }
 .nest__gate-actions, .nest__backup-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 .nest__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: end; }
 .nest__form[hidden], [hidden] { display: none !important; }
