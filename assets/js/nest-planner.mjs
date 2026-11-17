@@ -4,6 +4,7 @@ const STORAGE_KEY = "marchen-nest-v1";
 const plan = JSON.parse(document.querySelector("#nest-plan-data").textContent);
 const byId = id => document.getElementById(id);
 const gate = byId("nest-gate"), workspace = byId("nest-workspace");
+const timeline = byId("nest-timeline"), timelineTitle = byId("timeline-title");
 const gateStatus = byId("nest-gate-status"), saveStatus = byId("nest-save-status"), logStatus = byId("nest-log-status");
 let state = null, key = null, salt = null, lastEnvelope = null, pending = Promise.resolve(), saving = 0, dirty = false, conflicted = false, createMode = false;
 let storageUnavailable = false;
@@ -55,9 +56,10 @@ function configureGate() {
   byId("nest-restore-gate").parentElement.hidden = storageUnavailable;
   byId("nest-unlock-form").hidden = !stored && !createMode;
   byId("nest-confirm-wrap").hidden = !createMode;
+  byId("gate-hint").hidden = !createMode;
   byId("nest-unlock").textContent = createMode ? "建立并保存" : "解锁记录";
-  byId("gate-title").textContent = stored ? "解锁本机记录" : createMode ? "设置家庭口令" : "从你们的时间点开始";
-  if (!stored && !createMode && !storageUnavailable) status(gateStatus, "没有本机记录。首次使用请建立家庭口令，也可以恢复加密备份。");
+  byId("gate-title").textContent = stored ? "解锁本机记录" : createMode ? "设置家庭口令" : "本机记录";
+  if (!stored && !storageUnavailable) status(gateStatus, "");
 }
 function taskRecord(id) {
   return state.tasks[id] ||= { done: false, progress: 0, note: "" };
@@ -83,23 +85,30 @@ function isCurrentSection(section, today) {
   return false;
 }
 function resolvedDate(section, task, today) {
-  if (section.anchor === "preconception") return "备孕准备 · 按计划安排";
+  if (section.anchor === "preconception") return "";
   const start = Number.isInteger(task.start) ? task.start : section.start;
   const end = Number.isInteger(task.end) ? task.end : section.end;
   let origin = "";
   if (section.anchor === "now") origin = today;
   if (section.anchor === "pregnancy") origin = pregnancyStart(state.profile);
   if (section.anchor === "birth") origin = state.profile.birthDate;
-  if (!origin || !Number.isFinite(start) || !Number.isFinite(end)) return "日期待填写";
+  if (!origin || !Number.isFinite(start) || !Number.isFinite(end)) return "";
   const from = addDays(origin, start);
   const to = addDays(origin, end);
   if (from === to) return from;
   return `${from} — ${to}`;
 }
 function renderTasks() {
-  const selectedStage = byId("nest-phase").value, stage = selectedStage === "current" ? state.profile.stage : selectedStage, category = byId("nest-category").value, hideDone = byId("nest-hide-done").checked;
+  const shopping = timeline.dataset.view === "shopping";
+  const selectedStage = shopping ? "all" : byId("nest-phase").value;
+  const stage = selectedStage === "current" ? state.profile.stage : selectedStage;
+  const category = shopping ? "采购" : byId("nest-category").value, hideDone = byId("nest-hide-done").checked;
+  timelineTitle.textContent = shopping ? "采购清单" : "行动清单";
+  for (const button of timeline.querySelectorAll("[aria-pressed][data-nest-view]")) button.setAttribute("aria-pressed", String(button.dataset.nestView === (shopping ? "shopping" : "action")));
+  byId("nest-shopping-note").hidden = !shopping;
+  byId("nest-list-return").hidden = !shopping;
   const today = todayChicago(), output = [], hasPregnancyDate = Boolean(pregnancyStart(state.profile));
-  byId("nest-current-hint").textContent = selectedStage === "current" && stage === "pregnancy" && !hasPregnancyDate ? "当前阶段：孕期。填写经医疗团队核对的预产期或末次月经第一天后，显示孕周窗口；日期未填时仍列出全部孕期任务。" : selectedStage === "current" && stage === "newborn" && !state.profile.birthDate ? "当前阶段：新生儿/产后。填写出生日期后显示宝宝日龄窗口。" : "";
+  byId("nest-current-hint").textContent = selectedStage === "current" && stage === "pregnancy" && !hasPregnancyDate ? "填写预产期或末次月经第一天后，清单会显示具体日期。" : selectedStage === "current" && stage === "newborn" && !state.profile.birthDate ? "填写出生日期后，清单会显示具体日期。" : "";
   for (const section of plan.sections || []) {
     const currentAnchors = stage === "newborn" ? ["birth"] : [stage];
     if (selectedStage !== "all" && !(selectedStage === "current" ? currentAnchors.includes(section.anchor) : section.anchor === stage)) continue;
@@ -111,16 +120,16 @@ function renderTasks() {
       const due = resolvedDate(section, task, today);
       const dateEnd = due.split(" — ").at(-1);
       const past = /^\d{4}-\d{2}-\d{2}$/.test(dateEnd) && dateEnd < today && !saved.done;
-      const pastLabel = task.category === "就医" ? "与医生核对是否仍需处理" : "尚未完成 · 按需补做";
+      const pastLabel = task.category === "就医" ? "问医生是否还需安排" : "已过建议日期";
       const detail = (task.detail || []).map(item => `<li>${escapeHtml(item)}</li>`).join("");
       const rsvWindow = task.id === "rsv-choice" ? rsvSeasonWindow(state.profile) : null;
       const seasonalNote = rsvWindow ? `<p class="nest__season-note">${rsvWindow.from ? `按填写日期估算，孕周与9–1月重叠的咨询窗口：${rsvWindow.from} — ${rsvWindow.to}。` : "按填写日期估算，孕32–36周6天不在9–1月季节窗口内。请与团队讨论宝宝出生后的预防方案，不自行安排母体RSV接种。"}</p>` : "";
       const sources = (task.sources || []).map(id => plan.sources?.[id] ? `<a href="${escapeHtml(plan.sources[id].url)}" rel="noreferrer">${escapeHtml(plan.sources[id].title)}</a>` : "").filter(Boolean).join(" · ");
       tasks.push(`<article class="nest__task${saved.done ? " nest__task--done" : ""}" data-task="${escapeHtml(task.id)}">
-        <div class="nest__task-top"><input class="nest__task-check" type="checkbox" data-task-done="${escapeHtml(task.id)}" aria-label="完成：${escapeHtml(task.title)}"${saved.done ? " checked" : ""}><div><h4 class="nest__task-title">${escapeHtml(task.title)}</h4><p class="nest__task-meta"><span class="nest__task-date" data-past="${past}">${escapeHtml(due)}${past ? ` · ${pastLabel}` : ""}</span><span>${escapeHtml(task.when)}</span>${sources ? `<span>${sources}</span>` : ""}</p></div><span class="nest__tag">${escapeHtml([task.who, task.category].filter(Boolean).join(" · "))}</span></div>
+        <div class="nest__task-top"><input class="nest__task-check" type="checkbox" data-task-done="${escapeHtml(task.id)}" aria-label="完成：${escapeHtml(task.title)}"${saved.done ? " checked" : ""}><div><h4 class="nest__task-title">${escapeHtml(task.title)}</h4><p class="nest__task-meta">${due ? `<span class="nest__task-date" data-past="${past}">${escapeHtml(due)}${past ? ` · ${pastLabel}` : ""}</span>` : ""}<span>${escapeHtml(task.when)}</span>${sources ? `<span>${sources}</span>` : ""}</p></div><span class="nest__tag">${escapeHtml([task.who, task.category].filter(Boolean).join(" · "))}</span></div>
         ${detail ? `<ul class="nest__task-detail">${detail}</ul>` : ""}${seasonalNote}
-        ${task.control === "progress" ? `<label class="nest__progress"><span>准备进度（非医学数值）</span><input data-task-progress="${escapeHtml(task.id)}" type="range" min="0" max="100" step="1" value="${saved.progress}" aria-label="${escapeHtml(task.title)}准备进度"><output>${saved.progress}%</output></label>` : ""}
-        <details class="nest__task-note"><summary>添加家庭备注</summary><textarea data-task-note="${escapeHtml(task.id)}" maxlength="2000" aria-label="${escapeHtml(task.title)}家庭备注">${escapeHtml(saved.note)}</textarea></details>
+        ${task.control === "progress" ? `<label class="nest__progress"><span>准备进度</span><input data-task-progress="${escapeHtml(task.id)}" type="range" min="0" max="100" step="1" value="${saved.progress}" aria-label="${escapeHtml(task.title)}准备进度"><output>${saved.progress}%</output></label>` : ""}
+        <details class="nest__task-note"><summary>备注</summary><textarea data-task-note="${escapeHtml(task.id)}" maxlength="2000" aria-label="${escapeHtml(task.title)}的备注">${escapeHtml(saved.note)}</textarea></details>
       </article>`);
     }
     if (tasks.length) output.push(`<details class="nest__period" data-current="${isCurrentSection(section, today)}"${category === "采购" || isCurrentSection(section, today) ? " open" : ""}><summary><span class="nest__period-number">${escapeHtml(section.number)}</span><h3>${escapeHtml(section.title)}</h3><span class="nest__period-subtitle">${escapeHtml(section.subtitle)}</span></summary><div class="nest__period-body">${tasks.join("")}</div></details>`);
@@ -134,12 +143,12 @@ function renderProfile() {
   document.querySelectorAll('input[name="nest-date-type"]').forEach(input => { input.checked = input.value === state.profile.dateType; });
   const pregnant = state.profile.stage === "pregnancy";
   byId("nest-anchor-wrap").hidden = !pregnant;
+  byId("nest-pregnancy-hint").hidden = !pregnant;
   byId("nest-birth-wrap").hidden = state.profile.stage !== "newborn";
   document.querySelector(".nest__date-type").hidden = !pregnant;
   byId("nest-anchor-wrap").firstChild.textContent = state.profile.dateType === "lmp" ? "末次月经第一天" : "预产期";
   const today = todayChicago();
-  const phaseName = { preconception: "从零准备／备孕", pregnancy: "孕期", newborn: "新生儿/产后" }[state.profile.stage];
-  byId("nest-stage-status").textContent = `当前阶段：${phaseName} · ${stageStatus(state.profile, today).label} · 芝加哥日期 ${today}`;
+  byId("nest-stage-status").textContent = `${stageStatus(state.profile, today).label} · 芝加哥 ${today}`;
   renderTasks();
 }
 function logForDate(date) { return state.logs.find(log => log.date === date); }
@@ -164,9 +173,9 @@ function previewSupplement() {
   const settings = supplementFromForm(), result = byId("supplement-result");
   try {
     const amount = supplementDailyAmount(settings);
-    if (amount === null) { status(result, settings.confirmed ? "请填写补充物名称、所选对象的换算体重及每公斤每日系数。" : "未确认完整的医护方案时，仅保存设置，不计算用量。"); return; }
+    if (amount === null) { status(result, settings.confirmed ? "请填齐补剂名称、体重和每公斤每日用量。" : "可单独保存体重。确认医护方案后才会显示换算结果。"); return; }
     const formatted = new Intl.NumberFormat("zh-CN", { maximumSignificantDigits: 10 }).format(amount);
-    status(result, `${settings.person === "female" ? "女方" : "男方"} · ${settings.substance}：${settings[`${settings.person}Weight`]} kg × ${settings.coefficient} ${settings.unit}／kg／日 ≈ ${formatted} ${settings.unit}／日。仅为所填系数的数学结果。`);
+    status(result, `${settings.person === "female" ? "女方" : "男方"} · ${settings.substance}：${settings[`${settings.person}Weight`]} kg × ${settings.coefficient} ${settings.unit}／kg／日 ≈ ${formatted} ${settings.unit}／日。`);
   } catch (error) { status(result, error.message, true); }
 }
 function fillSupplementForm() {
@@ -184,6 +193,7 @@ function showWorkspace() {
   setWorkspaceBusy(false);
   gate.hidden = true;
   workspace.hidden = false;
+  timeline.dataset.view = "action";
   byId("nest-phase").value = "current";
   byId("log-date").value = todayChicago();
   renderProfile();
@@ -308,13 +318,21 @@ document.querySelectorAll('input[name="nest-date-type"]').forEach(input => input
   if (selected) updateProfile("dateType", selected.value);
 }));
 for (const id of ["nest-phase", "nest-category", "nest-hide-done"]) byId(id).addEventListener("change", renderTasks);
-byId("nest-shopping").addEventListener("click", () => {
-  byId("nest-phase").value = "all";
-  byId("nest-category").value = "采购";
-  byId("nest-hide-done").checked = false;
-  renderTasks();
-  byId("nest-current-hint").textContent = "采购总览：已展开全部阶段。先完成备孕项，孕晚期用品现在先了解；份数是家庭起步建议，可按实际需要调整。已有可用品也可以勾选为已准备。";
+workspace.addEventListener("click", event => {
+  const button = event.target.closest("button[data-nest-view]");
+  if (!button || !state) return;
+  if (timeline.dataset.view !== button.dataset.nestView) {
+    timeline.dataset.view = button.dataset.nestView;
+    renderTasks();
+  }
+  if (button.hasAttribute("data-nest-jump")) {
+    timelineTitle.focus({ preventScroll: true });
+    timelineTitle.scrollIntoView();
+  }
 });
+for (const id of ["local-title", "backup-title"]) {
+  workspace.querySelector(`a[href="#${id}"]`).addEventListener("click", () => { byId(id).parentElement.open = true; });
+}
 
 byId("nest-tasks").addEventListener("change", event => {
   if (!state || !key || conflicted) return;
@@ -393,7 +411,7 @@ byId("nest-supplement-form").addEventListener("input", event => {
   if (["supplement-person", "supplement-substance", "supplement-unit"].includes(event.target.id)) byId("supplement-coefficient").value = "";
   if (["supplement-person", "supplement-substance", "supplement-unit", "supplement-coefficient"].includes(event.target.id)) byId("supplement-confirmed").checked = false;
   previewSupplement();
-  status(byId("nest-supplement-status"), "有修改，请点“保存体重与换算设置”。");
+  status(byId("nest-supplement-status"), "尚未保存");
 });
 byId("nest-supplement-form").addEventListener("submit", event => {
   event.preventDefault();

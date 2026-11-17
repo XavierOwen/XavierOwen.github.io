@@ -6,17 +6,14 @@
     <p class="nest__eyebrow">Märchen · 家庭时间线</p>
     <h1>{{ page.title }}</h1>
     <div class="nest__intro">{{ include.intro }}</div>
-    {% assign intro_parts = plan.intro | split: '。' %}
-    <p class="nest__small">{{ intro_parts[1] }}。{{ intro_parts[2] }}。</p>
-    <p class="nest__privacy"><strong>先说明记录存在哪里：</strong>攻略文字是公开网页；日期、清单进度和量测记录会用家庭口令加密，保存在此浏览器。网站无法替你恢复口令；换浏览器前请导出加密备份。</p>
+    <p class="nest__privacy"><strong>关于本机记录的说明</strong>：记录用家庭口令加密，只保存在当前浏览器。口令无法重置。换设备、换浏览器或清除网站数据前，请导出加密备份。</p>
   </header>
 
   <section class="nest__gate" id="nest-gate" aria-labelledby="gate-title">
     <div class="nest__gate-copy">
-      <p class="nest__eyebrow">本地加密记录</p>
-      <h2 id="gate-title">从你们的时间点开始</h2>
-      <p id="gate-hint">家庭口令至少8个字符，可以用一句好记的长句。口令不会上传，也无法重置；请另存加密备份。</p>
-      <p class="nest__small"><a href="#fertility-basics-title">先读备孕常识：体位、易孕期与同房频率 ↓</a></p>
+      <h2 id="gate-title">本机记录</h2>
+      <p id="gate-hint" hidden>家庭口令至少8个字符，可以用一句好记的话。</p>
+      <p class="nest__small"><a href="#fertility-basics-title">备孕生理常识 ↓</a></p>
       <form id="nest-unlock-form" class="nest__form" hidden>
         <label class="nest__field">家庭口令<input id="nest-password" type="password" autocomplete="current-password" required minlength="8"></label>
         <label class="nest__field" id="nest-confirm-wrap" hidden>再次输入口令<input id="nest-confirm" type="password" autocomplete="new-password" minlength="8"></label>
@@ -30,14 +27,12 @@
       <p class="nest__status" id="nest-gate-status" role="status" aria-live="polite"></p>
     </div>
     <details class="nest__preview">
-      <summary>先看一个只读示例</summary>
-      <p>演示假设预产期为 2027 年 7 月 1 日，仅说明日期如何落在清单上，不会保存也不代表你们的日期。</p>
-      <ol><li>孕早期：联系产科，核对用药与补充剂。</li><li>孕 20 周附近：了解结构超声安排。</li><li>孕 28 周：确认分娩地点、通勤与待产协作。</li><li>宝宝出生后：儿科随访、喂养与安全睡眠。</li></ol>
+      <summary>时间线示例</summary>
+      <ol><li>孕早期：联系产科，核对用药和补剂。</li><li>孕 20 周左右：确认结构超声的安排。</li><li>孕 28 周起：确认分娩地点，准备待产用品。</li><li>宝宝出生后：约儿科复诊，开始记录喂养。</li></ol>
     </details>
     <section class="nest__fertility" aria-labelledby="fertility-basics-title">
-      <p class="nest__eyebrow">不用解锁，先了解自然受孕</p>
       <h2 id="fertility-basics-title">备孕生理常识</h2>
-      <p class="nest__small">以下针对以阴道性交尝试自然受孕的情况。点开各题查看说明和依据。资料核对：{{ plan.fertility_basics.reviewed }}。</p>
+      <p class="nest__small">适用于通过阴道性交备孕。资料核对：{{ plan.fertility_basics.reviewed }}。</p>
       {% for item in plan.fertility_basics.items %}
       <details class="nest__fertility-topic">
         <summary><span>{{ forloop.index }} · {{ item.question }}</span><strong>{{ item.answer }}</strong></summary>
@@ -52,7 +47,7 @@
 
   <div class="nest__workspace" id="nest-workspace" hidden>
     <section class="nest__profile" aria-labelledby="profile-title">
-      <div class="nest__section-head"><div><p class="nest__eyebrow">你们的起点</p><h2 id="profile-title">时间线设置</h2></div><button type="button" class="nest__button nest__button--quiet" id="nest-lock">锁定记录</button></div>
+      <div class="nest__section-head"><h2 id="profile-title">时间线设置</h2><button type="button" class="nest__button nest__button--quiet" id="nest-lock">锁定记录</button></div>
       <div class="nest__profile-grid">
         <label class="nest__field">当前阶段<select id="nest-stage"><option value="preconception">从零准备／备孕</option><option value="pregnancy">已怀孕</option><option value="newborn">宝宝已出生</option></select></label>
         <fieldset class="nest__field nest__date-type"><legend>孕期日期依据</legend><label><input type="radio" name="nest-date-type" value="due"> 预产期</label><label><input type="radio" name="nest-date-type" value="lmp"> 末次月经第一天</label></fieldset>
@@ -60,30 +55,38 @@
         <label class="nest__field" id="nest-birth-wrap">宝宝出生日期<input type="date" id="nest-birth-date"></label>
       </div>
       <p class="nest__stage-status" id="nest-stage-status" aria-live="polite"></p>
-      <p class="nest__small">预产期按 40 周倒推估算；孕周和清单日期只是提醒，请以产科医生确认的日期为准。</p>
+      <p class="nest__small" id="nest-pregnancy-hint" hidden>孕周从末次月经第一天算起，也可从预产期倒推40周。孕周以产科确认的日期为准。</p>
     </section>
 
-    <nav class="nest__quick-nav" aria-label="手记导航"><a href="#timeline-title">行动清单</a><a href="#log-title">健康记录</a><a href="#supplement-title">营养与换算</a><a href="#local-title">芝加哥资源</a><a href="#backup-title">加密备份</a></nav>
+    <nav class="nest__quick-nav" aria-label="手记导航">
+      <span class="nest__nav-lists" role="group" aria-label="清单"><button type="button" data-nest-view="action" data-nest-jump>行动清单</button><button type="button" data-nest-view="shopping" data-nest-jump>采购清单</button></span>
+      <a href="#log-title">健康记录</a><a href="#supplement-title">营养与换算</a><a href="#local-title">芝加哥资源</a><a href="#backup-title">加密备份</a>
+    </nav>
     <aside class="nest__safety" aria-labelledby="safety-title">
       <details><summary id="safety-title">需要立即求助的情况</summary>
         <ul>{% for item in plan.safety %}<li><strong>{{ item.title }}</strong>：{{ item.detail }} <a href="{{ item.url }}" rel="noreferrer">查看来源</a></li>{% endfor %}</ul>
       </details>
-      <p>严重不适及时求助，危急情况拨911。三个月及以下宝宝直肠温度达到38°C，立即联系儿科。</p>
+      <p>危急情况拨911。三个月及以下的宝宝直肠温度达到38°C，立即联系儿科。</p>
     </aside>
 
-    <section class="nest__timeline" aria-labelledby="timeline-title">
-      <div class="nest__section-head"><div><p class="nest__eyebrow">从备孕到出生后六周</p><h2 id="timeline-title">家庭行动清单</h2></div><p class="nest__reviewed">资料核对：{{ plan.reviewed }}</p></div>
-      <div class="nest__shopping-entry"><p><strong>先买什么？</strong>从女方叶酸、验孕棒和家中常备品开始。采购总览按阶段列出以后要备的用品，写明起步量和用途；已有的可复用，不用现在全买。</p><button type="button" class="nest__button" id="nest-shopping">打开全部采购清单</button></div>
+    <section class="nest__timeline" id="nest-timeline" aria-labelledby="timeline-title">
+      <div class="nest__section-head"><h2 id="timeline-title" tabindex="-1">行动清单</h2><p class="nest__reviewed">资料核对：{{ plan.reviewed }}</p></div>
+      <div class="nest__list-views" role="group" aria-label="切换清单">
+        <button type="button" class="nest__button" data-nest-view="action" aria-pressed="true" aria-controls="nest-tasks">行动清单</button>
+        <button type="button" class="nest__button" data-nest-view="shopping" aria-pressed="false" aria-controls="nest-tasks">采购清单</button>
+      </div>
+      <p class="nest__shopping-note nest__small" id="nest-shopping-note" hidden>按阶段列出用品。数量可按需调整，已有的可复用。</p>
       <div class="nest__filters"><label class="nest__field">显示阶段<select id="nest-phase"><option value="current">当前阶段</option><option value="all">全部阶段</option><option value="preconception">备孕</option><option value="pregnancy">孕期</option><option value="birth">新生儿/分娩/产后</option></select></label><label class="nest__field">任务类别<select id="nest-category"><option value="all">全部类别</option><option>就医</option><option>饮食</option><option>家中</option><option>采购</option><option>协作</option><option>宝宝</option></select></label><label class="nest__check-filter"><input type="checkbox" id="nest-hide-done"> 隐藏已完成</label></div>
       <p class="nest__current-hint" id="nest-current-hint" role="status" aria-live="polite"></p>
       <p class="nest__save-status" id="nest-save-status" role="status" aria-live="polite"></p>
       <div id="nest-tasks" class="nest__sections"></div>
+      <button type="button" class="nest__button nest__list-return" id="nest-list-return" data-nest-view="action" data-nest-jump hidden>返回行动清单</button>
     </section>
 
     <section class="nest__log" aria-labelledby="log-title">
-      <div class="nest__section-head"><div><p class="nest__eyebrow">按医护安排填写，不做诊断</p><h2 id="log-title">按需健康记录</h2></div></div>
-      <p>备孕不要求每天测血压或体温；先确认家测需求，再按备孕采购项准备设备。数值都可留空，同一天再次保存会更新当天记录。</p>
-      <p>体重和血压记女方，宝宝体温、喂养和尿布在出生后使用。男方结果、同日多次血压的时间与原始读数可写备注；监测频率和联络阈值请医疗团队确认。</p>
+      <div class="nest__section-head"><h2 id="log-title">健康记录</h2></div>
+      <p>数值可留空。同一天再次保存会更新当天的记录；男方读数或同一天的多次血压测量可写在备注里。</p>
+      <p>是否需要家测、多久测一次、什么读数需要联系诊所，请问医疗团队。</p>
       <form id="nest-log-form" class="nest__log-grid">
         <label class="nest__field">日期<input type="date" id="log-date" required></label>
         <label class="nest__field">孕产妇体重（kg）<input inputmode="decimal" type="number" min="0" step="0.1" id="log-weight"></label>
@@ -100,58 +103,57 @@
     </section>
 
     <section class="nest__supplement" aria-labelledby="supplement-title">
-      <div class="nest__section-head"><div><p class="nest__eyebrow">先分清总摄入量与额外补充量</p><h2 id="supplement-title">营养参考与体重换算</h2></div></div>
-      <p>叶酸、铁、碘、维D、B12和胆碱的一般参考量不按体重等比例增加。体重变化不会自动改变下表；是否另加补剂，还要核对饮食、现有产品、病史和化验。</p>
+      <div class="nest__section-head"><h2 id="supplement-title">营养参考与体重换算</h2></div>
+      <p>下表的营养参考量不按体重换算。是否补充、补多少，要结合饮食、正在用的补剂、病史和化验结果。</p>
       <details class="nest__nutrient-reference">
-        <summary>查看常见营养参考 · 19–50岁</summary>
-        <p id="nutrient-reference-hint">以下是健康19–50岁人群<strong>食物、强化食品和补充剂合计</strong>的每日参考，不是应另外吃下的补剂量。备孕尚未怀孕时看非孕栏；哺乳栏按实际哺乳情况选择。其他年龄和特殊病况需另查。</p>
+        <summary>每日营养参考量（19–50岁）</summary>
+        <p id="nutrient-reference-hint">适用于19–50岁健康成人。表中是食物、强化食品和补剂的<strong>每日总量</strong>，备孕时看非孕一栏。</p>
         <div class="nest__nutrient-table" role="region" aria-label="每日营养总摄入参考表，可横向滚动" aria-describedby="nutrient-reference-hint" tabindex="0">
           <table><thead><tr><th scope="col">营养素／每日单位</th><th scope="col">男方</th><th scope="col">女方非孕、非哺乳</th><th scope="col">孕期</th><th scope="col">哺乳期</th></tr></thead><tbody>
             {% for nutrient in plan.nutrition_reference %}{% assign nutrient_source = plan.sources[nutrient.source] %}<tr><th scope="row"><a href="{{ nutrient_source.url }}" rel="noreferrer">{{ nutrient.name }}</a><small>{{ nutrient.unit }}</small></th><td>{{ nutrient.male }}</td><td>{{ nutrient.female }}</td><td>{{ nutrient.pregnancy }}</td><td>{{ nutrient.lactation }}</td></tr>{% endfor %}
           </tbody></table>
         </div>
-        <p>胆碱列的是适宜摄入量（AI），其他列的是推荐膳食供给量（RDA）。上表不用于诊断缺乏，也不把差值直接换成药片。</p>
-        <p><strong>女方备孕叶酸单独看：</strong>一般风险者按<a href="{{ plan.sources.folate-recommendation.url }}" rel="noreferrer">USPSTF</a>建议，每日补充400–800 mcg folic acid，至少提前1个月开始并持续至孕早期。不是按公斤计算，也不是上表的DFE数值；<a href="{{ plan.sources.folate-label.url }}" rel="noreferrer">成分表</a>里“667 mcg DFE (400 mcg folic acid)”应核对括号内400。高风险方案另由产科确定。</p>
+        <p>胆碱采用适宜摄入量（AI），其余采用推荐膳食供给量（RDA）。</p>
+        <p><strong>备孕叶酸：</strong>按<a href="{{ plan.sources.folate-recommendation.url }}" rel="noreferrer">USPSTF</a>建议，一般风险者每天补充400–800 mcg叶酸（folic acid），从尝试怀孕前至少1个月开始，持续到孕早期。<a href="{{ plan.sources.folate-label.url }}" rel="noreferrer">成分表</a>若写“667 mcg DFE (400 mcg folic acid)”，叶酸补充量看括号里的400。高风险者请向产科确认用量。</p>
       </details>
-      <h3>已有按公斤方案？在这里核算总日量</h3>
-      <p id="supplement-help">仅在医护已明确给出“每公斤、每天”的系数时填写。这里不提供默认系数，也不判断方案适用性。请按其指定选用当前、孕前或其他体重；上方每日健康记录不会自动替换这里的体重。</p>
+      <h3>按体重换算每日用量</h3>
+      <p id="supplement-help">请填写医护指定的体重和每公斤每日用量。这里的体重需单独填写，健康记录里的体重不会代入计算。</p>
       <form id="nest-supplement-form" class="nest__log-grid" aria-describedby="supplement-help">
-        <label class="nest__field">女方换算体重（kg）<input id="supplement-female-weight" type="number" min="0" step="any" inputmode="decimal"></label>
-        <label class="nest__field">男方换算体重（kg）<input id="supplement-male-weight" type="number" min="0" step="any" inputmode="decimal"></label>
-        <label class="nest__field">本次换算对象<select id="supplement-person"><option value="female">女方</option><option value="male">男方</option></select></label>
-        <label class="nest__field">补充物名称<input id="supplement-substance" type="text" maxlength="80" autocomplete="off" placeholder="按已确认方案填写"></label>
-        <label class="nest__field">每公斤每日系数<input id="supplement-coefficient" type="number" min="0" step="any" inputmode="decimal"></label>
-        <label class="nest__field">系数单位<select id="supplement-unit"><option value="mg">mg／kg／日（毫克）</option><option value="mcg">mcg／kg／日（微克）</option><option value="g">g／kg／日（克）</option></select></label>
-        <label class="nest__check-filter nest__field--wide"><input id="supplement-confirmed" type="checkbox"> 我已与医护确认此对象、补充物、所用体重及每公斤每日系数</label>
-        <output id="supplement-result" class="nest__dose-result nest__field--wide" aria-live="polite">未填写确认的方案时，仅保存体重，不计算用量。</output>
-        <button class="nest__button nest__button--primary" type="submit">保存体重与换算设置</button>
+        <label class="nest__field">女方体重（kg）<input id="supplement-female-weight" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="nest__field">男方体重（kg）<input id="supplement-male-weight" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="nest__field">给谁换算<select id="supplement-person"><option value="female">女方</option><option value="male">男方</option></select></label>
+        <label class="nest__field">补剂名称<input id="supplement-substance" type="text" maxlength="80" autocomplete="off"></label>
+        <label class="nest__field">每公斤每日用量<input id="supplement-coefficient" type="number" min="0" step="any" inputmode="decimal"></label>
+        <label class="nest__field">用量单位<select id="supplement-unit"><option value="mg">mg／kg／日（毫克）</option><option value="mcg">mcg／kg／日（微克）</option><option value="g">g／kg／日（克）</option></select></label>
+        <label class="nest__check-filter nest__field--wide"><input id="supplement-confirmed" type="checkbox"> 医护已确认对象、补剂、所用体重和每公斤每日用量</label>
+        <output id="supplement-result" class="nest__dose-result nest__field--wide" aria-live="polite"></output>
+        <button class="nest__button nest__button--primary" type="submit">保存换算设置</button>
         <span class="nest__save-status" id="nest-supplement-status" role="status" aria-live="polite"></span>
       </form>
-      <p class="nest__small">结果仅是所填系数的乘法，不是服用建议；新体重是否仍在原方案适用范围内需核对。更换对象、补充物或单位后重新填写系数并确认。这里只算总日量，不拆成每次量、片数或疗程，不供婴幼儿使用。铁须核对元素铁；IU和DFE不作为通用质量单位；蛋白质总量也不等于蛋白粉重量。</p>
+      <p class="nest__small">注意：这里只换算每日总量，不提供服用建议，也不适用于婴幼儿。体重变化后，先请医护确认原方案仍适用。铁按元素铁核对；IU 和 DFE 不能直接当成毫克或微克；蛋白质总量不等于蛋白粉重量。</p>
     </section>
 
     <section class="nest__local" aria-labelledby="local-title">
-      <details><summary id="local-title">芝加哥就医与支持 · {{ plan.local_resources.size }}个入口</summary>
-        <ul>{% for resource in plan.local_resources %}<li><strong>{{ resource.title }}</strong>：{{ resource.detail }}{% if resource.url %} <a href="{{ resource.url }}" rel="noreferrer">{{ resource.title }}官方入口</a>{% endif %}</li>{% endfor %}</ul>
+      <details><summary id="local-title">芝加哥就医与支持</summary>
+        <ul>{% for resource in plan.local_resources %}<li>{% if resource.url %}<a href="{{ resource.url }}" rel="noreferrer">{{ resource.title }}</a>{% else %}<strong>{{ resource.title }}</strong>{% endif %}：{{ resource.detail }}</li>{% endfor %}</ul>
       </details>
     </section>
 
     <section class="nest__sources" aria-labelledby="sources-title">
-      <details><summary id="sources-title">核对依据与原始资料</summary>
-        <p>医学与安全事项按专业资料核对。妥爸图文提供家庭准备思路；部分旧文建议与现行指导冲突，不能直接照做。公开文章与作者另行提供的Excel不是同一文件。</p>
+      <details><summary id="sources-title">参考资料</summary>
+        <p>妥爸图文用来参考家庭准备。旧文与现行医学或安全指导冲突时，以现行指导为准。</p>
         <ul>{% for source in plan.sources %}<li><a href="{{ source[1].url }}" rel="noreferrer">{{ source[1].title }}</a> · {{ source[1].kind }}</li>{% endfor %}</ul>
       </details>
     </section>
-    <section class="nest__backup" aria-label="加密记录备份"><details><summary id="backup-title">记录备份与安全</summary><p>使用同一浏览器、同一网址再次解锁，记录就会保留。更换设备或清除浏览器数据前，导出加密备份；恢复时需要原口令，网站无法重置。解锁后有权使用此设备的人能看到记录。</p><div class="nest__backup-actions"><button class="nest__button nest__button--quiet" type="button" id="nest-export">导出加密备份</button><label class="nest__button nest__button--quiet nest__file-button" for="nest-restore">恢复加密备份</label><input class="nest__visually-hidden" id="nest-restore" type="file" accept="application/json,.json"></div></details></section>
+    <section class="nest__backup" aria-label="加密备份"><details><summary id="backup-title">加密备份</summary><p>换设备、换浏览器或清除网站数据前，请导出备份。恢复备份需要原口令。共用设备时，用完请锁定记录。</p><div class="nest__backup-actions"><button class="nest__button nest__button--quiet" type="button" id="nest-export">导出加密备份</button><label class="nest__button nest__button--quiet nest__file-button" for="nest-restore">从加密备份恢复</label><input class="nest__visually-hidden" id="nest-restore" type="file" accept="application/json,.json"></div></details></section>
   </div>
 </main>
 <dialog class="nest__password-dialog" id="nest-password-dialog" aria-labelledby="nest-password-title">
   <form id="nest-password-form">
     <h2 id="nest-password-title">打开加密备份</h2>
     <label class="nest__field">家庭口令<input id="nest-restore-password" type="password" autocomplete="current-password" required minlength="8"></label>
-    <p class="nest__small" id="nest-password-hint">口令只用于在此浏览器解密备份。</p>
     <div class="nest__backup-actions"><button class="nest__button nest__button--quiet" id="nest-password-cancel" type="button">取消</button><button class="nest__button nest__button--primary" type="submit">继续</button></div>
   </form>
 </dialog>
 <script type="application/json" id="nest-plan-data">{{ plan | jsonify | replace: '</', '<\/' }}</script>
-<noscript><p class="nest__noscript">此互动时间线需要启用 JavaScript；攻略仅供参考，个人记录加密保存在本机。</p></noscript>
+<noscript><p class="nest__noscript">启用 JavaScript 后可使用清单和本机记录。</p></noscript>
