@@ -1,6 +1,6 @@
 reviewed: '2026-11-02'
 fertility_basics:
-  reviewed: '2026-11-17'
+  reviewed: '2026-11-23'
   items:
     - question: 哪一种性交体位最容易怀孕？
       answer: 目前没有证据表明某一种体位能提高自然受孕率。
@@ -18,6 +18,19 @@ fertility_basics:
       detail:
         - 每1–2天一次有助于覆盖最容易怀孕的几天。按双方都舒服的频率来，不必为了“攒精子”刻意长时间禁欲。
       sources: [natural-fertility, trying-to-conceive]
+    - question: 怀孕后到了原定经期，有感觉或出血怎么办？
+      answer: 怀孕后不会来月经。到了原定经期，可能像平时经前一样乳房胀痛、容易累，也可能没有明显感觉。
+      detail:
+        - 孕早期可能有点滴出血，比如擦拭时纸上有几滴血。即使赶上原定经期，也不能凭日期、颜色或血量认定是“着床出血”。已知怀孕时，哪怕只有少量出血，也请尽快联系产科。记下出血时间、卫生巾湿了多少、是否腹痛，方便医生判断。
+        - 可能怀孕时，出血又有一侧下腹痛，要尽快就医排查宫外孕。如果大量出血（例如卫生巾很快浸透），或有剧烈腹痛、肩尖痛（肩膀和上臂交界处）、明显头晕或昏厥，立即去急诊或拨911。
+      sources: [pregnancy-and-period, early-pregnancy-signs, pregnancy-bleeding, ectopic-symptoms, pregnancy-bleeding-urgent]
+    - question: 月经没来，需要先验孕吗？
+      answer: 月经推迟、没有警讯时，可以先用验孕棒。出血伴一侧下腹痛时，先就医，别等验孕结果。
+      detail:
+        - 月经该来没来，当天就可以测。说不准下次月经日期，可在最近一次未避孕性交后至少21天测。按试纸说明操作，测得早时可用晨尿。
+        - 太早测可能是阴性。几天后月经仍没来，可以再测一次。复测仍是阴性、月经仍没来，联系诊所。
+        - 阳性后联系产科。验孕棒测的是尿液里的怀孕激素（hCG），妊娠的位置需要由医生评估。大量出血或有上一条的急症信号时，即使家测阴性也要立即就医。
+      sources: [pregnancy-test, pregnancy-test-timing, ectopic-symptoms]
 sections:
   - id: before
     number: '00'
@@ -1124,6 +1137,30 @@ sources:
   pregnancy-test:
     title: FDA · 家用验孕试剂
     url: https://www.fda.gov/medical-devices/home-use-tests/pregnancy
+    kind: 官方
+  pregnancy-test-timing:
+    title: NHS · 验孕时间及阴性后复测
+    url: https://www.nhs.uk/pregnancy/trying-for-a-baby/doing-a-pregnancy-test/
+    kind: 官方
+  pregnancy-and-period:
+    title: Cleveland Clinic · 怀孕与月经的区别
+    url: https://health.clevelandclinic.org/can-you-have-a-period-while-pregnant
+    kind: 医疗机构
+  early-pregnancy-signs:
+    title: NHS · 早孕有哪些表现
+    url: https://www.nhs.uk/pregnancy/trying-for-a-baby/signs-and-symptoms-that-might-mean-youre-pregnant/
+    kind: 官方
+  pregnancy-bleeding:
+    title: ACOG · 孕期出血
+    url: https://www.acog.org/womens-health/faqs/bleeding-during-pregnancy
+    kind: 官方
+  ectopic-symptoms:
+    title: NHS · 宫外孕的症状
+    url: https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/
+    kind: 官方
+  pregnancy-bleeding-urgent:
+    title: NHS · 孕期出血何时要急诊
+    url: https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/
     kind: 官方
   ovulation-test:
     title: FDA · 尿液排卵试剂
