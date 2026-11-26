@@ -1348,6 +1348,41 @@
       "backlinks": []
     },
     {
+      "content_id": "sheetview-edge",
+      "date": "2026-11-25",
+      "original_language": "zh",
+      "reader_paths": [
+        "projects-creation"
+      ],
+      "representative_paths": [
+        "projects-creation"
+      ],
+      "aliases": [
+        "Sheetview · Offline Spreadsheet Viewer",
+        "Sheetview · 离线表格查看器"
+      ],
+      "titles": {
+        "zh": "Sheetview · 离线表格查看器",
+        "en": "Sheetview · Offline Spreadsheet Viewer"
+      },
+      "summaries": {
+        "zh": "面向 Microsoft Edge 的个人离线表格查看器，可预览和转换 XLS、XLSX、CSV，按选中列生成图表与 PDF 报告。",
+        "en": "A personal offline spreadsheet viewer for Microsoft Edge, with XLS, XLSX, and CSV preview and conversion, selected-column charts, and PDF reports."
+      },
+      "versions": {
+        "zh": {
+          "language": "zh",
+          "title": "Sheetview · 离线表格查看器",
+          "summary": "面向 Microsoft Edge 的个人离线表格查看器，可预览和转换 XLS、XLSX、CSV，按选中列生成图表与 PDF 报告。",
+          "url": "/projects/sheetview/",
+          "date": "2026-11-25",
+          "collection": "projects",
+          "source_path": "_projects/sheetview.md"
+        }
+      },
+      "backlinks": []
+    },
+    {
       "content_id": "simple-room-tour-game",
       "date": "2025-08-25",
       "original_language": "en",

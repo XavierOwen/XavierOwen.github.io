@@ -101,6 +101,8 @@ note_category:
     title: 'Songs'
 
 project_category:
+  software:
+    title: 'Software'
   game:
     title: 'Game'
   scraper:
