@@ -1366,14 +1366,14 @@
         "en": "Sheetview · Offline Spreadsheet Viewer"
       },
       "summaries": {
-        "zh": "面向 Microsoft Edge 的个人离线表格查看器，可预览和转换 XLS、XLSX、CSV，按选中列生成图表与 PDF 报告。",
-        "en": "A personal offline spreadsheet viewer for Microsoft Edge, with XLS, XLSX, and CSV preview and conversion, selected-column charts, and PDF reports."
+        "zh": "提供网页体验和 Edge 离线扩展的表格查看器，可预览、转换 XLS、XLSX、CSV，并按选中列生成图表与 PDF 报告。文件在浏览器本地处理。",
+        "en": "A spreadsheet viewer with a web app and an offline Edge extension for XLS, XLSX, and CSV preview, conversion, charts, and PDF reports. Files are processed locally in the browser."
       },
       "versions": {
         "zh": {
           "language": "zh",
           "title": "Sheetview · 离线表格查看器",
-          "summary": "面向 Microsoft Edge 的个人离线表格查看器，可预览和转换 XLS、XLSX、CSV，按选中列生成图表与 PDF 报告。",
+          "summary": "提供网页体验和 Edge 离线扩展的表格查看器，可预览、转换 XLS、XLSX、CSV，并按选中列生成图表与 PDF 报告。文件在浏览器本地处理。",
           "url": "/projects/sheetview/",
           "date": "2026-11-25",
           "collection": "projects",
