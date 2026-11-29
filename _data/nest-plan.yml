@@ -292,6 +292,42 @@ sections:
           - 带身份证明、保险卡、病史与用药清单、既往检查和疫苗记录；问清初始化验、血型/Rh、感染筛查及检查结果如何查看。
           - 问医生如何确定和更正预产期、下次何时回诊、是否需要额外随访；把确认后的日期填进手记。
         sources: [prenatal, routine]
+      - id: pregnancy-work-adjustment
+        title: 需要产检排班或工作调整时，联系 HR
+        who: 女方
+        category: 协作
+        when: 知道怀孕后，有需要就提
+        control: check
+        detail:
+          - '先说清需要什么，例如产检当天调班、增加休息时间、减少久站或暂时不搬重物。可以这样开口：“I’d like to discuss a pregnancy-related work adjustment. What information do you need from me?”'
+          - 请 HR 说明申请方式、需要哪些证明、何时复核。病历或医生说明按 HR 指定的渠道交，和主管确认排班与交接。
+          - Illinois 州法和联邦 PWFA 都保护符合条件的孕期工作调整。小公司也可能受州法约束，可以查 Illinois 人权部门的指引。
+        sources: [illinois-pregnancy-work, eeoc-pwfa]
+      - id: parental-leave-hr
+        title: 两人分别问公司怎么请假、假期工资怎么算
+        who: 共同
+        category: 协作
+        when: 孕早期先拿到政策，日期明确后再申请
+        control: progress
+        detail:
+          - 女方问产检怎么请假、分娩和恢复期能休多久、短期伤残保险（short-term disability）是否给付、何时开始领。男方问陪诊可用哪些带薪假、配偶需要照护时怎么申请，以及宝宝出生后的育儿假能否分段休。
+          - 两人各自问清公司带薪育儿假（parental leave）、PTO（带薪休假）和 FMLA 能否同时用、收入怎么算、无薪期间怎样缴医保保费。短时请假也可查 Illinois 带薪假。工作地点在芝加哥市内的，查市里的带薪假和病假。
+          - 符合资格的员工通常可在适用的12个月内使用最多12周 FMLA。假期无薪，岗位和团体医保受保护。私企员工通常要工作满12个月、过去12个月实际工作满1,250小时，且工作地点75英里内有至少50名同雇主员工。请 HR 核对资格和剩余额度。
+          - '可以先发一句：“Could you send me the parental leave policy and tell me if I qualify for FMLA?” 请 HR 一起发申请表、证明要求和截止日。能预见的 FMLA 休假通常至少提前30天通知，临时变化则尽快更新。'
+        sources: [dol-fmla, dol-bonding, dol-leave-notice, illinois-paid-leave, chicago-paid-leave]
+      - id: employer-plan-use
+        title: 用公司医保约产检，估算分娩开销
+        who: 共同
+        category: 协作
+        when: 发现怀孕后和预约一起办
+        control: progress
+        detail:
+          - 从 HR 或保险网站拿到本年度的福利与保障摘要（SBC），再用保险卡上的电话核对产科医生、医院和化验机构是否在当前计划的网络内。问首诊是否需要家庭医生转诊，超声或检查是否要保险预先批准。
+          - 向医院要分娩费用估算，再请保险按当前计划说明产检、化验、医生费、麻醉、住院以及宝宝可能单独出的账单怎么付。问清剩余免赔额（deductible）和年度自付上限，及产检和分娩跨保险年度时怎么算。注意：报价不能当作最终账单。
+          - 收到账单后对照保险的理赔说明（EOB），核对日期、服务项目和应由自己付的金额。对不上时，拿着理赔编号问保险和医院账单部门。
+          - 孕期想改用配偶的公司医保，先问对方 HR 何时开放投保，或失去原医保等情况是否可以提前加保。
+          - 没有合适的医保时，由持照医疗人员确认怀孕后60天内，可通过 Get Covered Illinois 申请特别投保，问清生效日和补贴。也可查看州里的 Moms & Babies 和临时产检保障 MPE。
+        sources: [health-plan-summary, cms-medical-bill, employer-special-enrollment, illinois-marketplace-enroll, moms]
       - id: prenatal-nutrients
         title: 继续核对叶酸与孕期维生素
         category: 饮食
@@ -424,14 +460,14 @@ sections:
           - 外出鞋先检查是否合脚、防滑。按芝加哥实际外出季节补保暖层，不因现在是秋冬就给未来出生的宝宝囤冬装。
         sources: []
       - id: leave-help
-        title: 核对休假、课程和产后帮手
+        title: 安排休假交接、课程和产后帮手
         category: 协作
         when: 孕中期开始联系
         control: progress
         detail:
-          - 向学校或雇主核对适用的休假、课程调整、所需证明和工资安排。
+          - 两人排一下谁在分娩前后先休、谁晚些接手。和主管谈交接，请 HR 书面确认起止日期、工资安排和预产期变动时怎么更新。还在上课的，另向学校确认课程调整和所需证明。
           - 按实际喂养和家庭安排考虑分娩课、婴儿急救/CPR课、哺乳支持与帮手。请帮手前谈清工作内容、费用、替班、感染时如何处理以及尊重照护选择。
-        sources: [tuoba]
+        sources: [dol-leave-notice, tuoba]
   - id: glucose
     number: '04'
     title: 糖筛、胎动与喂养计划
@@ -789,12 +825,13 @@ sections:
       - id: after-birth-admin
         title: 提前问好新生儿保险与证件流程
         category: 协作
-        when: 出生前查规则，出生后按期限办理
+        when: 出生前选好计划和办理入口
         control: progress
         detail:
-          - 向当前保险问清添加新生儿的期限、材料和生效日期；雇主、学生和 Marketplace 计划可能不同，记录个人适用的截止日。
+          - 若双方都有公司医保，比较宝宝加在哪一方更合适。问加保后每月保费、家庭自付额度、儿科医生以及出生医院是否在网络内。
+          - 联系将使用的计划，问从哪个入口提交、截止日是哪天、何时生效。也问出生证明或 Social Security 号码还没拿到时，先交什么材料。
           - 向医院问出生登记、出生证明和 Social Security 申请的流程；不在本页保存证件号码或证件照片。
-        sources: [enroll, birthcert, ssn]
+        sources: [employer-special-enrollment, illinois-marketplace-enroll, birthcert, ssn]
   - id: birth
     number: '08'
     title: 出生，先照顾眼前
@@ -869,14 +906,16 @@ sections:
           - 持续低落、焦虑、难以应付或任何伤害自己/宝宝的念头都要及时求助；有即时危险时拨911或去急诊。
         sources: [postpartum, warnings]
       - id: complete-admin
-        title: 确认保险已添加，追踪证件申请
+        title: 给宝宝加保，确认生效日
         category: 协作
-        when: 按自己计划规定的期限
+        when: 出生后尽早提交
+        start: 0
         control: progress
         detail:
-          - 按已查到的期限提交新生儿保险材料，确认生效日期和儿科账单如何处理；收到确认后留在个人文件夹。
+          - 公司团体医保须给符合资格的家庭至少30天，从出生日起算。按时申请，宝宝从出生当天起保。Get Covered Illinois 的出生加保窗口是60天，生效日向平台确认。学生医保查学校的期限。
+          - 收到书面确认后核对生效日和会员号，告诉出生医院和儿科如何更新保险。已有待付账单时，问账单部门是否需要重新提交理赔。
           - 跟进医院说明的出生证明和 Social Security 流程。页面只记是否完成，不录证件号。
-        sources: [enroll, birthcert, ssn]
+        sources: [employer-special-enrollment, illinois-marketplace-enroll, birthcert, ssn]
   - id: settling
     number: '10'
     title: 让照护慢慢有节奏
@@ -1294,6 +1333,42 @@ sources:
     title: Illinois Tech · 当期学生保险
     url: https://www.iit.edu/shwc/insurance/plan-info-and-requirements
     kind: 官方
+  illinois-pregnancy-work:
+    title: Illinois IDHR · 孕期工作调整与就业权利
+    url: https://dhr.illinois.gov/rights/pregnancy-and-parental-rights.html
+    kind: 官方
+  eeoc-pwfa:
+    title: EEOC · 孕期工作调整（PWFA）
+    url: https://www.eeoc.gov/statutes/pregnant-workers-fairness-act
+    kind: 官方
+  dol-fmla:
+    title: 美国劳工部 · FMLA 资格与保障
+    url: https://www.dol.gov/agencies/whd/fact-sheets/28-fmla
+    kind: 官方
+  dol-bonding:
+    title: 美国劳工部 · 怀孕、分娩及新生儿照护假
+    url: https://www.dol.gov/agencies/whd/fact-sheets/28q-taking-leave-for-birth-placement-child
+    kind: 官方
+  dol-leave-notice:
+    title: 美国劳工部 · 如何通知雇主申请 FMLA
+    url: https://www.dol.gov/agencies/whd/fact-sheets/28e-fmla-employee-notice
+    kind: 官方
+  illinois-paid-leave:
+    title: Illinois 劳工部门 · 州带薪假规则
+    url: https://labor.illinois.gov/faqs/paidleavefaq.html
+    kind: 官方
+  chicago-paid-leave:
+    title: Chicago 劳工标准办公室 · 市带薪假与病假
+    url: https://www.chicago.gov/city/en/depts/bacp/supp_info/paidsickleaveinfo.html
+    kind: 官方
+  health-plan-summary:
+    title: HealthCare.gov · 如何读医保福利与保障摘要（SBC）
+    url: https://www.healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage/
+    kind: 官方
+  cms-medical-bill:
+    title: CMS · 医疗账单与保险理赔说明（EOB）
+    url: https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/how-read-your-bill
+    kind: 官方
   moms:
     title: Illinois HFS · Moms & Babies / MPE
     url: https://hfs.illinois.gov/medicalprograms/allkids/momsandbabies.html
@@ -1310,9 +1385,13 @@ sources:
     title: UChicago Medicine · Hyde Park分娩中心
     url: https://www.uchicagomedicine.org/find-a-location/uchicago-medicine-family-birth-center-hyde-park
     kind: 官方
-  enroll:
-    title: HealthCare.gov · 新生儿与特别投保期
-    url: https://www.healthcare.gov/coverage-outside-open-enrollment/special-enrollment-period/
+  employer-special-enrollment:
+    title: 美国劳工部 · 新生儿加保与雇主团体医保特别投保期
+    url: https://webapps.dol.gov/elaws/ebsa/health/employer/1C18.asp
+    kind: 官方
+  illinois-marketplace-enroll:
+    title: Get Covered Illinois · 怀孕与出生的特别投保期
+    url: https://getcovered.illinois.gov/get-started/specialenrollment/qualifying-life-events.html
     kind: 官方
   birthcert:
     title: Illinois DPH · 出生登记与证明
