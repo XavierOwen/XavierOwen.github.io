@@ -23,11 +23,12 @@ Education
 
 Work Experience
 ======
-* Jul. 2026 - Current: Maintenance Specialist
+* Jul. 2026 - Present: Maintenance Specialist
   * GOFO INC.
-  * Wrote and maintained SQL queries to integrate sorter logs, throughput, downtime, and staffing records, building daily diagnostic views for Narrow Belt and Cross Belt operations
-  * Applied statistical analysis to locate root causes of efficiency loss and recurring failures, then translated findings into actionable maintenance and staffing recommendations
-  * Optimized worker allocation by shift and equipment condition, improving machine labor productivity ratio by 10% while maintaining stable parcel flow and repair responsiveness
+  * Combine and analyze roughly 600,000 parcel records and 250,000 operator activity records per day in SQL and Python to diagnose and resolve sorting system issues.
+  * Plan maintenance and assign staff based on machine logs and conversations with sorter operators.
+  * Configure IP addresses for equipment in the network room and across the sorting lines. Devices include motor controllers and programmable logic controllers (PLCs).
+  * Inspect, troubleshoot, and repair narrow-belt and cross-belt sorters.
 
 * May 2025 - Aug. 2025: Teaching Assistant
   * Coursera, Illinois Institute of Technology, Chicago, US
