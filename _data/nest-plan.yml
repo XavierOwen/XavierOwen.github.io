@@ -266,6 +266,57 @@ sections:
           - 阳性提示 LH 上升，不证明一定已排卵或一定会怀孕；不能用来避孕。月经明显不规则时可先问医生，日历App也不能精确确认每个人的排卵日。
           - 如果测试让人焦虑，可先保持规律同房，不同时囤基础体温设备、激素监测仪和多款试纸。婴儿床、座椅、奶粉和尿布依后面的孕期时间线再准备。
         sources: [ovulation-test, natural-fertility]
+  - id: trimester-first
+    title: 孕早期
+    subtitle: 至13周6天
+    trimester: true
+    anchor: pregnancy
+    start: 0
+    end: 97
+    tasks:
+      - id: early-nausea
+        title: 恶心、孕吐时，先想办法喝下水
+        who: 女方
+        category: 饮食
+        when: 多见于孕早期，白天或晚上都可能发生
+        control: check
+        detail:
+          - 起床前试一两口干面包或饼干，正餐拆成几小份。闻热饭想吐时，可试自己吃得下的冷食，以符合孕期食品安全要求为准。伴侣可以帮忙做饭、通风或调换气味重的食材。
+          - 水分几次小口喝。吐得影响吃饭或日常活动时，联系产科问适合的止吐方案，例如维生素B6或多西拉敏（doxylamine），请他们核对用法和你正在吃的药。
+          - 连水也留不住、尿明显变少或很深、站起来头晕，立即打产科值班电话。若晕厥、意识不清或虚弱到站不稳，立即就医，情况危急拨911。
+        sources: [nausea, nausea-treatment, warnings]
+      - id: early-everyday-symptoms
+        title: 疲倦、乳房胀、尿频和便秘怎么应付
+        who: 女方
+        category: 家中
+        when: 孕早期，可随症状调整
+        control: check
+        detail:
+          - 这段时间容易累。尽量把睡眠留足，把需要久站、费力的家务分出去。乳房胀时可换有支撑、穿着不勒的内衣。
+          - 尿频时白天照常喝水，夜间起夜多可把饮水集中到白天。出现尿痛或血尿时联系产科，若同时发热或腰背痛，尽快就医。
+          - 便秘时逐步增加蔬菜、豆类、全谷等膳食纤维，多喝水，能走就短走一会儿。持续不缓解，或开始吃铁剂后明显加重，请产科帮忙调整。
+        sources: [early-pregnancy-signs, pregnancy-fatigue, pregnancy-discomfort, pregnancy-uti]
+      - id: early-bleeding-and-pain
+        title: 点滴出血或下腹痛，什么时候要就医
+        who: 女方
+        category: 就医
+        when: 一发现就处理
+        control: check
+        detail:
+          - 已怀孕或可能怀孕时，发现点滴出血也联系产科。告诉对方估算孕周、出血量和颜色，有没有腹痛及痛在哪一侧。出血的颜色或量无法单独判断原因。
+          - 持续的单侧下腹痛，尤其伴点滴出血时，尽快就医排查宫外孕。若出血量大、腹痛剧烈、肩尖痛、明显头晕或晕厥，立即去急诊，情况危急拨911。
+        sources: [pregnancy-bleeding, ectopic-symptoms, pregnancy-bleeding-urgent]
+      - id: first-trimester-exercise
+        title: 孕早期运动 · 从散步开始，按体力加量
+        who: 女方
+        category: 运动
+        when: 身体舒服、没有产科限制时
+        control: check
+        detail:
+          - 平时运动少，可以先在平路走5–10分钟，适应后再拉长时间或加快速度。原来就习惯运动的，可按体力继续熟悉的项目，例如快走或游泳。孕吐、疲倦明显的日子，缩短一段或休息。
+          - 一般健康、没有运动禁忌时，可逐步增加到每周累计150分钟中等强度有氧活动。中等强度大致是呼吸变快，还能说完整的句子。可以分几段完成。
+          - 带水，避开闷热环境、热瑜伽、碰撞和容易摔倒的项目。医生已给过运动限制，按个人医嘱安排。运动中一旦出血、漏液、剧烈腹痛、胸痛或明显头晕，立即停下并求助。
+        sources: [exercise, exercise-cdc, exercise-nhs, warnings]
   - id: early
     number: '01'
     title: 先把照护接上
@@ -346,8 +397,7 @@ sections:
           - 食物煮熟，选巴氏杀菌奶制品；生熟分开并妥善冷藏。孕期避开生肉、生鱼和未杀菌食品；冷切肉等按 CDC 食品安全指引加热。
           - 咖啡、茶、能量饮料和巧克力中的咖啡因合计一般低于每天200毫克。避免酒精。
           - 若吃鱼，每周合计8–12盎司（约227–340克）低汞鱼，按 FDA 的“最佳选择”选种类；不靠多吃鱼油替代饮食。
-          - 连水都留不住、尿量明显减少或持续呕吐时联系诊所。
-        sources: [food, caffeine, fish, warnings]
+        sources: [food, caffeine, fish]
       - id: easy-food-supplies
         title: 备少量容易吃下的食物和方便取用的水
         who: 共同
@@ -356,8 +406,8 @@ sections:
         control: check
         detail:
           - 可先试普通饼干、面包、米饭等自己吃得下的食物，并备能安全加热的日常饭菜。小份购买，记下愿意吃的品种，方便伴侣代买。
-          - 孕吐药、维生素B6或草本产品先向产科核对；连水都留不住、尿量减少或持续呕吐时联系诊所。
-        sources: [nutrition, warnings]
+          - 想试维生素B6、止吐药或草本产品时，先让产科核对。
+        sources: [nutrition, nausea]
       - id: season-vaccines
         title: 核对当季疫苗，留好接种记录
         category: 就医
@@ -404,14 +454,43 @@ sections:
           - 在备注写医生已解释的结论、待复查事项和下次预约日期。没有收到结果时主动向诊所确认。
         sources: [prenatal]
       - id: dental-movement
-        title: 确认牙科照护和适合自己的活动方式
+        title: 安排牙科照护
         category: 家中
         when: 孕早期开始，后续按情况调整
         control: check
         detail:
           - 告知牙科团队已怀孕，询问现有牙齿问题如何处理；日常继续刷牙和清洁牙缝。
-          - 没有运动禁忌时，通常可以保持适度活动；开始或恢复运动前，问产科哪些项目和强度适合自己。不舒服就停下并联系产科。
-        sources: [prepregnancy, exercise]
+        sources: [prepregnancy]
+  - id: trimester-second
+    title: 孕中期
+    subtitle: 14周至27周6天
+    trimester: true
+    anchor: pregnancy
+    start: 98
+    end: 195
+    tasks:
+      - id: middle-everyday-symptoms
+        title: 缓解腰背或骨盆痛、反酸
+        who: 女方
+        category: 家中
+        when: 孕中期有不适时
+        control: check
+        detail:
+          - 腰背酸时，坐着给腰垫个靠垫，久坐久站都记得换姿势。若骨盆在走路、翻身或上下楼时痛，先试坐着穿裤子、减少反复爬楼。疼到影响走路或睡觉时，问产科能否转孕产物理治疗。
+          - 烧心或反酸时把饭分小份，饭后先坐直或站一会儿。夜间容易反酸，可早点吃晚饭，留出睡前约3小时。想用胃药时告诉产科或药师已怀孕、在吃哪些药和补剂。
+          - 突然或剧烈的腰腹痛、发热或出血，需要尽快评估。孕20周后，严重头痛、视物模糊或肋骨下方疼痛也要立即联系产科。
+        sources: [pregnancy-back-pain, pregnancy-pelvic-pain, pregnancy-heartburn, preeclampsia-signs, warnings]
+      - id: second-trimester-exercise
+        title: 孕中期运动 · 快走、游泳或固定自行车
+        who: 女方
+        category: 运动
+        when: 没有运动禁忌时，可把活动分散到一周
+        control: check
+        detail:
+          - 选一个能坚持的项目，例如平路快走、游泳、水中有氧或骑固定自行车。速度以还能交谈为准。脚下开始不稳时，用固定自行车替代户外骑行。
+          - 进入孕中期后，避免长时间平躺锻炼。孕期瑜伽或拉伸课先告诉老师孕周，请对方提供坐姿、侧卧或四点跪姿的替代动作。膝、腰或骨盆被某个动作带痛时，先停下或换动作。
+          - 若出现阴道出血、漏液、腹痛、规律的疼痛性宫缩或胸痛，停止运动，立即联系产科或就医。
+        sources: [exercise, exercise-cdc, exercise-nhs, warnings]
   - id: middle
     number: '03'
     title: 看清结构，慢慢准备
@@ -493,9 +572,10 @@ sections:
         when: 已能感觉胎动后，按团队指导
         control: check
         detail:
+          - 多数人在16–24周间开始感觉到胎动，第一胎可能过了20周才感觉到。到了24周还没感觉过，联系产科。
           - 留意宝宝相对平常的活动模式，询问何时开始以及如何做胎动计数。每个人、每个孕周不一定用同一个计数标准。
           - 胎动明显减少或改变时直接联系团队。家用胎心仪听到声音不能排除问题，也不应延迟就医。
-        sources: [movement, warnings]
+        sources: [movement, pregnancy-fetal-movement, warnings]
       - id: feeding-plan
         title: 把喂养支持列进产后计划
         category: 协作
@@ -505,6 +585,47 @@ sections:
           - 讨论母乳、配方奶或混合喂养的意愿，向医院问哺乳顾问和出院后的求助入口。预先计划夜间如何轮换、照护者怎样休息。
           - 如需吸奶器，向保险确认是否覆盖、可领取时间与供应商。奶瓶和奶粉先少量准备，之后按宝宝情况及儿科建议调整。
         sources: [feeding, tuoba]
+  - id: trimester-third
+    title: 孕晚期
+    subtitle: 28周起至分娩
+    trimester: true
+    anchor: pregnancy
+    start: 196
+    end: 294
+    tasks:
+      - id: late-everyday-symptoms
+        title: 脚踝肿、背痛或睡不好时怎么缓解
+        who: 女方
+        category: 家中
+        when: 孕晚期有不适时
+        control: check
+        detail:
+          - 两脚慢慢变肿、到傍晚更明显时，避免久站，坐下抬脚，穿合脚的鞋和袜，按舒适程度走动或活动脚踝。
+          - 孕28周后入睡时用左侧或右侧卧，膝盖间或肚子下可垫枕头。醒来发现自己仰卧，翻到侧面继续睡即可。
+          - 脸或手突然肿、头痛很重、看东西模糊或有闪光、肋骨下方持续痛，立即联系产科排查子痫前期。单侧小腿肿痛也要立即评估，伴胸痛或呼吸困难拨911。
+        sources: [pregnancy-swelling, pregnancy-fatigue, preeclampsia-signs, warnings]
+      - id: late-labor-or-movement
+        title: 胎动变少、漏液或规律宫缩时，给谁打电话
+        who: 女方
+        category: 就医
+        when: 有变化时立即联系产科或产房
+        control: check
+        detail:
+          - 胎动比平时少、规律变了或感觉不到时，马上打产科或产房电话。临近预产期也要留意平常的胎动规律。
+          - 偶尔肚子发紧、短暂又没有规律，可能是练习宫缩（Braxton Hicks）。临产宫缩通常会逐渐变长、变强，间隔也会缩短。拿不准时直接问产房。
+          - 孕37周前有规律的发紧或宫缩、像经痛的腹痛、新出现的腰痛或阴道流水，要立即联系产科，排查早产。疑似破水、出血或剧烈腹痛，无论孕周都马上求助。
+        sources: [pregnancy-labor-signs, pregnancy-preterm-labor, pregnancy-fetal-movement, warnings]
+      - id: third-trimester-exercise
+        title: 孕晚期运动 · 走短一点，选稳当的项目
+        who: 女方
+        category: 运动
+        when: 产科未限制活动、身体舒服时
+        control: check
+        detail:
+          - 肚子大了、走久容易累，可以一天分几次走，选平坦、好停下来休息的路。芝加哥雨雪结冰时可改在室内走。游泳或水中有氧也可按体力继续，水的浮力能减轻关节负担。
+          - 感觉重心不稳时，避开需要单脚久站、快速变向或容易跌倒的项目。想做伸展，可选择有支撑的坐姿动作。骨盆痛妨碍走路时，可请产科或物理治疗师帮忙选动作。
+          - 若有阴道漏液、出血、规律疼痛性宫缩或胎动明显减少，立即停下并联系产科或产房。
+        sources: [exercise, exercise-cdc, exercise-nhs, pregnancy-pelvic-pain, warnings]
   - id: third
     number: '05'
     title: 为回家腾出位置
@@ -1268,6 +1389,66 @@ sources:
   exercise:
     title: ACOG · 孕期运动
     url: https://www.acog.org/womens-health/faqs/exercise-during-pregnancy
+    kind: 官方
+  exercise-cdc:
+    title: CDC · 孕期运动的种类与强度
+    url: https://www.cdc.gov/physical-activity-basics/guidelines/healthy-pregnant-or-postpartum-women.html
+    kind: 官方
+  exercise-nhs:
+    title: NHS · 按孕周调整动作与强度
+    url: https://www.nhs.uk/pregnancy/keeping-well/exercise/
+    kind: 官方
+  nausea:
+    title: NHS · 孕吐的日常处理与就医信号
+    url: https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/
+    kind: 官方
+  nausea-treatment:
+    title: MedlinePlus · 维生素B6与多西拉敏
+    url: https://medlineplus.gov/druginfo/meds/a613045.html
+    kind: 官方
+  pregnancy-fatigue:
+    title: NHS · 孕期疲倦与睡姿
+    url: https://www.nhs.uk/pregnancy/common-symptoms/tiredness/
+    kind: 官方
+  pregnancy-discomfort:
+    title: NHS · 孕期便秘、尿频等常见不适
+    url: https://www.nhs.uk/pregnancy/common-symptoms/common-health-problems/
+    kind: 官方
+  pregnancy-uti:
+    title: NHS · 尿路感染的症状与就医时机
+    url: https://www.nhs.uk/conditions/urinary-tract-infections-utis/
+    kind: 官方
+  pregnancy-back-pain:
+    title: NHS · 孕期腰背痛
+    url: https://www.nhs.uk/pregnancy/common-symptoms/back-pain/
+    kind: 官方
+  pregnancy-pelvic-pain:
+    title: NHS · 孕期骨盆痛与物理治疗
+    url: https://www.nhs.uk/pregnancy/common-symptoms/pelvic-pain/
+    kind: 官方
+  pregnancy-heartburn:
+    title: NHS · 孕期反酸和烧心
+    url: https://www.nhs.uk/pregnancy/common-symptoms/indigestion-and-heartburn/
+    kind: 官方
+  pregnancy-swelling:
+    title: NHS · 孕期手脚肿胀
+    url: https://www.nhs.uk/pregnancy/common-symptoms/swollen-ankles-feet-and-fingers/
+    kind: 官方
+  preeclampsia-signs:
+    title: NHS · 子痫前期警讯
+    url: https://www.nhs.uk/conditions/pre-eclampsia/
+    kind: 官方
+  pregnancy-preterm-labor:
+    title: NHS · 早产征兆
+    url: https://www.nhs.uk/pregnancy/labour-and-birth/premature-labour-and-birth/
+    kind: 官方
+  pregnancy-labor-signs:
+    title: NHS · 练习宫缩与临产征兆
+    url: https://www.nhs.uk/pregnancy/labour-and-birth/signs-that-labour-has-begun/
+    kind: 官方
+  pregnancy-fetal-movement:
+    title: NHS · 胎动变化时何时联系产科
+    url: https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/
     kind: 官方
   sleep:
     title: CDC · 婴儿安全睡眠

@@ -102,6 +102,8 @@ function renderTasks() {
   const shopping = timeline.dataset.view === "shopping";
   const selectedStage = shopping ? "all" : byId("nest-phase").value;
   const stage = selectedStage === "current" ? state.profile.stage : selectedStage;
+  const trimester = plan.sections.find(section => section.trimester && section.id === selectedStage);
+  const anchor = stage === "newborn" ? "birth" : trimester?.anchor ?? stage;
   const category = shopping ? "采购" : byId("nest-category").value, hideDone = byId("nest-hide-done").checked;
   timelineTitle.textContent = shopping ? "采购清单" : "行动清单";
   for (const button of timeline.querySelectorAll("[aria-pressed][data-nest-view]")) button.setAttribute("aria-pressed", String(button.dataset.nestView === (shopping ? "shopping" : "action")));
@@ -110,10 +112,10 @@ function renderTasks() {
   const today = todayChicago(), output = [], hasPregnancyDate = Boolean(pregnancyStart(state.profile));
   byId("nest-current-hint").textContent = selectedStage === "current" && stage === "pregnancy" && !hasPregnancyDate ? "填写预产期或末次月经第一天后，清单会显示具体日期。" : selectedStage === "current" && stage === "newborn" && !state.profile.birthDate ? "填写出生日期后，清单会显示具体日期。" : "";
   for (const section of plan.sections || []) {
-    const currentAnchors = stage === "newborn" ? ["birth"] : [stage];
-    if (selectedStage !== "all" && !(selectedStage === "current" ? currentAnchors.includes(section.anchor) : section.anchor === stage)) continue;
+    if (selectedStage !== "all" && section.anchor !== anchor) continue;
     const tasks = [];
     for (const task of section.tasks || []) {
+      if (trimester && ((task.start ?? section.start) > trimester.end || (task.end ?? section.end) < trimester.start)) continue;
       if (category !== "all" && task.category !== category) continue;
       const saved = taskRecord(task.id);
       if (hideDone && saved.done) continue;
@@ -132,7 +134,11 @@ function renderTasks() {
         <details class="nest__task-note"><summary>备注</summary><textarea data-task-note="${escapeHtml(task.id)}" maxlength="2000" aria-label="${escapeHtml(task.title)}的备注">${escapeHtml(saved.note)}</textarea></details>
       </article>`);
     }
-    if (tasks.length) output.push(`<details class="nest__period" data-current="${isCurrentSection(section, today)}"${category === "采购" || isCurrentSection(section, today) ? " open" : ""}><summary><span class="nest__period-number">${escapeHtml(section.number)}</span><h3>${escapeHtml(section.title)}</h3><span class="nest__period-subtitle">${escapeHtml(section.subtitle)}</span></summary><div class="nest__period-body">${tasks.join("")}</div></details>`);
+    if (!tasks.length) continue;
+    const current = isCurrentSection(section, today);
+    const open = category === "采购" || category === "运动" || current || section === trimester;
+    const number = section.number ? `<span class="nest__period-number">${escapeHtml(section.number)}</span>` : "";
+    output.push(`<details class="nest__period" data-current="${current}"${open ? " open" : ""}><summary>${number}<h3>${escapeHtml(section.title)}</h3><span class="nest__period-subtitle">${escapeHtml(section.subtitle)}</span></summary><div class="nest__period-body">${tasks.join("")}</div></details>`);
   }
   byId("nest-tasks").innerHTML = output.join("") || `<p class="nest__empty">当前筛选下没有清单项目。</p>`;
 }
