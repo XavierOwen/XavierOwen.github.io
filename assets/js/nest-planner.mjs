@@ -116,7 +116,8 @@ function renderTasks() {
     const tasks = [];
     for (const task of section.tasks || []) {
       if (trimester && ((task.start ?? section.start) > trimester.end || (task.end ?? section.end) < trimester.start)) continue;
-      if (category !== "all" && task.category !== category) continue;
+      const inMedicineKit = category === "药箱" && task.medicines?.length;
+      if (category !== "all" && task.category !== category && !inMedicineKit) continue;
       const saved = taskRecord(task.id);
       if (hideDone && saved.done) continue;
       const due = resolvedDate(section, task, today);
@@ -124,11 +125,13 @@ function renderTasks() {
       const past = /^\d{4}-\d{2}-\d{2}$/.test(dateEnd) && dateEnd < today && !saved.done;
       const pastLabel = task.category === "就医" ? "问医生是否还需安排" : "已过建议日期";
       const detail = (task.detail || []).map(item => `<li>${escapeHtml(item)}</li>`).join("");
+      const medicines = (task.medicines || []).map(item => `<li>${escapeHtml(item.name)} <strong>${escapeHtml(item.use)}</strong></li>`).join("");
       const rsvWindow = task.id === "rsv-choice" ? rsvSeasonWindow(state.profile) : null;
       const seasonalNote = rsvWindow ? `<p class="nest__season-note">${rsvWindow.from ? `按填写日期估算，孕周与9–1月重叠的咨询窗口：${rsvWindow.from} — ${rsvWindow.to}。` : "按填写日期估算，孕32–36周6天不在9–1月季节窗口内。请与团队讨论宝宝出生后的预防方案，不自行安排母体RSV接种。"}</p>` : "";
       const sources = (task.sources || []).map(id => plan.sources?.[id] ? `<a href="${escapeHtml(plan.sources[id].url)}" rel="noreferrer">${escapeHtml(plan.sources[id].title)}</a>` : "").filter(Boolean).join(" · ");
       tasks.push(`<article class="nest__task${saved.done ? " nest__task--done" : ""}" data-task="${escapeHtml(task.id)}">
         <div class="nest__task-top"><input class="nest__task-check" type="checkbox" data-task-done="${escapeHtml(task.id)}" aria-label="完成：${escapeHtml(task.title)}"${saved.done ? " checked" : ""}><div><h4 class="nest__task-title">${escapeHtml(task.title)}</h4><p class="nest__task-meta">${due ? `<span class="nest__task-date" data-past="${past}">${escapeHtml(due)}${past ? ` · ${pastLabel}` : ""}</span>` : ""}<span>${escapeHtml(task.when)}</span>${sources ? `<span>${sources}</span>` : ""}</p></div><span class="nest__tag">${escapeHtml([task.who, task.category].filter(Boolean).join(" · "))}</span></div>
+        ${medicines ? `<ul class="nest__task-medicines">${medicines}</ul>` : ""}
         ${detail ? `<ul class="nest__task-detail">${detail}</ul>` : ""}${seasonalNote}
         ${task.control === "progress" ? `<label class="nest__progress"><span>准备进度</span><input data-task-progress="${escapeHtml(task.id)}" type="range" min="0" max="100" step="1" value="${saved.progress}" aria-label="${escapeHtml(task.title)}准备进度"><output>${saved.progress}%</output></label>` : ""}
         <details class="nest__task-note"><summary>备注</summary><textarea data-task-note="${escapeHtml(task.id)}" maxlength="2000" aria-label="${escapeHtml(task.title)}的备注">${escapeHtml(saved.note)}</textarea></details>
@@ -136,7 +139,7 @@ function renderTasks() {
     }
     if (!tasks.length) continue;
     const current = isCurrentSection(section, today);
-    const open = category === "采购" || category === "运动" || current || section === trimester;
+    const open = category === "采购" || category === "运动" || category === "药箱" || current || section === trimester;
     const number = section.number ? `<span class="nest__period-number">${escapeHtml(section.number)}</span>` : "";
     output.push(`<details class="nest__period" data-current="${current}"${open ? " open" : ""}><summary>${number}<h3>${escapeHtml(section.title)}</h3><span class="nest__period-subtitle">${escapeHtml(section.subtitle)}</span></summary><div class="nest__period-body">${tasks.join("")}</div></details>`);
   }

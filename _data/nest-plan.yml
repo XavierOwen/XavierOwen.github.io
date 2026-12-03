@@ -31,6 +31,7 @@ fertility_basics:
         - 太早测可能是阴性。几天后月经仍没来，可以再测一次。复测仍是阴性、月经仍没来，联系诊所。
         - 阳性后联系产科。验孕棒测的是尿液里的怀孕激素（hCG），妊娠的位置需要由医生评估。大量出血或有上一条的急症信号时，即使家测阴性也要立即就医。
       sources: [pregnancy-test, pregnancy-test-timing, ectopic-symptoms]
+# 点名的药物写中英文通用名。孕期用药在 medicines 中标明用途或限制，并在 sources 留核对依据。
 sections:
   - id: before
     number: '00'
@@ -168,7 +169,7 @@ sections:
         control: check
         detail:
           - 向家庭医生说明生育计划，复核慢性病、血压体重、既往手术、隐睾或生殖系统病史、家族史，以及勃起／射精问题。有隐睾、化疗史或既往生育问题，可尽早就诊。
-          - 把睾酮 TRT、健身用合成代谢类固醇，以及全部处方药、草药和补充剂列出来。外源性睾酮可能抑制生精，使用者应尽快联系开药医生讨论，不自行停处方或加生育药。
+          - 把睾酮（testosterone，用于睾酮替代治疗 TRT）、健身用合成代谢类固醇（anabolic steroids），以及全部处方药、草药和补充剂列出来。外源性睾酮可能抑制生精，使用者应尽快联系开药医生讨论，不自行停处方或加生育药。
           - 戒烟、避免娱乐性药物，保持均衡饮食和适合自己的运动；核对成人疫苗与性健康筛查记录。男方不需要因为伴侣每次怀孕就重打一针 Tdap（破伤风、白喉、百日咳）。
         sources: [male-health, male-infertility, testosterone, adult-vaccines, sti-screening]
       - id: male-supplement-review
@@ -280,11 +281,16 @@ sections:
         category: 饮食
         when: 多见于孕早期，白天或晚上都可能发生
         control: check
+        medicines:
+          - name: 维生素 B6（vitamin B6），常见成分为盐酸吡哆醇（pyridoxine hydrochloride）
+            use: 孕期可用 · 产科可先考虑用于孕吐
+          - name: 琥珀酸多西拉敏（doxylamine succinate）
+            use: 孕期可用 · 由产科决定是否与 B6 合用
         detail:
           - 起床前试一两口干面包或饼干，正餐拆成几小份。闻热饭想吐时，可试自己吃得下的冷食，以符合孕期食品安全要求为准。伴侣可以帮忙做饭、通风或调换气味重的食材。
-          - 水分几次小口喝。吐得影响吃饭或日常活动时，联系产科问适合的止吐方案，例如维生素B6或多西拉敏（doxylamine），请他们核对用法和你正在吃的药。
+          - 水分几次小口喝。吐得影响吃饭或日常活动时，让产科核对手头补剂的 B6 含量和用法。美国处方药 Diclegis 含上面两种成分。药盒看 Active ingredient（有效成分），不要只认助眠药的品牌。多西拉敏可能让人犯困，服后避免开车，与助眠药合用前先问医生。
           - 连水也留不住、尿明显变少或很深、站起来头晕，立即打产科值班电话。若晕厥、意识不清或虚弱到站不稳，立即就医，情况危急拨911。
-        sources: [nausea, nausea-treatment, warnings]
+        sources: [nausea, nausea-b6, nausea-treatment, warnings]
       - id: early-everyday-symptoms
         title: 疲倦、乳房胀、尿频和便秘怎么应付
         who: 女方
@@ -406,7 +412,7 @@ sections:
         control: check
         detail:
           - 可先试普通饼干、面包、米饭等自己吃得下的食物，并备能安全加热的日常饭菜。小份购买，记下愿意吃的品种，方便伴侣代买。
-          - 想试维生素B6、止吐药或草本产品时，先让产科核对。
+          - 需要止吐药时，请产科核对成分和用法，参见孕早期「恶心、孕吐时，先想办法喝下水」。
         sources: [nutrition, nausea]
       - id: season-vaccines
         title: 核对当季疫苗，留好接种记录
@@ -709,7 +715,7 @@ sections:
         when: 孕晚期可备 · barrier cream／petroleum jelly／zinc oxide
         control: check
         detail:
-          - 看实际成分与说明，可先备凡士林或氧化锌类屏障膏，配合及时更换尿布、温和清洁和晾干。它是保护皮肤的用品，不是所有红疹的治疗药。
+          - 看实际成分与说明，可先备凡士林（petrolatum）或氧化锌（zinc oxide）类屏障膏，配合及时更换尿布、温和清洁和晾干。它是保护皮肤的用品，不是所有红疹的治疗药。
           - 不预先囤激素、抗真菌或抗生素药膏，不用爽身粉。皮疹明显、破溃或持续时让儿科判断。
         sources: [diaper-care]
       - id: buy-baby-clothes
@@ -953,6 +959,92 @@ sections:
           - 联系将使用的计划，问从哪个入口提交、截止日是哪天、何时生效。也问出生证明或 Social Security 号码还没拿到时，先交什么材料。
           - 向医院问出生登记、出生证明和 Social Security 申请的流程；不在本页保存证件号码或证件照片。
         sources: [employer-special-enrollment, illinois-marketplace-enroll, birthcert, ssn]
+  - id: pregnancy-medicine-kit
+    title: 孕期家庭药箱
+    subtitle: 全孕期 · 基础用品、常见用药与求助时机
+    anchor: pregnancy
+    start: 0
+    end: 294
+    tasks:
+      - id: pregnancy-emergency-supplies
+        title: 家里先备体温计、卫生巾和补液用品
+        who: 共同
+        category: 药箱
+        when: 确认怀孕后盘点一次
+        control: check
+        detail:
+          - 检查成人电子体温计和电池，确认会读华氏度。备少量卫生巾（menstrual pads），出血时方便估计量。可添几包口服补液盐（oral rehydration salts，ORS）和一瓶无药生理盐水鼻喷（plain saline nasal spray）。
+          - 两人都存好产科日间和夜间电话、分娩医院入口、常用药及过敏清单。血压计按产科要求准备。若要买药，给医生或药师看药盒上的有效成分、现用药和孕周，确认以后再买。
+          - 体温达到38°C（100.4°F）、连水也留不住或出现阴道出血，立即联系产科值班。胸痛、呼吸困难、昏厥或大量出血时拨911或立即去急诊。
+          - 怀疑吃错药或吃过量时，拿着包装立即拨美国 Poison Help（1-800-222-1222）。
+        sources: [warnings, pregnancy-bleeding-urgent, pregnancy-hydration, poison-help]
+      - id: pregnancy-fever-pain-medicines
+        title: 发热或疼痛，先量体温再决定用药
+        who: 女方
+        category: 药箱
+        when: 需要退热或止痛时，用前问产科
+        control: check
+        medicines:
+          - name: 对乙酰氨基酚（acetaminophen／paracetamol，美国常见 Tylenol）
+            use: 孕期可用 · 必要时按产科建议短期用
+          - name: 布洛芬（ibuprofen）、萘普生（naproxen）、阿司匹林（aspirin）
+            use: 孕期勿自行用于退热止痛
+        detail:
+          - 发热达到38°C（100.4°F）就联系产科，告诉对方最高体温和伴随症状。退烧后也要报告。用单方对乙酰氨基酚前核对感冒药、助眠药里是否也含这成分，避免重复服用。
+          - 上述消炎止痛药属于 NSAIDs。孕20周起，除非医生明确要求，否则避免使用。若产科开了低剂量阿司匹林来预防子痫前期，按原医嘱服用，别自行停药。
+        sources: [acetaminophen-smfm, acetaminophen-fda, pregnancy-nsaids, warnings]
+      - id: pregnancy-heartburn-constipation-medicines
+        title: 反酸或便秘，按症状选单方
+        who: 女方
+        category: 药箱
+        when: 调整饮食和生活习惯后仍不舒服
+        control: check
+        medicines:
+          - name: 碳酸钙（calcium carbonate）
+            use: 孕期可用 · 反酸时请药师核对单方和用量
+          - name: 洋车前子壳（psyllium husk）
+            use: 孕期可用 · 便秘时搭配足量水
+          - name: 聚乙二醇 3350（polyethylene glycol 3350／PEG 3350）
+            use: 孕期可用 · 纤维和饮水仍无效时先问产科或药师
+        detail:
+          - 反酸先试小份吃、饭后坐直。需要抗酸剂时，告诉药师已经补了多少钙，并与铁剂、叶酸至少间隔2小时。反酸持续或越来越重时联系产科。
+          - 便秘先增加纤维和饮水，配合散步。需要选药时，先说是否在吃铁剂。若伴持续腹痛、呕吐或便血，先就医。
+        sources: [pregnancy-heartburn, calcium-carbonate-pregnancy, pregnancy-laxatives]
+      - id: pregnancy-diarrhea-medicines
+        title: 腹泻先补液，止泻药先核对
+        who: 女方
+        category: 药箱
+        when: 腹泻或频繁呕吐时
+        control: check
+        medicines:
+          - name: 口服补液盐（oral rehydration salts／ORS）
+            use: 孕期可用 · 能喝下时按包装兑水，小口多次喝
+          - name: 次水杨酸铋（bismuth subsalicylate，常见于 Pepto-Bismol）
+            use: 孕期避免使用
+          - name: 洛哌丁胺（loperamide）
+            use: 孕期通常不建议自行使用
+        detail:
+          - 腹泻伴发热、便血、明显腹痛，或出现尿量明显减少、站起头晕、喝下就吐等脱水表现，尽快联系产科。脱水警讯出现时先求助，不等补液或止泻药起效。
+        sources: [pregnancy-hydration, oral-rehydration, loperamide-pregnancy, warnings]
+      - id: pregnancy-cold-allergy-medicines
+        title: 鼻塞、过敏和疑似流感怎么处理
+        who: 女方
+        category: 药箱
+        when: 有症状时选需要的单方产品
+        control: check
+        medicines:
+          - name: 氯雷他定（loratadine）或西替利嗪（cetirizine）
+            use: 孕期可用 · 过敏时先问产科或药师，选一种单方
+          - name: 右美沙芬（dextromethorphan）
+            use: 孕期可用 · 干咳时先请药师核对无酒精单方
+          - name: 伪麻黄碱（pseudoephedrine）
+            use: 孕早期避免 · 有高血压时先问医生
+          - name: 奥司他韦（oseltamivir）
+            use: 孕期可用 · 疑似流感时由医生评估开药
+        detail:
+          - 备无药生理盐水鼻喷即可先应付鼻塞。买 Cold & Flu 之类的复方前，让药师逐项核对有效成分，尤其留意重复的对乙酰氨基酚、布洛芬及口服减充血剂。
+          - 突发发热、咳嗽、全身酸痛等疑似流感症状时，立即联系产科，别等检测结果再打电话。胸痛或呼吸困难时立即求助。
+        sources: [loratadine-pregnancy, cetirizine-pregnancy, dextromethorphan-pregnancy, pseudoephedrine-pregnancy, pregnancy-flu]
   - id: birth
     number: '08'
     title: 出生，先照顾眼前
@@ -1403,8 +1495,68 @@ sources:
     url: https://www.nhs.uk/pregnancy/common-symptoms/vomiting-and-morning-sickness/
     kind: 官方
   nausea-treatment:
-    title: MedlinePlus · 维生素B6与多西拉敏
-    url: https://medlineplus.gov/druginfo/meds/a613045.html
+    title: DailyMed · Diclegis 处方说明与成分
+    url: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8bde08f6-e8bd-4e90-baa7-82e01876a86a
+    kind: 官方
+  nausea-b6:
+    title: NIH ODS · B6 与多西拉敏用于孕吐
+    url: https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/
+    kind: 官方
+  acetaminophen-smfm:
+    title: SMFM · 孕期退热止痛用药（2026）
+    url: https://www.smfm.org/news/smfm-reaffirms-acetaminophen-as-first-line-medication-for-treating-pain-and-fever-during-pregnancy
+    kind: 指南
+  acetaminophen-fda:
+    title: FDA · 对乙酰氨基酚用法与复方成分核对
+    url: https://www.fda.gov/drugs/safe-use-over-counter-pain-relievers-and-fever-reducers/acetaminophen
+    kind: 官方
+  pregnancy-nsaids:
+    title: FDA · 孕20周后的消炎止痛药限制
+    url: https://www.fda.gov/safety/medical-product-safety-information/nonsteroidal-anti-inflammatory-drugs-nsaids-drug-safety-communication-avoid-use-nsaids-pregnancy-20
+    kind: 官方
+  calcium-carbonate-pregnancy:
+    title: MotherToBaby · 碳酸钙与孕期反酸
+    url: https://mothertobaby.org/fact-sheets/calcium-carbonate-pregnancy/
+    kind: 专业资料
+  pregnancy-laxatives:
+    title: UKTIS · 孕期通便药选择
+    url: https://www.medicinesinpregnancy.org/leaflets-a-z/macrogols/
+    kind: 专业资料
+  pregnancy-hydration:
+    title: CDC Yellow Book · 孕期腹泻和补水
+    url: https://www.cdc.gov/yellow-book/hcp/family-travel/pregnant-travelers.html
+    kind: 官方
+  oral-rehydration:
+    title: CDC Yellow Book · 口服补液盐冲调
+    url: https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/travelers-diarrhea.html
+    kind: 官方
+  loperamide-pregnancy:
+    title: NHS · 洛哌丁胺的孕期限制
+    url: https://www.nhs.uk/medicines/loperamide/pregnancy-breastfeeding-and-fertility-while-taking-loperamide/
+    kind: 官方
+  loratadine-pregnancy:
+    title: MotherToBaby · 氯雷他定的孕期资料
+    url: https://mothertobaby.org/fact-sheets/loratadine-pregnancy/
+    kind: 专业资料
+  cetirizine-pregnancy:
+    title: MotherToBaby · 西替利嗪的孕期资料
+    url: https://mothertobaby.org/fact-sheets/cetirizine/
+    kind: 专业资料
+  dextromethorphan-pregnancy:
+    title: MotherToBaby · 右美沙芬的孕期资料与剂型
+    url: https://mothertobaby.org/fact-sheets/dextromethorphan/
+    kind: 专业资料
+  pseudoephedrine-pregnancy:
+    title: MotherToBaby · 伪麻黄碱的孕早期限制
+    url: https://www.ncbi.nlm.nih.gov/books/NBK582924/
+    kind: 专业资料
+  pregnancy-flu:
+    title: CDC · 孕期流感与处方抗病毒药
+    url: https://www.cdc.gov/flu/hcp/antivirals/treatment_obstetric.html
+    kind: 官方
+  poison-help:
+    title: HRSA · 怀疑药物过量时的 Poison Help
+    url: https://poisonhelp.hrsa.gov/contact-us
     kind: 官方
   pregnancy-fatigue:
     title: NHS · 孕期疲倦与睡姿
@@ -1616,6 +1768,9 @@ local_resources:
 safety:
   - title: 孕期和产后的紧急症状
     detail: 胸痛、呼吸困难、昏厥、持续严重头痛或视物改变、严重腹痛、大量出血或流液、单侧腿肿痛、胎动明显减少等，立即联系医疗团队；情况严重或无法及时联系时拨911或去急诊。产后一年内也要留意孕产相关警讯。
+    url: https://www.cdc.gov/hearher/maternal-warning-signs/index.html
+  - title: 孕期或产后发热、呕吐到喝不下水
+    detail: 体温达到38°C（100.4°F）或喝下的液体都吐出来，立即联系医疗团队。严重或无法及时联系时去急诊。
     url: https://www.cdc.gov/hearher/maternal-warning-signs/index.html
   - title: 三个月及以下宝宝发热
     detail: 直肠温度达到38°C（100.4°F）即应立即联系儿科，即使暂时没有别的症状。呼吸费力、发青、无反应或难叫醒需立即急救；不先自行给退烧药后等待。

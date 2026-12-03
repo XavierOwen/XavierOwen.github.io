@@ -93,6 +93,9 @@ body.nest-page { margin: 0; background: var(--nest-paper); color: var(--nest-ink
 .nest__task-date[data-past="true"] { color: #6c4637; }
 .nest__task-detail { margin: .65rem 0 0 1.8rem; color: #333832; font-size: .9rem; }
 .nest__task-detail li + li { margin-top: .25rem; }
+.nest__task-medicines { margin: .65rem 0 0 1.8rem; padding: .45rem .65rem; list-style: none; background: var(--nest-mist); font-size: .85rem; overflow-wrap: anywhere; }
+.nest__task-medicines strong { color: #364a39; font-weight: 600; }
+.nest__task-medicines li + li { margin-top: .25rem; }
 .nest__season-note { margin: .65rem 0 0 1.8rem; font-size: .88rem; color: var(--nest-danger); }
 .nest__progress { display: grid; grid-template-columns: auto minmax(4rem, 12rem) 2.7rem; gap: .5rem; align-items: center; margin: .65rem 0 0 1.8rem; color: var(--nest-muted); font-size: .8rem; }
 .nest__progress input { width: 100%; accent-color: var(--nest-accent); }
