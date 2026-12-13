@@ -6,7 +6,8 @@ async function startPreview(root) {
   const poster = root.querySelector('[data-mug-poster]');
   const status = root.querySelector('[data-mug-status]');
   const controls = root.querySelector('[data-mug-controls]');
-  const catChoice = root.querySelector('[data-mug-cat]');
+  const catGrid = controls?.querySelector('.saic-cats');
+  let loadedCat = catGrid?.querySelector('input:checked');
   const viewButtons = [...root.querySelectorAll('[data-mug-view]')];
 
   status.textContent = '正在载入模型…';
@@ -77,7 +78,7 @@ async function startPreview(root) {
     } else {
       [outerTexture, baseTexture, catTexture] = await Promise.all([
         loadTexture(poster.src), loadTexture(root.dataset.mugBase),
-        catChoice && loadTexture(catChoice.value),
+        loadTexture(loadedCat.value),
       ]);
       object = model.createMug(THREE, { pink, outerTexture, baseTexture, catTexture });
       object.group.traverse(mesh => {
@@ -169,13 +170,16 @@ async function startPreview(root) {
       });
     }
 
-    let catRequest = 0, loadedCat = catChoice.value;
-    catChoice.addEventListener('change', async () => {
+    let catRequest = 0;
+    catGrid.addEventListener('click', event => {
+      if (event.target === loadedCat) setView('inside');
+    });
+    catGrid.addEventListener('change', async event => {
       const request = ++catRequest;
-      const chosen = catChoice.value;
+      const chosen = event.target;
       status.textContent = '正在更换杯内图案…';
       try {
-        const texture = await loadTexture(chosen);
+        const texture = await loadTexture(chosen.value);
         if (request !== catRequest) { texture.dispose(); return; }
         object.setCat(texture);
         catTexture.dispose();
@@ -186,7 +190,7 @@ async function startPreview(root) {
         render();
       } catch {
         if (request !== catRequest) return;
-        catChoice.value = loadedCat;
+        loadedCat.checked = true;
         status.textContent = '猫咪图片未能载入，请再选一次。';
       }
     });

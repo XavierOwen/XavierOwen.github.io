@@ -19,7 +19,8 @@
     <details class="saic-mug__settings">
       <summary>自定义<span class="screen-reader-text">{{ include.title }}</span></summary>
       <fieldset class="saic-mug__controls" data-mug-controls disabled>
-        <legend class="screen-reader-text">{{ include.title }}设置</legend>
+        <legend class="saic-mug__label">选择猫咪</legend>
+        {% include saic-cat-picker.html product=mug_id label="杯内底部的猫" %}
         {% if include.variant == 'grid' %}
         <div class="saic-mug__control saic-mug__color">
           <label for="{{ mug_id }}-color">杯身颜色</label>
@@ -41,14 +42,6 @@
         <div class="saic-mug__control">
           <label for="{{ mug_id }}-angle">绕杯位置 <output for="{{ mug_id }}-angle" data-mug-angle-value>0°</output></label>
           <input type="range" id="{{ mug_id }}-angle" data-mug-angle min="-180" max="180" step="1" value="0">
-        </div>
-        <div class="saic-mug__control">
-          <label for="{{ mug_id }}-cat">杯内底部的猫</label>
-          <select id="{{ mug_id }}-cat" data-mug-cat>
-            {% for file in mug_cats.images %}
-            <option value="{{ art_path }}{{ file | replace: 'saic-cat-', 'saic-mug-cat-' }}?v={{ asset_version }}">{{ mug_cats.labels[forloop.index0] }}</option>
-            {% endfor %}
-          </select>
         </div>
       </fieldset>
     </details>

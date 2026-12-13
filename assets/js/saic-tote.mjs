@@ -162,7 +162,7 @@ export async function createTote(THREE, root, render) {
   async function changeDesign(choice) {
     const id = ++request;
     const [nextCat, verse] = await Promise.all([
-      loader.loadAsync(choice.nextElementSibling.querySelector('img').src),
+      loader.loadAsync(choice.value),
       loader.loadAsync(choice.dataset.verseSrc),
     ]);
     if (id !== request) return;

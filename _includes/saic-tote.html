@@ -16,16 +16,7 @@
       <summary>自定义<span class="screen-reader-text">猫咪经文托特包</span></summary>
       <fieldset class="saic-mug__controls" data-tote-controls disabled>
         <legend class="saic-mug__label">选择猫咪</legend>
-        <div class="saic-tote__grid">
-          {% for design in designs %}
-          <label class="saic-tote__tile" title="{{ design.name }} · {{ design.theme }}">
-            <input type="radio" name="saic-tote-cat" value="{{ design.cat }}" aria-label="{{ design.name }} · {{ design.theme }}" {% if forloop.first %}checked{% endif %}
-                   data-verse-src="{{ site.baseurl }}/images/projects/gospel-designs/{{ design.print }}?v={{ asset_version }}"
-                   data-verse="{{ design.verse }}" data-reference="{{ design.reference }}">
-            <span style="background: {{ design.color }}"><img src="{{ art_path }}{{ design.cat }}?v={{ asset_version }}" loading="lazy" alt=""></span>
-          </label>
-          {% endfor %}
-        </div>
+        {% include saic-cat-picker.html product="saic-tote" label="托特包上的猫" %}
         <div class="saic-mug__control">
           <label for="saic-tote-height">猫咪高度 <output for="saic-tote-height">50%</output></label>
           <input id="saic-tote-height" type="range" min="20" max="80" step="1" value="50">

@@ -1,0 +1,11 @@
+<div class="saic-cats" role="radiogroup" aria-label="{{ include.label }}">
+  {% for design in site.data.saic-tote %}
+  {% assign cat_url = art_path | append: design.cat | append: '?v=' | append: asset_version %}
+  <label class="saic-cats__tile" title="{{ design.name }} · {{ design.theme }}">
+    <input type="radio" name="{{ include.product }}-cat" value="{{ cat_url }}" aria-label="{{ design.name }} · {{ design.theme }}" {% if forloop.first %}checked{% endif %}
+           {% if include.product == 'saic-tote' %}data-verse-src="{{ art_path }}{{ design.print }}?v={{ asset_version }}"
+           data-verse="{{ design.verse }}" data-reference="{{ design.reference }}"{% endif %}>
+    <span style="background: {{ design.color }}"><img src="{{ cat_url }}" loading="lazy" alt=""></span>
+  </label>
+  {% endfor %}
+</div>
