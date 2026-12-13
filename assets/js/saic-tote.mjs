@@ -152,7 +152,8 @@ export async function createTote(THREE, root, render) {
 
   let cat, selected, request = 0;
   function resizeCat() {
-    const height = front.canvas.height * Number(scale.value) / 100;
+    // In the shared 1024 px SAIC artwork the cat occupies 964 px vertically.
+    const height = front.canvas.height * Number(scale.value) / 100 * (1024 / 964);
     paint(front, cat, height * cat.naturalWidth / cat.naturalHeight, height);
     inks[0].needsUpdate = true;
     controls.querySelector('output').textContent = scale.value + '%';

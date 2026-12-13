@@ -1,61 +1,61 @@
-# Row order follows the SAIC cat grid. The cat file numbers follow the original art.
-- cat: 07-ginger
+# Screenshot order. The lettered SAIC set places the black cat before the calico.
+- cat: saic-mug-cat-07.webp
   name: 橘猫
   theme: 喜乐
   color: "#f89c20"
   verse: 你们要靠主常常喜乐。
   reference: "腓立比书 四: 4"
   print: saic-tote-verse-01.webp
-- cat: 03-black-white
+- cat: saic-mug-cat-03.webp
   name: 黑白猫
   theme: 仁爱
   color: "#fc07f3"
   verse: 我们爱，因为神先爱我们。
   reference: "约翰一书 四: 19"
   print: saic-tote-verse-02.webp
-- cat: 04-blue-grey
+- cat: saic-mug-cat-04.webp
   name: 蓝灰猫
   theme: 良善
   color: "#dc3c42"
   verse: 耶和华是良善正直的。
   reference: "诗篇 二十五: 8"
   print: saic-tote-verse-03.webp
-- cat: 06-black
+- cat: saic-mug-cat-05.webp
   name: 黑猫
   theme: 忍耐
   color: "#000000"
   verse: 在患难中要忍耐。
   reference: "罗马书 十二: 12"
   print: saic-tote-verse-04.webp
-- cat: 08-white
+- cat: saic-mug-cat-08.webp
   name: 白猫
   theme: 和平
   color: "#3f97d2"
   verse: 使人和睦的人有福了。
   reference: "马太福音 五: 9"
   print: saic-tote-verse-05.webp
-- cat: 01-silver-tabby
+- cat: saic-mug-cat-01.webp
   name: 银虎斑猫
   theme: 信实
   color: "#7030a0"
   verse: 你的信实，达到穹苍。
   reference: "诗篇 三十六: 5"
   print: saic-tote-verse-06.webp
-- cat: 02-siamese
+- cat: saic-mug-cat-02.webp
   name: 暹罗猫
   theme: 恩慈
   color: "#1da79b"
   verse: 爱是恒久忍耐，又有恩慈。
   reference: "哥林多前书 十三: 4"
   print: saic-tote-verse-07.webp
-- cat: 09-grey-tabby
+- cat: saic-mug-cat-09.webp
   name: 灰虎斑猫
   theme: 温柔
   color: "linear-gradient(130deg, #f52b69, #ffda57 27%, #7d26bb 53%, #1941c6 73%, #2ec7ff)"
   verse: 温柔的人有福了。
   reference: "马太福音 五: 5"
   print: saic-tote-verse-08.webp
-- cat: 05-calico
+- cat: saic-mug-cat-06.webp
   name: 三花猫
   theme: 节制
   color: "conic-gradient(from -45deg, #fedf8e 0 25%, #95c9e6 25% 50%, #f9806b 50% 100%)"

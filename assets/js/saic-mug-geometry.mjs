@@ -63,7 +63,7 @@ function catPlaneSize(texture) {
 export function createMug(THREE, { pink, outerTexture, catTexture, baseTexture }) {
   const group = new THREE.Group();
   const ceramic = new THREE.MeshStandardMaterial({
-    color: pink ? 0xff1493 : 0xffffff,
+    color: pink ? 0x000000 : 0xffffff,
     roughness: pink ? 0.28 : 0.34,
     metalness: 0,
   });

@@ -1,13 +1,13 @@
 {% include base_path %}
 {% assign designs = site.data.saic-tote %}
-{% assign art_path = site.baseurl | append: '/images/projects/gospel-designs/saic-tote-' %}
+{% assign art_path = site.baseurl | append: '/images/projects/gospel-designs/' %}
 <section class="saic-mug saic-tote" id="saic-tote" data-saic-tote aria-labelledby="saic-tote-title">
   <h2 id="saic-tote-title">SAIC 猫咪经文托特包</h2>
   <div class="saic-mug__layout">
     <div class="saic-mug__preview">
       <div class="saic-mug__stage" data-mug-stage>
-        <img class="saic-mug__poster" data-mug-poster src="{{ art_path }}{{ designs.first.cat }}.svg?v={{ asset_version }}" alt="米黄色帆布袋正面的橘猫图案" loading="lazy">
-        <canvas data-mug-canvas width="960" height="840" tabindex="0" role="img" aria-label="可旋转的米黄色帆布托特包" aria-describedby="saic-tote-hint saic-tote-design" hidden></canvas>
+        <img class="saic-mug__poster" data-mug-poster src="{{ art_path }}{{ designs.first.cat }}?v={{ asset_version }}" alt="米黄色帆布袋正面的橘猫，身上印有 CCC &amp; GOSPEL，尾巴印有 SAIC" loading="lazy">
+        <canvas data-mug-canvas width="960" height="840" tabindex="0" role="img" aria-label="可旋转的米黄色帆布托特包，猫咪身上印有 CCC &amp; GOSPEL，尾巴印有 SAIC" aria-describedby="saic-tote-hint saic-tote-design" hidden></canvas>
       </div>
       <div class="saic-mug__views" aria-label="托特包视角">
         <button type="button" data-mug-view="front" aria-pressed="true" disabled>看正面</button>
@@ -24,7 +24,7 @@
           <input type="radio" name="saic-tote-cat" value="{{ design.cat }}" aria-label="{{ design.name }} · {{ design.theme }}" {% if forloop.first %}checked{% endif %}
                  data-verse-src="{{ site.baseurl }}/images/projects/gospel-designs/{{ design.print }}?v={{ asset_version }}"
                  data-verse="{{ design.verse }}" data-reference="{{ design.reference }}">
-          <span style="background: {{ design.color }}"><img src="{{ art_path }}{{ design.cat }}.svg?v={{ asset_version }}" loading="lazy" alt=""></span>
+          <span style="background: {{ design.color }}"><img src="{{ art_path }}{{ design.cat }}?v={{ asset_version }}" loading="lazy" alt=""></span>
         </label>
         {% endfor %}
       </div>
