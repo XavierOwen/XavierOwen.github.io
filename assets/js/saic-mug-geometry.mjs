@@ -20,6 +20,15 @@ export function artworkPlacement(percent, aspect) {
   };
 }
 
+// Size the wordmark by its share of the circumference, preserving its aspect
+// ratio and the original gap above the foot across the whole slider range.
+export function wordmarkPlacement(percent, aspect) {
+  const thetaLength = 2 * Math.PI * percent / 100;
+  const width = PRINT_RADIUS * thetaLength;
+  const height = width / aspect;
+  return { width, height, y: 0.02 * MUG_BODY_HEIGHT + height / 2, thetaStart: -thetaLength / 2, thetaLength };
+}
+
 function ceramicProfile(THREE) {
   return [
     new THREE.Vector2(0, BASE_Y),
@@ -126,8 +135,13 @@ export function createMug(THREE, { pink, outerTexture, catTexture, baseTexture }
     group.add(cat);
   }
 
+  const placementFor = pink ? wordmarkPlacement : artworkPlacement;
+  let currentSize;
   const setPrint = (percent, angleDeg = 0) => {
-    const placement = artworkPlacement(percent, textureAspect(outerTexture));
+    print.rotation.y = angleDeg * Math.PI / 180;
+    if (currentSize === percent) return;
+    currentSize = percent;
+    const placement = placementFor(percent, textureAspect(outerTexture));
     print.geometry.dispose();
     print.geometry = new THREE.CylinderGeometry(
       PRINT_RADIUS,
@@ -139,9 +153,7 @@ export function createMug(THREE, { pink, outerTexture, catTexture, baseTexture }
       placement.thetaStart,
       placement.thetaLength,
     );
-    // The wordmark keeps its Gotham proportions, covering 40% of the circumference.
-    print.position.y = pink ? 0.02 * MUG_BODY_HEIGHT + placement.height / 2 : placement.y;
-    print.rotation.y = angleDeg * Math.PI / 180;
+    print.position.y = placement.y;
   };
 
   const setCat = (texture) => {
@@ -151,8 +163,7 @@ export function createMug(THREE, { pink, outerTexture, catTexture, baseTexture }
     cat.material.map = texture;
   };
 
-  const markHeight = 0.4 * 2 * Math.PI * PRINT_RADIUS / textureAspect(outerTexture);
-  setPrint(pink ? 100 * markHeight / MUG_BODY_HEIGHT : INITIAL_PRINT_PERCENT);
+  setPrint(pink ? 40 : INITIAL_PRINT_PERCENT);
 
   return {
     group,

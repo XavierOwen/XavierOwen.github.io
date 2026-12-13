@@ -24,7 +24,7 @@
     const selected = items[index];
     image.src = selected.href;
     image.alt = selected.querySelector('img').alt;
-    caption.textContent = `${selected.closest('[data-gospel-gallery]').querySelector('h2').textContent} · ${index + 1} / ${items.length}`;
+    caption.textContent = `${selected.closest('[data-gospel-gallery]').dataset.gospelGallery} · ${index + 1} / ${items.length}`;
     [...thumbs.children].forEach((button, position) => button.setAttribute('aria-current', position === index));
     thumbs.children[index].scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }

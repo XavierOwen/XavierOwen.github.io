@@ -143,22 +143,31 @@ async function startPreview(root) {
     const color = root.querySelector('[data-mug-color]');
     const size = root.querySelector('[data-mug-size]');
     const angle = root.querySelector('[data-mug-angle]');
+    const sizeText = controls.querySelector('[data-mug-size-value]');
+    const angleText = controls.querySelector('[data-mug-angle-value]');
+    const margin = controls.querySelector('[data-mug-margin]');
+    const colorText = controls.querySelector('[data-mug-color-value]');
 
     function updatePrint() {
       object.setPrint(Number(size.value), Number(angle.value));
-      root.querySelector('[data-mug-size-value]').textContent = `${size.value}%`;
-      root.querySelector('[data-mug-angle-value]').textContent = `${angle.value}°`;
-      root.querySelector('[data-mug-margin]').textContent = `上下各留 ${(100 - Number(size.value)) / 2}% 杯身高度。`;
+      sizeText.textContent = pink ? `杯周 ${size.value}%` : `${size.value}%`;
+      size.setAttribute('aria-valuetext', sizeText.textContent);
+      angleText.textContent = `${angle.value}°`;
+      if (margin) margin.textContent = `上下各留 ${(100 - Number(size.value)) / 2}%。`;
       render();
     }
     function updateColor() {
       object.setColor(color.value);
-      root.querySelector('[data-mug-color-value]').textContent = color.value.toUpperCase();
+      colorText.textContent = color.value.toUpperCase();
       render();
     }
-    color.addEventListener('input', updateColor);
-    size.addEventListener('input', updatePrint);
-    angle.addEventListener('input', updatePrint);
+    color?.addEventListener('input', updateColor);
+    for (const slider of [size, angle]) {
+      slider.addEventListener('input', () => {
+        if (Math.abs(elevation) > 1.15) setView('body');
+        updatePrint();
+      });
+    }
 
     let catRequest = 0, loadedCat = catChoice.value;
     catChoice.addEventListener('change', async () => {
@@ -172,6 +181,7 @@ async function startPreview(root) {
         catTexture.dispose();
         catTexture = texture;
         loadedCat = chosen;
+        setView('inside');
         status.textContent = '';
         render();
       } catch {
@@ -180,7 +190,7 @@ async function startPreview(root) {
         status.textContent = '猫咪图片未能载入，请再选一次。';
       }
     });
-    updateColor();
+    if (color) updateColor();
     updatePrint();
     controls.disabled = false;
   }
@@ -235,6 +245,7 @@ async function startPreview(root) {
   poster.hidden = true;
   viewButtons.forEach(button => { button.disabled = false; });
   status.textContent = '';
+  enableLargePreview(root);
 
   window.addEventListener('pagehide', event => {
     if (event.persisted) return;
@@ -248,6 +259,42 @@ async function startPreview(root) {
     catTexture?.dispose();
     scene.environment?.dispose();
     renderer.dispose();
+  });
+}
+
+// Reuse the live canvas and form so enlarging a model never resets its state.
+function enableLargePreview(root) {
+  const preview = root.querySelector('.saic-mug__preview');
+  const button = preview.querySelector('[data-model-zoom]');
+  const dialog = document.createElement('dialog');
+  dialog.className = 'saic-dialog';
+  dialog.setAttribute('aria-labelledby', root.getAttribute('aria-labelledby'));
+  root.append(dialog);
+  button.disabled = false;
+  function label(text) {
+    button.title = text;
+    button.setAttribute('aria-label', text);
+  }
+  button.addEventListener('click', () => {
+    if (dialog.open) {
+      dialog.close();
+      return;
+    }
+    root.style.minHeight = root.offsetHeight + 'px';
+    dialog.append(preview);
+    label('关闭放大预览');
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    button.focus({ preventScroll: true });
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    dialog.before(preview);
+    root.style.minHeight = '';
+    label('放大模型');
+    button.focus({ preventScroll: true });
   });
 }
 

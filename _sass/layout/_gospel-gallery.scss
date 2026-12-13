@@ -156,20 +156,53 @@ body.gospel-lightbox-open { overflow: hidden; }
   .gospel-gallery__item { transition: none; }
 }
 
-.saic-mug {
+.saic-group {
   margin: 3rem 0;
   scroll-margin-top: 5rem;
 
-  &__layout {
+  &__body { container-type: inline-size; }
+  .saic-row {
     display: grid;
-    grid-template-columns: minmax(0, 1.75fr) minmax(15rem, 1fr);
-    gap: 1.5rem;
     align-items: start;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
   }
+  .gospel-gallery, .saic-mug {
+    width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    max-width: 29rem;
+    scroll-margin-top: 5rem;
+  }
+  .saic-row h3 {
+    margin: 0 0 0.7rem;
+    font-size: 1.05em;
+    line-height: 1.4;
+    font-weight: 600;
+    counter-increment: none;
+    &::before { content: none; }
+  }
+  p.saic-group__hint, p.saic-mug__hint, p.saic-mug__status {
+    font-size: 0.82em;
+    line-height: 1.55;
+    margin: 0.2rem 0 0;
+  }
+  p.saic-group__hint { margin: 0 0 1.2rem; }
+  p.saic-mug__status:empty { display: none; }
+}
 
+// Use article width, since the site sidebar also occupies space on desktop.
+@container (min-width: 900px) {
+  .saic-group .saic-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.saic-mug {
   &__stage {
     position: relative;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
     overflow: hidden;
     border: 1px solid var(--global-border-color);
     border-radius: 6px;
@@ -177,66 +210,127 @@ body.gospel-lightbox-open { overflow: hidden; }
 
     canvas, img { display: block; width: 100%; height: 100%; margin: 0; }
     [hidden] { display: none; }
-    canvas { cursor: grab; touch-action: none; }
+    canvas { position: absolute; inset: 0; cursor: grab; touch-action: none; }
     canvas.is-dragging { cursor: grabbing; }
     canvas:focus-visible { outline: 3px solid var(--global-link-color); outline-offset: -4px; }
   }
 
   &__poster { position: absolute; inset: 0; object-fit: contain; padding: 2rem; }
-  &__views { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
-
-  &--pink &__preview { width: 50%; margin: 0 auto; }
-  &--pink &__stage { aspect-ratio: 1 / 1; }
   &--pink &__poster { background: #000; padding: 12%; }
-
-  &__views button {
-    min-height: 44px;
-    padding: 0.4rem 0.9rem;
-    border: 1px solid var(--global-dark-border-color);
-    border-radius: 4px;
+  &__zoom, &__views button, summary {
     color: var(--global-text-color);
-    background: var(--global-bg-color);
+    font: inherit;
     cursor: pointer;
-
-    &[aria-pressed="true"] { border-color: var(--global-link-color); box-shadow: inset 0 -2px var(--global-link-color); }
-    &:focus-visible { outline: 2px solid var(--global-link-color); outline-offset: 3px; }
+    &:focus-visible { outline: 2px solid var(--global-link-color); outline-offset: 2px; }
     &:disabled { opacity: 0.5; cursor: wait; }
   }
+  &__zoom {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    &:hover, &:focus-visible { background: var(--global-bg-color); }
+    &:disabled, svg path + path { display: none; }
+  }
+  &__views {
+    display: flex;
+    padding: 3px;
+    margin: 0.6rem 0 0;
+    background: var(--global-border-color);
+    border-radius: 7px;
+    font-size: 0.84em;
+    button {
+      flex: 1;
+      border: 0;
+      border-radius: 5px;
+      min-height: 36px;
+      padding: 0.2rem;
+      background: transparent;
+      &[aria-pressed="true"] {
+        background: var(--global-bg-color);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+        font-weight: 600;
+      }
+      &:hover { color: var(--global-link-color); }
+    }
+  }
 
-  &__controls { min-width: 0; margin: 0; padding: 0; border: 0; }
-  &__control { margin-bottom: 1.3rem; }
-  &__label, &__control > label { font-weight: 600; margin: 0 0 0.6rem; }
-  &__control label { font-size: 0.95em; }
+  &__settings {
+    margin-top: 0.25rem;
+    font-size: 0.87em;
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+      min-height: 44px;
+      padding: 0 0.3rem;
+      font-weight: 600;
+      &::-webkit-details-marker { display: none; }
+      &::after {
+        content: "";
+        width: 0.47rem;
+        height: 0.47rem;
+        margin: -0.18rem 0.22rem 0 0;
+        transform: rotate(45deg);
+        border-right: 1.5px solid;
+        border-bottom: 1.5px solid;
+      }
+      &:hover { color: var(--global-link-color); }
+    }
+    &[open] summary::after { transform: rotate(225deg); margin-top: 0.18rem; }
+  }
+  &__controls { min-width: 0; margin: 0; padding: 0.5rem 0.3rem 0; border: 0; }
+  &__control { margin-bottom: 0.75rem; }
+  &__label, &__control > label { font-weight: 600; margin: 0 0 0.25rem; }
   &__control output { float: right; font-variant-numeric: tabular-nums; font-weight: 400; }
-  &__control input[type="range"] { height: 32px; padding: 0; margin: 0 0 0.55rem; accent-color: var(--global-link-color); box-shadow: none; border: 0; }
-  &__control select { min-height: 44px; background: var(--global-bg-color); color: var(--global-text-color); }
+  &__control input[type="range"] { width: 100%; height: 32px; padding: 0; margin: 0; accent-color: var(--global-link-color); box-shadow: none; border: 0; }
+  &__control select { width: 100%; min-height: 44px; background: var(--global-bg-color); color: var(--global-text-color); }
   &__control input:focus-visible, &__control select:focus-visible { outline: 2px solid var(--global-link-color); outline-offset: 3px; }
-  &__color { display: flex; align-items: center; gap: 0.75rem; }
-  &__color input[type="color"] { width: 68px; height: 44px; padding: 3px; margin: 0; cursor: pointer; }
-  &__color output { float: none; font-size: 0.85em; }
-  &__hint { margin: 0.5rem 0 0; font-size: 0.8em; line-height: 1.65; }
-  &__status { min-height: 1.5em; margin: 0.4rem 0 0; font-size: 0.8em; }
+  &__color { display: flex; align-items: center; gap: 0.6rem; }
+  &__color label { margin: 0 auto 0 0; }
+  &__color input[type="color"] { width: 50px; height: 36px; padding: 3px; margin: 0; cursor: pointer; }
+  &__color output { float: none; font-size: 0.9em; }
 }
 
 html[data-theme="dark"] .saic-mug__stage {
   background: radial-gradient(ellipse at 50% 30%, #585854 0%, #343431 80%);
 }
-
-@media (max-width: 50rem) {
-  .saic-mug__layout { grid-template-columns: 1fr; }
-  .saic-mug--pink .saic-mug__preview { width: 100%; max-width: 31rem; }
-  .saic-mug__stage { aspect-ratio: 1 / 1; max-height: 31rem; }
+body:has(.saic-dialog[open]) { overflow: hidden; }
+.saic-dialog {
+  width: 92vw;
+  max-width: 78dvh;
+  max-height: 94dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: var(--global-bg-color);
+  color: var(--global-text-color);
+  overscroll-behavior: contain;
+  &::backdrop { background: rgba(0, 0, 0, 0.72); }
+  .saic-mug__preview { padding: 0.75rem; }
+  .saic-mug__zoom { background: var(--global-bg-color); }
+  .saic-mug__zoom svg path:first-child { display: none; }
+  .saic-mug__zoom svg path + path { display: block; }
+  .saic-mug__controls { max-width: 24rem; margin: auto; }
 }
 
 .saic-tote {
-  .saic-mug__stage { aspect-ratio: 8 / 7; }
   .saic-mug__poster { background: #eee1c6; padding: 18%; }
   .saic-mug__control { margin: 1.15rem 0 0.65rem; }
 
   &__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    max-width: 16rem;
+    max-width: 12rem;
+    margin: 0.4rem auto;
     gap: 0.28rem;
   }
 
@@ -261,5 +355,20 @@ html[data-theme="dark"] .saic-mug__stage {
     font-size: 0.95em;
     p { margin: 0.5em 0 0.2em; }
     span { display: block; text-align: right; font-size: 0.85em; }
+  }
+}
+
+@media (min-width: 900px) {
+  .saic-dialog:has(details[open]) {
+    max-width: calc(78dvh + 18rem);
+    .saic-mug__preview {
+      display: grid;
+      align-items: start;
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      column-gap: 1rem;
+    }
+    .saic-mug__settings { grid-area: 1 / 2 / 4; }
+    .saic-mug__stage, .saic-mug__views, .saic-mug__status { grid-column: 1; width: 100%; }
+    .saic-mug__stage { align-self: start; }
   }
 }
