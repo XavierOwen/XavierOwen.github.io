@@ -183,7 +183,11 @@ body.gospel-lightbox-open { overflow: hidden; }
   }
 
   &__poster { position: absolute; inset: 0; object-fit: contain; padding: 2rem; }
-  &__views { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+  &__views { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+
+  &--pink &__preview { width: 50%; margin: 0 auto; }
+  &--pink &__stage { aspect-ratio: 1 / 1; }
+  &--pink &__poster { background: #ff1493; padding: 12%; }
 
   &__views button {
     min-height: 44px;
@@ -220,5 +224,42 @@ html[data-theme="dark"] .saic-mug__stage {
 
 @media (max-width: 50rem) {
   .saic-mug__layout { grid-template-columns: 1fr; }
+  .saic-mug--pink .saic-mug__preview { width: 100%; max-width: 31rem; }
   .saic-mug__stage { aspect-ratio: 1 / 1; max-height: 31rem; }
+}
+
+.saic-tote {
+  .saic-mug__stage { aspect-ratio: 8 / 7; }
+  .saic-mug__poster { background: #eee1c6; padding: 18%; }
+  .saic-mug__control { margin: 1.15rem 0 0.65rem; }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 16rem;
+    gap: 0.28rem;
+  }
+
+  &__tile {
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+    input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 3px; }
+    img { width: 62%; margin: 0; }
+    input:checked + span { box-shadow: inset 0 0 0 3px #fff; outline: 2px solid var(--global-text-color); }
+    input:checked + span::after {
+      content: "✓"; position: absolute; right: 5px; top: 5px;
+      width: 1.2rem; line-height: 1.2rem; border-radius: 50%;
+      text-align: center; font-size: 0.8rem; color: white; background: #202020;
+    }
+    input:focus-visible + span { outline: 3px solid var(--global-link-color); outline-offset: 2px; }
+    &:hover img { transform: scale(1.06); }
+  }
+
+  #saic-tote-design {
+    font-size: 0.95em;
+    p { margin: 0.5em 0 0.2em; }
+    span { display: block; text-align: right; font-size: 0.85em; }
+  }
 }

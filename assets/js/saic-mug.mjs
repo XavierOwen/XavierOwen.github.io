@@ -1,21 +1,19 @@
-const root = document.querySelector('[data-saic-mug]');
-const stage = root.querySelector('[data-mug-stage]');
-const canvas = root.querySelector('[data-mug-canvas]');
-const poster = root.querySelector('[data-mug-poster]');
-const status = root.querySelector('[data-mug-status]');
-const controls = root.querySelector('[data-mug-controls]');
-const color = root.querySelector('[data-mug-color]');
-const size = root.querySelector('[data-mug-size]');
-const angle = root.querySelector('[data-mug-angle]');
-const catChoice = root.querySelector('[data-mug-cat]');
-const viewButtons = [...root.querySelectorAll('[data-mug-view]')];
+async function startPreview(root) {
+  const isTote = root.hasAttribute('data-saic-tote');
+  const pink = root.dataset.saicMug === 'pink';
+  const stage = root.querySelector('[data-mug-stage]');
+  const canvas = root.querySelector('[data-mug-canvas]');
+  const poster = root.querySelector('[data-mug-poster]');
+  const status = root.querySelector('[data-mug-status]');
+  const controls = root.querySelector('[data-mug-controls]');
+  const catChoice = root.querySelector('[data-mug-cat]');
+  const viewButtons = [...root.querySelectorAll('[data-mug-view]')];
 
-async function startPreview() {
-  status.textContent = '正在载入马克杯…';
+  status.textContent = '正在载入模型…';
   // The pinned CDN engine is requested only when this component approaches view.
-  const [THREE, { createMug }] = await Promise.all([
+  const [THREE, model] = await Promise.all([
     import('https://cdn.jsdelivr.net/npm/three@0.187.0/+esm'),
-    import(`./saic-mug-geometry.mjs${new URL(import.meta.url).search}`),
+    import(`./${isTote ? 'saic-tote' : 'saic-mug-geometry'}.mjs${new URL(import.meta.url).search}`),
   ]);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -27,7 +25,7 @@ async function startPreview() {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-  const target = new THREE.Vector3(0.3, 1.55, 0);
+  const target = isTote ? new THREE.Vector3(0, 1.96, 0) : new THREE.Vector3(0.36, 1.55, 0);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xb5aa9a, 2.3));
   const key = new THREE.DirectionalLight(0xffffff, 3.2);
   key.position.set(-3, 8, 5);
@@ -40,6 +38,28 @@ async function startPreview() {
   const fill = new THREE.DirectionalLight(0xffffff, 1.3);
   fill.position.set(4, 4, -3);
   scene.add(fill);
+  const bounce = new THREE.DirectionalLight(0xffffff, 1.1);
+  bounce.position.set(-1, -5, 1);
+  scene.add(bounce);
+
+  // Reflected light describes the curved wall of the glazed finish. These
+  // studio panels are visible only in reflections, never in the background.
+  if (pink) {
+    const studio = document.createElement('canvas');
+    studio.width = 512;
+    studio.height = 256;
+    const light = studio.getContext('2d');
+    light.fillStyle = '#101010';
+    light.fillRect(0, 0, 512, 256);
+    light.fillStyle = '#ffffff';
+    light.fillRect(34, 44, 54, 164);
+    light.fillRect(290, 54, 18, 156);
+    light.fillStyle = '#bcbcbc';
+    light.fillRect(146, 12, 230, 58);
+    scene.environment = new THREE.CanvasTexture(studio);
+    scene.environment.mapping = THREE.EquirectangularReflectionMapping;
+    scene.environment.colorSpace = THREE.SRGBColorSpace;
+  }
 
   const loader = new THREE.TextureLoader();
   async function loadTexture(url) {
@@ -49,25 +69,32 @@ async function startPreview() {
     return texture;
   }
 
-  let outerTexture, catTexture;
+  let outerTexture, baseTexture, catTexture, object;
+  let frame = 0;
   try {
-    [outerTexture, catTexture] = await Promise.all([
-      loadTexture(poster.src), loadTexture(catChoice.value),
-    ]);
+    if (isTote) {
+      object = await model.createTote(THREE, root, render);
+    } else {
+      [outerTexture, baseTexture, catTexture] = await Promise.all([
+        loadTexture(poster.src), loadTexture(root.dataset.mugBase),
+        catChoice && loadTexture(catChoice.value),
+      ]);
+      object = model.createMug(THREE, { pink, outerTexture, baseTexture, catTexture });
+      object.group.traverse(mesh => {
+        if (mesh.material === object.ceramic) { mesh.castShadow = true; mesh.receiveShadow = true; }
+      });
+    }
   } catch (error) {
     renderer.dispose();
     throw error;
   }
-  const mug = createMug(THREE, outerTexture, catTexture);
-  mug.group.traverse(mesh => { if (mesh.isMesh) { mesh.castShadow = true; mesh.receiveShadow = true; } });
-  scene.add(mug.group);
+  scene.add(object.group);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.08 }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.085;
   ground.receiveShadow = true;
   scene.add(ground);
 
-  let frame = 0;
   function render() {
     if (frame) return;
     frame = requestAnimationFrame(() => {
@@ -77,67 +104,86 @@ async function startPreview() {
   }
 
   let yaw = 0, elevation = 0.3, distance = 7.3;
+  const pole = Math.PI / 2;
   function updateCamera() {
+    ground.visible = elevation > 0;
     camera.position.set(
       target.x + distance * Math.cos(elevation) * Math.sin(yaw),
       target.y + distance * Math.sin(elevation),
       target.z + distance * Math.cos(elevation) * Math.cos(yaw),
     );
+    // Keep yaw meaningful even when looking straight up at the base.
+    camera.up.set(-Math.sin(elevation) * Math.sin(yaw), Math.cos(elevation), -Math.sin(elevation) * Math.cos(yaw));
     camera.lookAt(target);
     render();
   }
   function setView(view) {
-    yaw = 0;
-    elevation = view === 'inside' ? 1.48 : 0.3;
-    distance = view === 'inside' ? 6.8 : 7.3;
+    if (isTote) {
+      yaw = view === 'back' ? Math.PI : 0;
+      elevation = 0.09;
+      distance = 7.4;
+    } else {
+      yaw = 0;
+      elevation = view === 'inside' ? 1.48 : view === 'base' ? -pole : 0.3;
+      distance = view === 'body' ? 7.3 : 6.8;
+    }
     viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mugView === view)));
     updateCamera();
   }
   function moveView(deltaYaw, deltaElevation, deltaDistance = 0) {
     yaw += deltaYaw;
-    elevation = Math.max(-0.25, Math.min(1.48, elevation + deltaElevation));
+    elevation = Math.max(-pole, Math.min(pole, elevation + deltaElevation));
     distance = Math.max(4.8, Math.min(11, distance + deltaDistance));
     viewButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
     updateCamera();
   }
   viewButtons.forEach(button => button.addEventListener('click', () => setView(button.dataset.mugView)));
 
-  function updatePrint() {
-    mug.setPrint(Number(size.value), Number(angle.value));
-    root.querySelector('[data-mug-size-value]').textContent = `${size.value}%`;
-    root.querySelector('[data-mug-angle-value]').textContent = `${angle.value}°`;
-    root.querySelector('[data-mug-margin]').textContent = `上下各留 ${(100 - Number(size.value)) / 2}% 杯身高度。`;
-    render();
-  }
-  function updateColor() {
-    mug.setColor(color.value);
-    root.querySelector('[data-mug-color-value]').textContent = color.value.toUpperCase();
-    render();
-  }
-  color.addEventListener('input', updateColor);
-  size.addEventListener('input', updatePrint);
-  angle.addEventListener('input', updatePrint);
+  if (controls) {
+    const color = root.querySelector('[data-mug-color]');
+    const size = root.querySelector('[data-mug-size]');
+    const angle = root.querySelector('[data-mug-angle]');
 
-  let catRequest = 0, loadedCat = catChoice.value;
-  catChoice.addEventListener('change', async () => {
-    const request = ++catRequest;
-    const chosen = catChoice.value;
-    status.textContent = '正在更换杯内图案…';
-    try {
-      const texture = await loadTexture(chosen);
-      if (request !== catRequest) { texture.dispose(); return; }
-      mug.setCat(texture);
-      catTexture.dispose();
-      catTexture = texture;
-      loadedCat = chosen;
-      status.textContent = '';
+    function updatePrint() {
+      object.setPrint(Number(size.value), Number(angle.value));
+      root.querySelector('[data-mug-size-value]').textContent = `${size.value}%`;
+      root.querySelector('[data-mug-angle-value]').textContent = `${angle.value}°`;
+      root.querySelector('[data-mug-margin]').textContent = `上下各留 ${(100 - Number(size.value)) / 2}% 杯身高度。`;
       render();
-    } catch {
-      if (request !== catRequest) return;
-      catChoice.value = loadedCat;
-      status.textContent = '猫咪图片未能载入，请再选一次。';
     }
-  });
+    function updateColor() {
+      object.setColor(color.value);
+      root.querySelector('[data-mug-color-value]').textContent = color.value.toUpperCase();
+      render();
+    }
+    color.addEventListener('input', updateColor);
+    size.addEventListener('input', updatePrint);
+    angle.addEventListener('input', updatePrint);
+
+    let catRequest = 0, loadedCat = catChoice.value;
+    catChoice.addEventListener('change', async () => {
+      const request = ++catRequest;
+      const chosen = catChoice.value;
+      status.textContent = '正在更换杯内图案…';
+      try {
+        const texture = await loadTexture(chosen);
+        if (request !== catRequest) { texture.dispose(); return; }
+        object.setCat(texture);
+        catTexture.dispose();
+        catTexture = texture;
+        loadedCat = chosen;
+        status.textContent = '';
+        render();
+      } catch {
+        if (request !== catRequest) return;
+        catChoice.value = loadedCat;
+        status.textContent = '猫咪图片未能载入，请再选一次。';
+      }
+    });
+    updateColor();
+    updatePrint();
+    controls.disabled = false;
+  }
 
   let drag;
   canvas.addEventListener('pointerdown', event => {
@@ -149,7 +195,7 @@ async function startPreview() {
   });
   canvas.addEventListener('pointermove', event => {
     if (!drag || drag.id !== event.pointerId) return;
-    moveView(-(event.clientX - drag.x) * 0.008, (event.clientY - drag.y) * 0.006);
+    moveView(-(event.clientX - drag.x) * 0.008, (event.clientY - drag.y) * Math.PI / canvas.clientHeight);
     drag.x = event.clientX;
     drag.y = event.clientY;
   });
@@ -171,7 +217,7 @@ async function startPreview() {
       ArrowUp: [0, 0.09], ArrowDown: [0, -0.09],
       '+': [0, 0, -0.4], '=': [0, 0, -0.4], '-': [0, 0, 0.4],
     };
-    if (event.key === 'Home') { event.preventDefault(); setView('body'); }
+    if (event.key === 'Home') { event.preventDefault(); setView(isTote ? 'front' : 'body'); }
     else if (actions[event.key]) { event.preventDefault(); moveView(...actions[event.key]); }
   });
 
@@ -184,12 +230,9 @@ async function startPreview() {
     render();
   });
   resize.observe(stage);
-  updateColor();
-  updatePrint();
-  setView('body');
+  setView(isTote ? 'front' : 'body');
   canvas.hidden = false;
   poster.hidden = true;
-  controls.disabled = false;
   viewButtons.forEach(button => { button.disabled = false; });
   status.textContent = '';
 
@@ -197,21 +240,26 @@ async function startPreview() {
     if (event.persisted) return;
     resize.disconnect();
     cancelAnimationFrame(frame);
-    mug.dispose();
+    object.dispose();
     ground.geometry.dispose();
     ground.material.dispose();
-    outerTexture.dispose();
-    catTexture.dispose();
+    outerTexture?.dispose();
+    baseTexture?.dispose();
+    catTexture?.dispose();
+    scene.environment?.dispose();
     renderer.dispose();
   });
 }
 
 const observer = new IntersectionObserver(entries => {
-  if (!entries.some(entry => entry.isIntersecting)) return;
-  observer.disconnect();
-  startPreview().catch(error => {
-    status.textContent = '3D 预览暂时无法载入，请刷新页面或换一个浏览器重试。';
-    console.warn('SAIC mug preview could not load.', error);
-  });
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    const root = entry.target;
+    observer.unobserve(root);
+    startPreview(root).catch(error => {
+      root.querySelector('[data-mug-status]').textContent = '3D 预览暂时无法载入，请刷新页面或换一个浏览器重试。';
+      console.warn('SAIC 3D preview could not load.', error);
+    });
+  }
 }, { rootMargin: '200px' });
-observer.observe(root);
+document.querySelectorAll('[data-saic-mug], [data-saic-tote]').forEach(root => observer.observe(root));

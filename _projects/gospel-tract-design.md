@@ -51,3 +51,5 @@ galleries:
 {% include gospel-galleries.html %}
 
 {% include saic-mug.html %}
+
+{% include saic-tote.html %}

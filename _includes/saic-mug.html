@@ -1,16 +1,18 @@
 {% include base_path %}
 {% assign mug_cats = page.galleries | where: 'id', 'saic-cats' | first %}
-<section class="saic-mug" id="saic-mug" data-saic-mug aria-labelledby="saic-mug-title">
+<section class="saic-mug" id="saic-mug" data-saic-mug="grid" aria-labelledby="saic-mug-title"
+         data-mug-base="{{ site.baseurl }}/images/projects/gospel-designs/saic-mug-love.webp?v={{ asset_version }}">
   <h2 id="saic-mug-title">SAIC 马克杯 · 3D 预览</h2>
   <div class="saic-mug__layout">
     <div class="saic-mug__preview">
       <div class="saic-mug__stage" data-mug-stage>
         <img class="saic-mug__poster" data-mug-poster src="{{ site.baseurl }}/images/projects/gospel-designs/saic-mug-grid.webp?v={{ asset_version }}" width="2048" height="2048" alt="用于马克杯外侧的 SAIC 九宫格图案" loading="lazy">
-        <canvas data-mug-canvas width="960" height="720" tabindex="0" role="img" aria-label="可旋转的 SAIC 马克杯模型" aria-describedby="saic-mug-hint" hidden></canvas>
+        <canvas data-mug-canvas width="960" height="720" tabindex="0" role="img" aria-label="可旋转的 SAIC 马克杯，外底环印 God is love 神就是爱" aria-describedby="saic-mug-hint" hidden></canvas>
       </div>
       <div class="saic-mug__views" aria-label="马克杯视角">
         <button type="button" data-mug-view="body" aria-pressed="true" disabled>看杯身</button>
         <button type="button" data-mug-view="inside" aria-pressed="false" disabled>看杯内</button>
+        <button type="button" data-mug-view="base" aria-pressed="false" disabled>看杯底</button>
       </div>
       <p class="saic-mug__hint" id="saic-mug-hint">拖动旋转，滚轮缩放。聚焦模型后可用方向键旋转、＋／－缩放，Home 恢复杯身视角。</p>
       <p class="saic-mug__status" data-mug-status role="status" aria-live="polite"></p>
@@ -43,6 +45,19 @@
         <p class="saic-mug__hint">猫咪位于杯内最底部，点「看杯内」即可查看。</p>
       </div>
     </fieldset>
+  </div>
+</section>
+<section class="saic-mug saic-mug--pink" id="saic-mug-pink" data-saic-mug="pink" aria-labelledby="saic-mug-pink-title"
+         data-mug-base="{{ site.baseurl }}/images/projects/gospel-designs/saic-mug-gospel.webp?v={{ asset_version }}">
+  <h2 id="saic-mug-pink-title">SAIC 芭比粉马克杯</h2>
+  <div class="saic-mug__preview">
+    <div class="saic-mug__stage" data-mug-stage>
+      <img class="saic-mug__poster" data-mug-poster src="{{ site.baseurl }}/images/projects/gospel-designs/saic-mug-saic.webp?v={{ asset_version }}" width="1063" height="319" alt="芭比粉马克杯上的白色 SAIC 字样" loading="lazy">
+      <canvas data-mug-canvas width="720" height="720" tabindex="0" role="img" aria-label="芭比粉马克杯，杯身下方印有 SAIC，外底沿杯把方向印有 Gospel" aria-describedby="saic-mug-pink-hint" hidden></canvas>
+    </div>
+    <p class="saic-mug__hint" id="saic-mug-pink-hint">向上拖动查看杯底。也可聚焦模型后按方向键旋转，Home 恢复正面。</p>
+    <p class="saic-mug__status" data-mug-status role="status" aria-live="polite"></p>
+    <noscript><p>启用 JavaScript 后即可旋转马克杯。</p></noscript>
   </div>
 </section>
 <script type="module" src="{{ site.baseurl }}/assets/js/saic-mug.mjs?v={{ asset_version }}"></script>

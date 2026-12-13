@@ -4,6 +4,7 @@ export const MUG_OUTER_RADIUS = 1.2;
 const PRINT_RADIUS = MUG_OUTER_RADIUS + 0.004;
 const INITIAL_PRINT_PERCENT = 86;
 const CAT_MAX_SIDE = 1.4;
+const BASE_Y = -0.018;
 
 export function artworkPlacement(percent, aspect) {
   const height = MUG_BODY_HEIGHT * percent / 100;
@@ -21,7 +22,11 @@ export function artworkPlacement(percent, aspect) {
 
 function ceramicProfile(THREE) {
   return [
-    new THREE.Vector2(0, -0.06),
+    new THREE.Vector2(0, BASE_Y),
+    new THREE.Vector2(1.01, BASE_Y),
+    new THREE.Vector2(1.035, -0.027),
+    new THREE.Vector2(1.05, -0.052),
+    new THREE.Vector2(1.063, -0.06),
     new THREE.Vector2(1.08, -0.06),
     new THREE.Vector2(1.14, -0.05),
     new THREE.Vector2(1.185, -0.025),
@@ -55,11 +60,11 @@ function catPlaneSize(texture) {
     : [CAT_MAX_SIDE * aspect, CAT_MAX_SIDE];
 }
 
-export function createMug(THREE, outerTexture, catTexture) {
+export function createMug(THREE, { pink, outerTexture, catTexture, baseTexture }) {
   const group = new THREE.Group();
   const ceramic = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.34,
+    color: pink ? 0xff1493 : 0xffffff,
+    roughness: pink ? 0.28 : 0.34,
     metalness: 0,
   });
 
@@ -85,7 +90,8 @@ export function createMug(THREE, outerTexture, catTexture) {
   group.add(handle);
 
   const printMaterial = new THREE.MeshBasicMaterial({
-    map: outerTexture || null,
+    map: outerTexture,
+    toneMapped: !pink,
     color: 0xffffff,
     transparent: true,
     side: THREE.DoubleSide,
@@ -97,21 +103,28 @@ export function createMug(THREE, outerTexture, catTexture) {
   print.name = 'mug-print';
   group.add(print);
 
-  const catMaterial = new THREE.MeshBasicMaterial({
-    map: catTexture || null,
-    color: 0xffffff,
-    transparent: true,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -1,
-  });
-  const [catWidth, catHeight] = catPlaneSize(catTexture);
-  const cat = new THREE.Mesh(new THREE.PlaneGeometry(catWidth, catHeight), catMaterial);
-  cat.name = 'mug-interior-cat';
-  cat.rotation.x = -Math.PI / 2;
-  cat.position.y = 0.153;
-  group.add(cat);
+  // Local X runs from the cup's centre to the handle. Turn the printed face
+  // down around X so Gospel reads toward the handle when viewed from below.
+  const baseWidth = pink ? 1.8 : 2.06;
+  const base = new THREE.Mesh(
+    new THREE.PlaneGeometry(baseWidth, baseWidth / textureAspect(baseTexture)),
+    new THREE.MeshBasicMaterial({ map: baseTexture, transparent: true, depthWrite: false, toneMapped: false }),
+  );
+  base.name = 'mug-exterior-base';
+  base.rotation.x = Math.PI / 2;
+  base.position.y = BASE_Y - 0.002;
+  group.add(base);
+
+  let cat;
+  if (catTexture) {
+    const catMaterial = printMaterial.clone();
+    catMaterial.map = catTexture;
+    cat = new THREE.Mesh(new THREE.PlaneGeometry(...catPlaneSize(catTexture)), catMaterial);
+    cat.name = 'mug-interior-cat';
+    cat.rotation.x = -Math.PI / 2;
+    cat.position.y = 0.153;
+    group.add(cat);
+  }
 
   const setPrint = (percent, angleDeg = 0) => {
     const placement = artworkPlacement(percent, textureAspect(outerTexture));
@@ -126,7 +139,8 @@ export function createMug(THREE, outerTexture, catTexture) {
       placement.thetaStart,
       placement.thetaLength,
     );
-    print.position.y = placement.y;
+    // The wordmark keeps its Gotham proportions, covering 40% of the circumference.
+    print.position.y = pink ? 0.02 * MUG_BODY_HEIGHT + placement.height / 2 : placement.y;
     print.rotation.y = angleDeg * Math.PI / 180;
   };
 
@@ -134,11 +148,11 @@ export function createMug(THREE, outerTexture, catTexture) {
     const [width, height] = catPlaneSize(texture);
     cat.geometry.dispose();
     cat.geometry = new THREE.PlaneGeometry(width, height);
-    catMaterial.map = texture || null;
-    catMaterial.needsUpdate = true;
+    cat.material.map = texture;
   };
 
-  setPrint(INITIAL_PRINT_PERCENT, 0);
+  const markHeight = 0.4 * 2 * Math.PI * PRINT_RADIUS / textureAspect(outerTexture);
+  setPrint(pink ? 100 * markHeight / MUG_BODY_HEIGHT : INITIAL_PRINT_PERCENT);
 
   return {
     group,
@@ -148,16 +162,21 @@ export function createMug(THREE, outerTexture, catTexture) {
     setPrint,
     setColor(hex) {
       ceramic.color.set(hex);
+      const { r, g, b } = ceramic.color;
+      const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      base.material.color.setHex(luminance > 0.18 ? 0x191919 : 0xffffff);
     },
     setCat,
     dispose() {
       bodyGeometry.dispose();
       handleGeometry.dispose();
       print.geometry.dispose();
-      cat.geometry.dispose();
+      cat?.geometry.dispose();
+      base.geometry.dispose();
       ceramic.dispose();
       printMaterial.dispose();
-      catMaterial.dispose();
+      cat?.material.dispose();
+      base.material.dispose();
     },
   };
 }

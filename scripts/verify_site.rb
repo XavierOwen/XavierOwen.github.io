@@ -24,6 +24,7 @@ COMMANDS = [
   ["node", "--check", "assets/js/nest-vault.mjs"],
   ["node", "--check", "assets/js/nest-planner.mjs"],
   ["node", "--check", "assets/js/saic-mug.mjs"],
+  ["node", "--check", "assets/js/saic-tote.mjs"],
   ["node", "--check", "assets/js/saic-mug-geometry.mjs"],
   ["git", "diff", "--check"]
 ].freeze
