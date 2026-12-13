@@ -17,11 +17,14 @@ COMMANDS = [
   ["node", "scripts/test_language_preference.js"],
   ["node", "scripts/test_wiki_links.js"],
   ["node", "scripts/test_nest_vault.mjs"],
+  ["node", "scripts/test_saic_mug.mjs"],
   ["node", "--check", "assets/js/language-preference.js"],
   ["node", "--check", "assets/js/toc-scrollspy.js"],
   ["node", "--check", "assets/js/wiki-links.js"],
   ["node", "--check", "assets/js/nest-vault.mjs"],
   ["node", "--check", "assets/js/nest-planner.mjs"],
+  ["node", "--check", "assets/js/saic-mug.mjs"],
+  ["node", "--check", "assets/js/saic-mug-geometry.mjs"],
   ["git", "diff", "--check"]
 ].freeze
 

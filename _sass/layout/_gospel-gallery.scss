@@ -155,3 +155,70 @@ body.gospel-lightbox-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .gospel-gallery__item { transition: none; }
 }
+
+.saic-mug {
+  margin: 3rem 0;
+  scroll-margin-top: 5rem;
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(15rem, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  &__stage {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--global-border-color);
+    border-radius: 6px;
+    background: radial-gradient(ellipse at 50% 30%, #fff 0%, #f0eee9 75%);
+
+    canvas, img { display: block; width: 100%; height: 100%; margin: 0; }
+    [hidden] { display: none; }
+    canvas { cursor: grab; touch-action: none; }
+    canvas.is-dragging { cursor: grabbing; }
+    canvas:focus-visible { outline: 3px solid var(--global-link-color); outline-offset: -4px; }
+  }
+
+  &__poster { position: absolute; inset: 0; object-fit: contain; padding: 2rem; }
+  &__views { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+
+  &__views button {
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--global-dark-border-color);
+    border-radius: 4px;
+    color: var(--global-text-color);
+    background: var(--global-bg-color);
+    cursor: pointer;
+
+    &[aria-pressed="true"] { border-color: var(--global-link-color); box-shadow: inset 0 -2px var(--global-link-color); }
+    &:focus-visible { outline: 2px solid var(--global-link-color); outline-offset: 3px; }
+    &:disabled { opacity: 0.5; cursor: wait; }
+  }
+
+  &__controls { min-width: 0; margin: 0; padding: 0; border: 0; }
+  &__control { margin-bottom: 1.3rem; }
+  &__label, &__control > label { font-weight: 600; margin: 0 0 0.6rem; }
+  &__control label { font-size: 0.95em; }
+  &__control output { float: right; font-variant-numeric: tabular-nums; font-weight: 400; }
+  &__control input[type="range"] { height: 32px; padding: 0; margin: 0 0 0.55rem; accent-color: var(--global-link-color); box-shadow: none; border: 0; }
+  &__control select { min-height: 44px; background: var(--global-bg-color); color: var(--global-text-color); }
+  &__control input:focus-visible, &__control select:focus-visible { outline: 2px solid var(--global-link-color); outline-offset: 3px; }
+  &__color { display: flex; align-items: center; gap: 0.75rem; }
+  &__color input[type="color"] { width: 68px; height: 44px; padding: 3px; margin: 0; cursor: pointer; }
+  &__color output { float: none; font-size: 0.85em; }
+  &__hint { margin: 0.5rem 0 0; font-size: 0.8em; line-height: 1.65; }
+  &__status { min-height: 1.5em; margin: 0.4rem 0 0; font-size: 0.8em; }
+}
+
+html[data-theme="dark"] .saic-mug__stage {
+  background: radial-gradient(ellipse at 50% 30%, #585854 0%, #343431 80%);
+}
+
+@media (max-width: 50rem) {
+  .saic-mug__layout { grid-template-columns: 1fr; }
+  .saic-mug__stage { aspect-ratio: 1 / 1; max-height: 31rem; }
+}

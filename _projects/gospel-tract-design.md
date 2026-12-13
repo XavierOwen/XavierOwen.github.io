@@ -49,3 +49,5 @@ galleries:
 这组作品使用 PowerPoint 制作，包括 IIT 与 SAIC 福音单张、经文书签、方形图案、猫猫徽章和唱片造型徽章。图片中的个人联系信息、地址、二维码及聚会详情已用黑色遮盖。
 
 {% include gospel-galleries.html %}
+
+{% include saic-mug.html %}

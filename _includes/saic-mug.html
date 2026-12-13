@@ -1,0 +1,48 @@
+{% include base_path %}
+{% assign mug_cats = page.galleries | where: 'id', 'saic-cats' | first %}
+<section class="saic-mug" id="saic-mug" data-saic-mug aria-labelledby="saic-mug-title">
+  <h2 id="saic-mug-title">SAIC 马克杯 · 3D 预览</h2>
+  <div class="saic-mug__layout">
+    <div class="saic-mug__preview">
+      <div class="saic-mug__stage" data-mug-stage>
+        <img class="saic-mug__poster" data-mug-poster src="{{ site.baseurl }}/images/projects/gospel-designs/saic-mug-grid.webp?v={{ asset_version }}" width="2048" height="2048" alt="用于马克杯外侧的 SAIC 九宫格图案" loading="lazy">
+        <canvas data-mug-canvas width="960" height="720" tabindex="0" role="img" aria-label="可旋转的 SAIC 马克杯模型" aria-describedby="saic-mug-hint" hidden></canvas>
+      </div>
+      <div class="saic-mug__views" aria-label="马克杯视角">
+        <button type="button" data-mug-view="body" aria-pressed="true" disabled>看杯身</button>
+        <button type="button" data-mug-view="inside" aria-pressed="false" disabled>看杯内</button>
+      </div>
+      <p class="saic-mug__hint" id="saic-mug-hint">拖动旋转，滚轮缩放。聚焦模型后可用方向键旋转、＋／－缩放，Home 恢复杯身视角。</p>
+      <p class="saic-mug__status" data-mug-status role="status" aria-live="polite"></p>
+      <noscript><p>启用 JavaScript 后即可旋转和调整马克杯。</p></noscript>
+    </div>
+    <fieldset class="saic-mug__controls" data-mug-controls disabled>
+      <legend class="screen-reader-text">马克杯设置</legend>
+      <div class="saic-mug__control">
+        <label for="saic-mug-color">1 · 杯身颜色</label>
+        <div class="saic-mug__color">
+          <input type="color" id="saic-mug-color" data-mug-color value="#ffffff">
+          <output for="saic-mug-color" data-mug-color-value>#FFFFFF</output>
+        </div>
+      </div>
+      <div class="saic-mug__control">
+        <p class="saic-mug__label">2 · 外侧九宫格</p>
+        <label for="saic-mug-size">图案高度 <output for="saic-mug-size" data-mug-size-value>86%</output></label>
+        <input type="range" id="saic-mug-size" data-mug-size min="30" max="100" step="1" value="86" aria-describedby="saic-mug-print-hint">
+        <label for="saic-mug-angle">绕杯位置 <output for="saic-mug-angle" data-mug-angle-value>0°</output></label>
+        <input type="range" id="saic-mug-angle" data-mug-angle min="-180" max="180" step="1" value="0" aria-describedby="saic-mug-print-hint">
+        <p class="saic-mug__hint" id="saic-mug-print-hint">保持原图比例，始终上下居中。<span data-mug-margin>上下各留 7% 杯身高度。</span></p>
+      </div>
+      <div class="saic-mug__control">
+        <label for="saic-mug-cat">3 · 杯内底部的猫</label>
+        <select id="saic-mug-cat" data-mug-cat>
+          {% for file in mug_cats.images %}
+          <option value="{{ site.baseurl }}/images/projects/gospel-designs/{{ file | replace: 'saic-cat-', 'saic-mug-cat-' }}?v={{ asset_version }}">{{ mug_cats.labels[forloop.index0] }}</option>
+          {% endfor %}
+        </select>
+        <p class="saic-mug__hint">猫咪位于杯内最底部，点「看杯内」即可查看。</p>
+      </div>
+    </fieldset>
+  </div>
+</section>
+<script type="module" src="{{ site.baseurl }}/assets/js/saic-mug.mjs?v={{ asset_version }}"></script>
