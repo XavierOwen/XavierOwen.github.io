@@ -148,6 +148,21 @@ async function startPreview(root) {
     const angleText = controls.querySelector('[data-mug-angle-value]');
     const margin = controls.querySelector('[data-mug-margin]');
     const colorText = controls.querySelector('[data-mug-color-value]');
+    const baseSize = controls.querySelector('[data-mug-base-size]');
+
+    if (baseSize) {
+      const baseSizeText = controls.querySelector('[data-mug-base-size-value]');
+      function updateBaseSize() {
+        object.setBaseSize(Number(baseSize.value));
+        baseSizeText.textContent = `${baseSize.value}%`;
+        baseSize.setAttribute('aria-valuetext', baseSizeText.textContent);
+      }
+      updateBaseSize();
+      baseSize.addEventListener('input', () => {
+        updateBaseSize();
+        setView('base');
+      });
+    }
 
     function updatePrint() {
       object.setPrint(Number(size.value), Number(angle.value));

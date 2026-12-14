@@ -171,6 +171,9 @@ export function createMug(THREE, { pink, outerTexture, catTexture, baseTexture }
     print,
     cat,
     setPrint,
+    setBaseSize(percent) {
+      base.scale.setScalar(percent / 100);
+    },
     setColor(hex) {
       ceramic.color.set(hex);
       const { r, g, b } = ceramic.color;

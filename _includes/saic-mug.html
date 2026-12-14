@@ -43,6 +43,12 @@
           <label for="{{ mug_id }}-angle">绕杯位置 <output for="{{ mug_id }}-angle" data-mug-angle-value>0°</output></label>
           <input type="range" id="{{ mug_id }}-angle" data-mug-angle min="-180" max="180" step="1" value="0">
         </div>
+        {% if include.variant == 'pink' %}
+        <div class="saic-mug__control">
+          <label for="{{ mug_id }}-base-size">杯底 Gospel 大小 <output for="{{ mug_id }}-base-size" data-mug-base-size-value>100%</output></label>
+          <input type="range" id="{{ mug_id }}-base-size" data-mug-base-size min="30" max="110" step="1" value="100" aria-valuetext="100%">
+        </div>
+        {% endif %}
       </fieldset>
     </details>
   </div>
