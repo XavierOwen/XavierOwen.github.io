@@ -1,0 +1,27 @@
+{% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+{% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date_to_xmlschema }}">{% endif %}
+{% unless page.header.overlay_color or page.header.overlay_image %}
+<header class="article-header">
+  {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
+  <div class="article-byline">
+    {% if page.date %}
+      <time itemprop="datePublished" datetime="{{ page.date | date_to_xmlschema }}">
+        <span data-language-copy="zh">{{ page.date | date: "%Y年%-m月%-d日" }}</span>
+        <span data-language-copy="en">{{ page.date | date: "%B %-d, %Y" }}</span>
+      </time>
+    {% endif %}
+    {% if page.type %}<span>{{ page.type }}</span>{% endif %}
+    {% if page.venue %}<i>{{ page.venue }}</i>{% endif %}
+    {% assign kind = site.data.article_kinds[page.category] %}
+    {% if kind %}
+      <a href="{{ site.category_archive.path | relative_url }}#{{ page.category | slugify }}">
+        {% include category-label.html key=page.category %}
+      </a>
+    {% endif %}
+    {% if page.content_id %}{% include article-language.html %}{% endif %}
+    {% if page.read_time %}<span>{% include read-time.html %}</span>{% endif %}
+    {% if page.tags contains "未完成" %}<span data-language-copy="zh">未完成</span><span data-language-copy="en">In progress</span>{% endif %}
+  </div>
+  {% if site.tag_archive.type and page.tags[0] %}{% include tag-list.html %}{% endif %}
+</header>
+{% endunless %}

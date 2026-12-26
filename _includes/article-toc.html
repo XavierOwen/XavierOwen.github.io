@@ -1,0 +1,15 @@
+{%- capture article_toc -%}
+  {% include toc.html html=include.html sanitize=true class="toc__left" h_min=2 h_max=3 skip_no_ids=true %}
+{%- endcapture -%}
+{%- assign toc_items = article_toc | split: '<li' | size -%}
+{%- if toc_items > 2 -%}
+<nav class="article-toc" aria-label="本文目录 · Contents">
+  <details class="article-toc__disclosure" open>
+    <summary><span data-language-copy="zh">本文目录</span><span data-language-copy="en">Contents</span></summary>
+    <div class="article-toc__panel">
+      <button type="button" class="article-toc__expand" aria-pressed="false" hidden></button>
+      {{ article_toc }}
+    </div>
+  </details>
+</nav>
+{%- endif -%}

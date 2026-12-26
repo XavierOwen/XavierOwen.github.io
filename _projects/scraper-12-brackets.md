@@ -18,7 +18,7 @@ permalink: "/games/scraper-12-brackets"
 date: 2025-08-25
 ---
 
-# 在线抓取十二篮内容
+## 在线抓取十二篮内容
 
 [原文链接](https://pages.uoregon.edu/fyin/%E7%81%B5%E7%B2%AE/%E5%8D%81%E4%BA%8C%E7%AF%AE/%E5%8D%81%E4%BA%8C%E7%AF%AE%20%E7%9B%AE%E5%BD%95.htm)
 

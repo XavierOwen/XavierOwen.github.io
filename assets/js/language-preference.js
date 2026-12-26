@@ -110,7 +110,7 @@
     }
 
     // Keep the reader's deep link when both languages are sections of one work.
-    if (context.hasAttribute("data-language-sections") || !allowRedirect || !needsRedirect(currentLanguage, language, target.available, target.url)) {
+    if (contextType !== "route" || !allowRedirect || !needsRedirect(currentLanguage, language, target.available, target.url)) {
       return false;
     }
 
@@ -144,10 +144,10 @@
       } else {
         choice.removeAttribute("aria-current");
       }
-      if (!context || !choiceLanguage) return;
+      if (!context || context.dataset.languageContext !== "route" || !choiceLanguage) return;
 
       const target = languageTarget(context.dataset, choiceLanguage);
-      if (target.url) choice.href = target.url;
+      if (target.url) choice.href = withCurrentFragment(target.url, documentObject.location).href;
     });
   }
 
@@ -173,6 +173,7 @@
         const language = normalizeLanguage(choice.dataset.languageChoice);
         if (!language || !SUPPORTED_LANGUAGES.includes(language)) return;
 
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         storeLanguage(windowObject.localStorage, language);
         documentObject.documentElement.dataset.uiLanguage = language;
         documentObject.documentElement.dataset.languagePreferenceSource = "stored";
@@ -181,13 +182,14 @@
 
         const context = choice.closest("[data-language-context]") || primaryContext;
         if (!context) {
+          event.preventDefault();
           announceLanguage(documentObject, language, "stored");
           return;
         }
 
         const target = languageTarget(context.dataset, language);
         const currentLanguage = normalizeLanguage(context.dataset.languageCurrent);
-        if (!context.hasAttribute("data-language-sections") && (!target.available || currentLanguage === language)) {
+        if (context.dataset.languageContext !== "route" || !target.available || currentLanguage === language) {
           event.preventDefault();
         }
         updateContext(context, language, windowObject, false);

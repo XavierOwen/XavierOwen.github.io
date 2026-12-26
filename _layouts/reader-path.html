@@ -31,8 +31,7 @@ layout: default
       data-en-available="true">
   <header class="reader-path__header">
     <div class="reader-path__tools">
-      <a class="reader-path__back" href="{{ '/' | relative_url }}" aria-label="{% if page.ui_language == 'zh' %}返回首页{% else %}Back to home{% endif %}">←</a>
-      <a class="reader-path__language" href="{{ page.alternate_url | relative_url }}" hreflang="{% if page.ui_language == 'zh' %}en{% else %}zh{% endif %}" data-language-choice="{% if page.ui_language == 'zh' %}en{% else %}zh{% endif %}">{% if page.ui_language == 'zh' %}EN{% else %}中{% endif %}</a>
+      <a class="reader-path__back" href="{% if page.ui_language == 'zh' %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}">{% if page.ui_language == 'zh' %}← 首页{% else %}← Home{% endif %}</a>
     </div>
     <p class="reader-path__eyebrow">{% if page.ui_language == "zh" %}{{ path.eyebrow_zh }}{% else %}{{ path.eyebrow_en }}{% endif %}</p>
     <h1>{% if page.ui_language == "zh" %}{{ path.label_zh }}{% else %}{{ path.label_en }}{% endif %}</h1>
@@ -45,7 +44,7 @@ layout: default
   {% if page.archive %}
     <section class="reader-path__section" aria-labelledby="archive-title">
       <div class="reader-path__section-heading">
-        <h2 id="archive-title">{% if page.ui_language == "zh" %}{{ ui.archive_zh }}{% else %}{{ ui.archive_en }}{% endif %}</h2>
+        <h2 id="archive-title">{% if page.ui_language == "zh" %}{{ ui.archive_zh }}{% else %}{{ ui.archive_en }}{% endif %} · {{ path_items.size }}</h2>
         <a href="{{ page.landing_url | relative_url }}">{% if page.ui_language == "zh" %}{{ ui.back_to_path_zh }}{% else %}{{ ui.back_to_path_en }}{% endif %}</a>
       </div>
       <div class="reader-path__ledger">

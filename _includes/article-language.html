@@ -1,42 +1,29 @@
-{% assign language_index = site.data["content-index"] %}
-{% assign language_item = nil %}
-{% for indexed_item in language_index.items %}
-  {% if indexed_item.content_id == page.content_id %}
-    {% assign language_item = indexed_item %}
-    {% break %}
-  {% endif %}
-{% endfor %}
+{% assign language_item = site.data["content-index"].items | where: 'content_id', page.content_id | first %}
 {% if language_item %}
-  {% assign zh_version = language_item.versions.zh %}
-  {% assign en_version = language_item.versions.en %}
-  {% assign original_version = language_item.versions[language_item.original_language] %}
-  {% assign zh_url = zh_version.url | default: original_version.url %}
-  {% assign en_url = en_version.url | default: original_version.url %}
-  {% if page.language_sections %}
-  {% comment %}A bilingual original has one canonical page. Its sections need not be translations of one another.{% endcomment %}
-  <aside class="article-language" aria-label="本文语言 · Article languages"
-         data-language-context="article" data-language-current="{{ page.language }}"
-         data-language-sections data-zh-url="#zh" data-en-url="#en">
-    {% include article-sections.html labels=page.language_sections %}
-  </aside>
-  {% else %}
-  <aside class="article-language"
-         aria-label="Article language"
-         data-language-context="article"
-         data-language-current="{{ page.language }}"
-         data-original-language="{{ language_item.original_language }}"
-         data-zh-url="{{ zh_url | relative_url }}"
-         data-en-url="{{ en_url | relative_url }}"
-         data-zh-available="{% if zh_version %}true{% else %}false{% endif %}"
-         data-en-available="{% if en_version %}true{% else %}false{% endif %}">
-    <nav class="language-choices" aria-label="{% if page.language == 'zh' %}选择界面语言{% else %}Choose interface language{% endif %}">
-      <a class="language-choice" href="{{ zh_url | relative_url }}" data-language-choice="zh" hreflang="zh" aria-label="选择中文界面">中</a>
-      <a class="language-choice" href="{{ en_url | relative_url }}" data-language-choice="en" hreflang="en" aria-label="Choose English interface">EN</a>
-    </nav>
-    <p class="article-language__fallback" data-language-fallback role="status" aria-live="polite" hidden>
-      <span data-language-copy="zh">本文尚无经作者审核的中文版本，现显示英文原文。</span>
-      <span data-language-copy="en">This work does not yet have an author-reviewed English version. The Chinese original is shown.</span>
-    </p>
-  </aside>
-  {% endif %}
+  {% assign other_language = 'en' %}
+  {% if page.language == 'en' %}{% assign other_language = 'zh' %}{% endif %}
+  {% assign alternate = language_item.versions[other_language] %}
+  <span class="article-language" data-language-context="article" data-language-current="{{ page.language }}"
+        data-original-language="{{ language_item.original_language }}"
+        data-zh-available="{% if language_item.versions.zh %}true{% else %}false{% endif %}"
+        data-en-available="{% if language_item.versions.en %}true{% else %}false{% endif %}"
+        {% if page.language_sections %}data-language-sections{% endif %}>
+    {% if include.standalone %}
+      <span class="language-choices">
+        <a class="language-choice" href="{{ page.url | relative_url }}" data-language-choice="zh" aria-label="选择中文界面">中</a>
+        <a class="language-choice" href="{{ page.url | relative_url }}" data-language-choice="en" aria-label="Choose English interface">EN</a>
+      </span>
+    {% elsif page.language_sections %}
+      <span data-language-copy="zh">中英双语</span><span data-language-copy="en">Chinese &amp; English</span>
+    {% else %}
+      <span data-language-copy="zh">{% if page.language == 'zh' %}中文{% else %}英文{% endif %}{% if page.language == language_item.original_language %}原文{% else %}译文{% endif %}</span>
+      <span data-language-copy="en">{% if page.language == 'zh' %}Chinese{% else %}English{% endif %} {% if page.language == language_item.original_language %}original{% else %}translation{% endif %}</span>
+      {% if alternate %}
+        <a href="{{ alternate.url | relative_url }}" hreflang="{{ other_language }}">
+          <span data-language-copy="zh">{% if other_language == language_item.original_language %}阅读原文{% else %}阅读译文{% endif %}</span>
+          <span data-language-copy="en">{% if other_language == language_item.original_language %}Read original{% else %}Read translation{% endif %}</span>
+        </a>
+      {% endif %}
+    {% endif %}
+  </span>
 {% endif %}

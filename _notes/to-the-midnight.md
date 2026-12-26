@@ -20,7 +20,7 @@ language_sections:
   en: English
 ---
 
-配乐 · Daniel Barenboim · Verdi: Messa da Requiem (Edited David Rosen)
+参考背景音乐 · Daniel Barenboim · Verdi: Messa da Requiem (Edited David Rosen)
 {: .small}
 
 ## English

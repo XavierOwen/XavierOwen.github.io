@@ -1,113 +1,128 @@
-(function(){
-    // Add no-spy class to h4-h6 elements
-    document.querySelectorAll('h4, h5, h6').forEach(h => {
-        h.classList.add('no-spy');
-    });
-
-    // 1) 收集 TOC 链接和正文标题
-    const toc = document.querySelector('.toc__left');
-    if (!toc) return;
-
-    const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
-    if (!links.length) return;
-
-    // 允许的标题层级（与 TOC 设置匹配）
-    const selectors = ['h2','h3'];
-    const headings = Array.from(document.querySelectorAll(selectors.join(',')))
-        .filter(h => h.id && !h.closest('.no-spy'));
-
-    // 建立 #id -> <a> 映射
-    const map = new Map();
-    links.forEach(a => {
-        const id = decodeURIComponent(a.getAttribute('href').slice(1));
-        map.set(id, a);
-    });
-
-    // 2) Intercept TOC navigation in the capture phase. This keeps semantic
-    // anchor hrefs intact for keyboards, copying, and no-JavaScript fallback,
-    // while preventing the bundled jQuery handler from fighting this offset.
-    document.addEventListener('click', event => {
-        const link = event.target.closest?.('a[href^="#"]');
-        if (!link || !links.includes(link)) return;
-
-        const href = link.getAttribute('href');
-        const id = decodeURIComponent(href.slice(1));
-        const target = document.getElementById(id);
-        if (!target) return;
-
-        event.preventDefault();
-        event.stopImmediatePropagation();
-
-        // Pause the scrollspy to avoid conflicts.
-        pauseSpy(100);
-
-        // Calculate the scroll position, accounting for the masthead and an extra offset.
-        const masthead = document.querySelector('.masthead');
-        const mastheadHeight = masthead ? masthead.offsetHeight : 0;
-        const fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
-        const extraOffset = 0.5 * fontSize; // 0.5em in pixels
-        const endY = target.getBoundingClientRect().top + window.scrollY - mastheadHeight - extraOffset;
-
-        window.scrollTo(0, endY);
-        history.replaceState(null, '', href);
-        setActive(link);
-    }, true);
-
-    // 3) 观察正文标题进入视口
-    let spyPausedUntil = 0;
-    const pauseSpy = (ms) => { spyPausedUntil = Date.now() + ms; };
-
-    const setActive = (a) => {
-        links.forEach(x => {
-            x.classList.remove('is-active');
-            x.style.color = '#666';
-        });
-        if (!a) return;
-        a.classList.add('is-active');
-        a.style.color = '#000';
-        // 让当前项在 TOC 容器内可见
-        if (toc && typeof toc.scrollTo === 'function') {
-            a.scrollIntoView({ block: 'nearest' });
+(() => {
+  "use strict";
+  const nav = document.querySelector(".article-toc");
+  if (!nav) return;
+  const disclosure = nav.querySelector(".article-toc__disclosure");
+  const list = nav.querySelector(".toc__left");
+  const expand = nav.querySelector(".article-toc__expand");
+  if (!disclosure || !list || !expand) return;
+  const mobile = window.matchMedia("(max-width: 60rem)");
+  const links = Array.from(list.querySelectorAll("a[href^='#']"));
+  const targets = links.map(link => {
+    try { return document.getElementById(decodeURIComponent(link.hash.slice(1))); }
+    catch { return null; }
+  });
+  if (!targets[0]) return;
+  // Art series already have a cover in the body. Reuse it without a second catalogue.
+  if (nav.closest(".reading--gallery")) {
+    targets.forEach((heading, i) => {
+      if (heading?.tagName !== "H2") return;
+      let section = heading.nextElementSibling;
+      while (section && section.tagName !== "H2") {
+        const cover = section.querySelector("img");
+        if (cover) {
+          const thumb = new Image(42, 34);
+          thumb.alt = "";
+          thumb.loading = "lazy";
+          thumb.src = cover.src;
+          links[i].prepend(thumb);
+          break;
         }
-
-        // Add progress indicator
-        const progress = Math.min(100, (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100);
-        a.style.background = `linear-gradient(to right, var(--global-link-color-hover) ${progress}%, transparent ${progress}%)`;
-    };
-
-    // rootMargin 调整触发点（顶部下移 20% 处触发）
-    const io = new IntersectionObserver((entries) => {
-        if (Date.now() < spyPausedUntil) return; // 点击滚动期间跳过
-        // 取当前最靠上的正在可见的 heading
-        const visible = entries
-            .filter(en => en.isIntersecting)
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (!visible) return;
-
-        const a = map.get(visible.target.id);
-        if (a) setActive(a);
-    }, {
-        root: null,
-        threshold: [0, 0.1],         // 进入一点点就算可见
-        rootMargin: '-20% 0px -70% 0px'
+        section = section.nextElementSibling;
+      }
     });
-
-    headings.forEach(h => io.observe(h));
-
-    // 4) 初始状态：根据 URL hash 或第一个 heading
-    const init = () => {
-        const hash = decodeURIComponent(location.hash.replace('#',''));
-        const a = map.get(hash) || map.get(headings[0]?.id);
-        if (a) setActive(a);
-    };
-    init();
-
-    // Debounced resize handler
-    let resizeTimeout;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-            pauseSpy(200);
-        }, 100);
+  }
+  const groups = [];
+  Array.from(list.children).forEach(item => {
+    const children = Array.from(item.children).find(child => child.tagName === "UL");
+    if (!children) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "article-toc__group-toggle";
+    const title = item.querySelector("a").textContent.trim();
+    item.insertBefore(button, children);
+    const group = { item, children, button, title };
+    groups.push(group);
+    button.addEventListener("click", () => setGroup(group, button.getAttribute("aria-expanded") !== "true"));
+  });
+  function setGroup(group, open) {
+    group.button.setAttribute("aria-expanded", String(open));
+    group.children.hidden = !open;
+  }
+  let allOpen = false;
+  let active = -1;
+  function updateLabels() {
+    const chinese = document.documentElement.dataset.uiLanguage === "zh";
+    expand.textContent = allOpen ? (chinese ? "收起其余章节" : "Collapse other chapters") : (chinese ? "展开全部" : "Expand all");
+    groups.forEach(({ button, title }) => {
+      button.setAttribute("aria-label", (chinese ? "展开或收起 " : "Toggle subsections of ") + title);
     });
+  }
+  updateLabels();
+  document.addEventListener("site-language-change", updateLabels);
+  function setActive(index) {
+    if (index === active) return;
+    active = index;
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    if (!allOpen) groups.forEach(group => setGroup(group, group.item.contains(links[index])));
+    if (disclosure.open && links[index]) {
+      const box = list.getBoundingClientRect();
+      const link = links[index].getBoundingClientRect();
+      if (link.top < box.top || link.bottom > box.bottom) list.scrollTop += link.top - box.top;
+    }
+  }
+  function update() {
+    const offset = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)
+      + (parseFloat(getComputedStyle(targets[0]).scrollMarginTop) || 0) + 2;
+    let index = 0;
+    targets.forEach((target, i) => {
+      if (target && target.getBoundingClientRect().top <= offset) index = i;
+    });
+    // A short final section may never reach the masthead. Prefer its fragment
+    // at the end of the document without changing the browser's history.
+    if (window.scrollY + window.innerHeight >= document.body.scrollHeight - 2) {
+      const requested = links.findIndex(link => link.hash === window.location.hash);
+      const target = targets[requested];
+      const top = target?.getBoundingClientRect().top;
+      if (top >= offset - 2 && top < window.innerHeight) index = requested;
+    }
+    setActive(index);
+  }
+  expand.hidden = groups.length === 0;
+  expand.addEventListener("click", () => {
+    allOpen = !allOpen;
+    groups.forEach(group => setGroup(group, allOpen || group.item.contains(links[active])));
+    updateLabels();
+    expand.setAttribute("aria-pressed", String(allOpen));
+  });
+  function adapt() { disclosure.open = !mobile.matches; }
+  adapt();
+  mobile.addEventListener("change", adapt);
+  nav.addEventListener("keydown", event => {
+    if (event.key === "Escape" && mobile.matches && disclosure.open) {
+      disclosure.open = false;
+      disclosure.querySelector("summary").focus();
+    }
+  });
+  list.addEventListener("click", event => {
+    const link = event.target.closest("a[href^='#']");
+    if (!link) return;
+    // Native anchors create history entries and support modified clicks.
+    if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && mobile.matches) {
+      disclosure.open = false;
+    }
+  });
+  let scheduled = false;
+  window.addEventListener("scroll", () => {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(() => { update(); scheduled = false; });
+  }, { passive: true });
+  window.addEventListener("hashchange", update);
+  window.addEventListener("load", update);
+  window.addEventListener("resize", update);
+  update();
 })();

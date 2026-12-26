@@ -19,10 +19,6 @@ layout: default
       data-en-available="true">
   <header class="profile-page__header">
     <a class="profile-page__back" href="{% if page.ui_language == 'zh' %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}">← {{ copy.home_label }}</a>
-    <nav class="language-choices" aria-label="{% if page.ui_language == 'zh' %}选择界面语言{% else %}Choose interface language{% endif %}">
-      <a class="language-choice" href="{{ profile_zh_url | relative_url }}" data-language-choice="zh" hreflang="zh" aria-label="选择中文界面"{% if page.ui_language == 'zh' %} aria-current="true"{% endif %}>中</a>
-      <a class="language-choice" href="{{ profile_en_url | relative_url }}" data-language-choice="en" hreflang="en" aria-label="Choose English interface"{% if page.ui_language == 'en' %} aria-current="true"{% endif %}>EN</a>
-    </nav>
   </header>
   <article class="profile-page__body">
     <p class="profile-page__eyebrow">{{ copy.eyebrow }}</p>

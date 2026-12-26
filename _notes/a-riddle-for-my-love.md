@@ -61,7 +61,7 @@ language_sections:
 
 见字如面，小短篇敬送众生。
 
-配乐 · Olivia Rodrigo · happier (Explicit)
+参考背景音乐 · Olivia Rodrigo · happier (Explicit)
 {: .small}
 
 ## English chapters

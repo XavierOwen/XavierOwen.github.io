@@ -1,0 +1,105 @@
+// Keep narrow measures independent of the theme's floated profile sidebar.
+#main.reading {
+  --reading-width: 39em;
+  --global-link-color: #23677a;
+  --reading-muted: #59676d;
+  max-width: 1240px;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  margin: clamp(1.5rem, 4vw, 3.25rem) auto 3rem;
+  animation: none; // A transformed parent traps the mobile fixed contents menu.
+  font-size: clamp(1rem, calc(.9rem + .25vw), 1.0556rem);
+  line-height: 1.75;
+  &:before, &:after { display: none; }
+
+  &.reading--verse { --reading-width: 34em; }
+  &.reading--lesson { --reading-width: 960px; }
+  &.reading--gallery { --reading-width: 1160px; }
+
+  .page, .page__inner-wrap, .page__content {
+    float: none;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    clear: none;
+  }
+  .page { max-width: var(--reading-width); margin-inline: auto; }
+  .page__title {
+    margin: 0;
+    font-size: clamp(1.65rem, 3.4vw, 2.4rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .article-header {
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid var(--global-border-color);
+    margin-bottom: 1.6rem;
+  }
+  .article-byline, .page__taxonomy, .article-footer, .publication-resources, .small {
+    font: normal .85rem/1.65 $sans-serif;
+    color: var(--reading-muted);
+  }
+  .article-byline, .article-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem 1rem;
+    margin-top: .7rem;
+  }
+  .article-byline a, .article-footer a { text-underline-offset: .18em; }
+  .article-footer {
+    border-top: 1px solid var(--global-border-color);
+    margin-top: 2rem;
+    padding-top: 1rem;
+  }
+  .article-footer button {
+    margin-left: auto;
+    background: transparent;
+    border: 0;
+    color: var(--global-link-color);
+    font: inherit;
+    cursor: pointer;
+    padding: .5rem 0;
+    text-decoration: underline;
+  }
+  .article-footer__status:empty { display: none; }
+  .page__taxonomy { margin: .4rem 0 0; }
+  .page__taxonomy-item { margin: 0; padding: 0; border: 0; }
+  .publication-resources a { margin-right: 1rem; }
+  .page__content {
+    overflow-wrap: anywhere;
+    h2 { font-size: 1.38em; }
+    h3 { font-size: 1.16em; }
+    blockquote, .footnotes { font-size: .94em; color: var(--reading-muted); }
+    [id] { scroll-margin-top: 1rem; }
+    a { text-underline-offset: .2em; }
+    img, video, iframe, svg { max-width: 100%; }
+    .verse-echo { margin-block: 1.5rem; }
+    .table-scroll { margin: 1em 0; }
+    .table-scroll table { margin: 0; overflow-wrap: normal; }
+  }
+  &.reading--lesson .page__content > blockquote,
+  &.reading--lesson .page__content > p:not(:has(img)),
+  &.reading--gallery .page__content > p:not(:has(img)) { max-width: 780px; }
+
+  @media (min-width: 60.001rem) {
+    &.reading--with-toc {
+      display: grid;
+      grid-template-columns: clamp(240px, 21vw, 280px) minmax(0, 1fr);
+      column-gap: clamp(1.5rem, 4vw, 3rem);
+      justify-content: center;
+      max-width: calc(var(--reading-width) + 440px);
+      .page { margin-left: 0; }
+    }
+    &.reading--gallery.reading--with-toc { max-width: 1500px; }
+  }
+}
+html[data-theme="dark"] #main.reading {
+  --global-link-color: #93e1f1;
+  --reading-muted: #e0e2e2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main, .masthead, .page__footer { animation: none; }
+  .navicon, .navicon:before, .navicon:after { transition: none; }
+}

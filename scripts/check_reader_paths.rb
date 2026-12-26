@@ -5,6 +5,7 @@ require "json"
 require "set"
 
 ROOT = File.expand_path("..", __dir__)
+SITE = ENV.fetch("SITE_DIR", File.join(ROOT, "_site"))
 INDEX = JSON.parse(File.read(File.join(ROOT, "_data/content-index.json"), encoding: "UTF-8"))
 PATH_KEYS = %w[research-teaching notes-writing faith-spirituality projects-creation].freeze
 LANGUAGES = %w[zh en].freeze
@@ -12,7 +13,7 @@ LANGUAGES = %w[zh en].freeze
 def rendered_path(path_key, language, archive: false)
   prefix = language == "en" ? "en/" : ""
   suffix = archive ? "/archive" : ""
-  File.join(ROOT, "_site/#{prefix}paths/#{path_key}#{suffix}/index.html")
+  File.join(SITE, "#{prefix}paths/#{path_key}#{suffix}/index.html")
 end
 
 def content_ids(html)
@@ -56,6 +57,8 @@ PATH_KEYS.each do |path_key|
 
     html_language = language == "en" ? "en" : "zh"
     raise "page language is incorrect for #{path_key}/#{language}" unless landing_html.include?(%(<html lang="#{html_language}"))
+    raise "duplicate language controls for #{path_key}/#{language}" if landing_html.include?(%(<a class="reader-path__language"))
+    raise "missing archive count for #{path_key}/#{language}" unless archive_html.include?(%(<h2 id="archive-title">#{language == "zh" ? "完整档案" : "Complete archive"} · #{path_items.size}</h2>))
   end
 end
 

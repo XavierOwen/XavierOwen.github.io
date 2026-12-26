@@ -42,7 +42,7 @@ unless MAIN_CSS.file?
   failures << "Compiled stylesheet is missing: #{MAIN_CSS.relative_path_from(ROOT)}"
 else
   css = MAIN_CSS.read
-  %w[.manifesto-home__frame .reader-path__item .language-choice].each do |selector|
+  %w[.manifesto-home__frame .reader-path__item .masthead__language-choice .article-toc].each do |selector|
     failures << "Compiled main.css is missing #{selector}." unless css.include?(selector)
   end
 end

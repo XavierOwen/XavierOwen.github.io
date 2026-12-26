@@ -19,7 +19,7 @@ date: 2025-08-23
 toc: true
 ---
 
-# Hello Algorithm notes
+## Hello Algorithm notes
 
 书本链接：[下载](https://github.com/krahets/hello-algo/releases/) \| [在线阅读](https://www.hello-algo.com/chapter_hello_algo/)
 

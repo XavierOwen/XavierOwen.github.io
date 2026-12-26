@@ -19,7 +19,7 @@ date: 2025-09-17
 toc: true
 ---
 
-# We are the World 一即一切
+## We are the World 一即一切
 
 ## Scores
 

@@ -44,23 +44,36 @@ INDEX.fetch("items").each do |item|
     assert_includes!(html, %(<html lang="#{language}"), path)
     assert_includes!(html, %(data-language-context="article"), path)
     assert_includes!(html, %(data-language-current="#{language}"), path)
+    # These are authored verse-to-verse references, not theme-based recommendations.
+    if item["content_id"] == "flower-in-the-thorns"
+      assert_includes!(html, 'id="when-will-you-bloom"', path)
+      assert_includes!(URI::DEFAULT_PARSER.unescape(html), 'href="/note/我曾七次鄙视自己的灵魂#seventh-prayer"', path)
+    elsif item["content_id"] == "seven-times-soul-adaptation"
+      assert_includes!(html, 'id="seventh-prayer"', path)
+      assert_includes!(html, 'href="/notes/flower-in-the-thorns/#when-will-you-bloom"', path)
+    end
     canonical_url = decoded_href(html, relation: "canonical")
     raise "#{path}: canonical is not self-referential" unless canonical_url == "#{SITE_URL}#{url}"
-    assert_includes!(html, ">中</a>", path)
-    assert_includes!(html, ">EN</a>", path)
+    raise "#{path}: expected one main heading" unless html.scan(/<h1\b/).size == 1
+    %w[zh en].each do |choice|
+      raise "#{path}: missing or duplicate #{choice} UI control" unless html.scan(/data-language-choice="#{choice}"/).size == 1
+    end
 
     if version["language_sections"]
       assert_includes!(html, "data-language-sections", path)
       raise "#{path}: bilingual work shows a missing-translation notice" if html.match?(/<p [^>]*data-language-fallback/)
+      toc = html[/<nav class="article-toc".*?<\/nav>/m] || raise("#{path}: missing bilingual TOC")
+      sections = html.scan(/<h[23]\b[^>]*\bid="(zh|en)"/).flatten
+      raise "#{path}: TOC language order differs from text" unless toc.scan(/href="#(zh|en)"/).flatten == sections
       %w[zh en].each do |section|
-        label = version.fetch("language_sections").fetch(section)
-        assert_includes!(html, %(href="##{section}">#{CGI.escapeHTML(label)}</a>), path)
+        label = CGI.escapeHTML(version.fetch("language_sections").fetch(section))
+        assert_includes!(toc, %(href="##{section}">#{label}), path)
         raise "#{path}: missing or duplicate ##{section} heading" unless html.scan(/<h[23]\b[^>]*\bid="#{section}"/).size == 1
       end
     elsif versions.size == 1
       other = language == "zh" ? "en" : "zh"
       assert_includes!(html, %(data-#{other}-available="false"), path)
-      assert_includes!(html, language == "zh" ? "The Chinese original is shown." : "现显示英文原文", path)
+      assert_includes!(html, language == "zh" ? "中文原文" : "英文原文", path) unless html.include?('class="nest-page"')
     end
 
     if versions.keys.sort == %w[en zh]

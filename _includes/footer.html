@@ -1,25 +1,10 @@
-{% include base_path %}
-
-{% if site.author.github or site.author.bitbucket or site.atom_feed.hide != true %}
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[site.locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
-    {% endif %}
-    {% if site.author.github %}
-      <li><a href="http://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
-    {% endif %}
-    {% if site.author.bitbucket %}
-      <li><a href="http://bitbucket.org/{{ site.author.bitbucket }}"><i class="fab fa-bitbucket" aria-hidden="true"></i> Bitbucket</a></li>
-    {% endif %}
-    {% if site.atom_feed.hide != true %}
-    <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
-    {% endif %}
+<nav class="page__footer-follow" aria-label="页脚 · Footer">
+  <ul>
+    <li><a data-ui-language-link data-zh-url="{{ '/about/' | relative_url }}" data-en-url="{{ '/en/about/' | relative_url }}" href="{{ '/about/' | relative_url }}"><span data-language-copy="zh">关于</span><span data-language-copy="en">About</span></a></li>
+    <li><a href="{{ '/sitemap/' | relative_url }}"><span data-language-copy="zh">索引</span><span data-language-copy="en">Index</span></a></li>
+    <li><a href="{{ '/tags/' | relative_url }}"><span data-language-copy="zh">主题</span><span data-language-copy="en">Topics</span></a></li>
+    {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>{% endif %}
+    {% if site.atom_feed.hide != true %}<li><a href="{{ site.atom_feed.path | default: '/feed.xml' | relative_url }}"><span data-language-copy="zh">订阅</span><span data-language-copy="en">Feed</span></a></li>{% endif %}
   </ul>
-</div>
-{% endif %}
-
-<div class="page__footer-copyright">
-  &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}. {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a>.<br />
-  Site last updated {{ "now" | date: '%Y-%m-%d' }}
-</div>
+</nav>
+<div class="page__footer-copyright">&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }} · <a href="https://jekyllrb.com/" rel="nofollow">Jekyll</a></div>

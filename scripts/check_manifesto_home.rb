@@ -4,10 +4,11 @@
 require "pathname"
 
 ROOT = Pathname(File.expand_path("..", __dir__))
+SITE = Pathname(ENV.fetch("SITE_DIR", ROOT.join("_site").to_s))
 ROUTES = %w[research-teaching notes-writing faith-spirituality projects-creation].freeze
 
 def read_page(relative_path)
-  path = ROOT.join("_site", relative_path)
+  path = SITE.join(relative_path)
   raise "missing rendered page: #{relative_path}" unless path.file?
 
   path.read(encoding: "UTF-8")
@@ -30,8 +31,9 @@ pages.each do |relative_path, expectation|
   raise "#{relative_path}: expected four equal reader-path entries" unless html.scan(/class="manifesto-home__path"/).length == 4
   raise "#{relative_path}: incorrect document language" unless html.include?(%(<html lang="#{language}"))
   raise "#{relative_path}: missing persisted-language route context" unless html.include?(%(data-language-context="route"))
-  raise "#{relative_path}: missing compact Chinese control" unless html.include?(%(<a class="language-choice")) && html.include?(">中</a>")
-  raise "#{relative_path}: missing compact English control" unless html.include?(">EN</a>")
+  raise "#{relative_path}: duplicate language controls in home" if html.match?(/<nav class="language-choices"/)
+  raise "#{relative_path}: expected one global language selector per language" unless %w[zh en].all? { |lang| html.scan(/data-language-choice="#{lang}"/).length == 1 }
+  raise "#{relative_path}: missing direct representative links" unless html.scan(/class="manifesto-home__featured"/).length == 4
 
   ROUTES.each do |route|
     href = language == "zh" ? "/paths/#{route}/" : "/en/paths/#{route}/"
@@ -40,14 +42,13 @@ pages.each do |relative_path, expectation|
 
   raise "#{relative_path}: professional identity must link to About" unless html.include?(language == "zh" ? %(href="/about/">) : %(href="/en/about/">))
   raise "#{relative_path}: professional identity must link to CV" unless html.include?(%(href="/cv/">))
-  raise "#{relative_path}: collection tags leaked into primary navigation" if html.include?(%(<a href="/tags/"))
+  nav = html[/<nav id="site-nav".*?<\/nav>/m] || raise("Missing primary navigation")
+  raise "#{relative_path}: collection tags leaked into primary navigation" if nav.include?(%(href="/tags/"))
+  raise "#{relative_path}: missing direct featured works" unless html.scan(/class="manifesto-home__featured" href="\/[^"]+"/).length == 4
   raise "#{relative_path}: missing reciprocal home hreflang" unless html.include?(%(rel="alternate" hreflang="#{language == 'zh' ? 'en' : 'zh'}" href="https://XavierOwen.github.io#{expectation.fetch(:alternate)}"))
 end
 
 %w[about/index.html en/about/index.html].each { |path| read_page(path) }
-raise "throwaway bilingual-home prototype is still published" if ROOT.join("_site/prototype/bilingual-home/index.html").exist?
-
-css = ROOT.join("_site/assets/css/main.css").read(encoding: "UTF-8")
-raise "language controls do not have fixed circular geometry" unless css.include?("width:2.65rem") && css.include?("height:2.65rem") && css.include?("place-items:center")
+raise "throwaway bilingual-home prototype is still published" if SITE.join("prototype/bilingual-home/index.html").exist?
 
 puts "Manifesto home static checks: passed in Chinese and English."

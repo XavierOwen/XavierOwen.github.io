@@ -1,0 +1,9 @@
+{% if page.citation or page.paperurl or page.slidesurl or page.bibtexurl or page.link %}
+  <aside class="publication-resources">
+    {% if page.citation %}<p><span data-language-copy="zh">建议引用：</span><span data-language-copy="en">Recommended citation: </span>{{ page.citation }}</p>{% endif %}
+    {% if page.paperurl %}<a href="{{ page.paperurl }}"><span data-language-copy="zh">下载论文</span><span data-language-copy="en">Download paper</span></a>{% endif %}
+    {% if page.slidesurl %}<a href="{{ page.slidesurl }}"><span data-language-copy="zh">下载讲稿</span><span data-language-copy="en">Download slides</span></a>{% endif %}
+    {% if page.bibtexurl %}<a href="{{ page.bibtexurl }}">BibTeX</a>{% endif %}
+    {% if page.link %}<a href="{{ page.link }}"><span data-language-copy="zh">查看原文</span><span data-language-copy="en">Direct link</span></a>{% endif %}
+  </aside>
+{% endif %}

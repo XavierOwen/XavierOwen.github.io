@@ -6,7 +6,12 @@
   {% assign version = item.versions[item.original_language] %}
   {% assign is_fallback = true %}
 {% endunless %}
-<article class="reader-path__item" data-content-id="{{ item.content_id }}" data-date="{{ item.date }}">
+<article class="reader-path__item" id="work-{{ item.content_id }}" data-content-id="{{ item.content_id }}" data-date="{{ item.date }}">
+  {% assign thumbnail = site.data.reader_paths.project_thumbnails[item.content_id] %}
+  {% if page.reader_path == 'projects-creation' and thumbnail %}
+    {% include base_path %}
+    <img class="reader-path__thumbnail" src="{{ thumbnail | relative_url }}?v={{ asset_version }}" alt="" loading="lazy" width="120" height="90">
+  {% endif %}
   <div class="reader-path__item-meta">
     <time datetime="{{ item.date }}">{{ item.date }}</time>
     {% if version.language_sections %}

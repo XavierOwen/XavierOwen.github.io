@@ -22,7 +22,7 @@ language_sections:
   en: English
 ---
 
-配乐 · F.I.R.飞儿乐团 · 荆棘里的花
+参考背景音乐 · F.I.R.飞儿乐团 · 荆棘里的花
 {: .small}
 
 ## 中文
@@ -42,11 +42,15 @@ language_sections:
 大地温和溪水潺潺\
 愁苦等待恐花睡去\
 何时花开何时花开
+{: #when-will-you-bloom}
 
 点点泪花沉沉睡去\
 夜空燃尽太阳升起\
 花自开来冲破荆棘\
 我似孩童终得至宝
+
+[第七次祷告]({% link _notes/我曾七次鄙视自己的灵魂改写.md %}#seventh-prayer)的末句：「行至谷中，百合花开。」
+{: .small .verse-echo}
 
 ## English · Flower in the Thorns
 {: #en lang="en"}

@@ -41,7 +41,7 @@ Authored Markdown + front matter
 | Article layout | page front matter and rendered Markdown | `_layouts/single.html` | article-page rendering |
 | Backlinks | generated Content ID references | `_includes/backlinks.html` reads the content graph | captured output in `single.html` |
 | Wiki links | `[[Title]]` / `[[Label::URL]]` in rendered content | `assets/js/wiki-links.js` resolves the generated alias index | browser enhancement after render |
-| Article navigation | headings plus `toc: true` | Jekyll TOC include and `toc-scrollspy.js` | generated `.toc__left` links |
+| Article navigation | headings plus `toc: true` or `language_sections` | `article-toc.html` and `toc-scrollspy.js` | one list of native fragment links for desktop and mobile |
 | Publication gate | `npm run verify:site` | `.github/workflows/pages.yml` | verified `_site` artifact before Pages deployment |
 | Family planner | Projects metadata plus `_data/nest-plan.yml` | `nest.html`, `nest-planner.html`, local CSS and modules | public guidance with encrypted browser-local records |
 
@@ -55,6 +55,11 @@ For a work written in both languages on one page, set `toc: true` and
 two section headings the IDs `#zh` and `#en` (see `_notes/flower-in-the-thorns.md`).
 Use specific link labels such as “English poem” when only part of the work
 is bilingual. Separate reviewed translations still use paired documents.
+The masthead changes the UI, not the article fragment. Keep article sections
+in reading order; the TOC uses the headings themselves. Only paired route
+pages redirect on language selection. The standalone planner retains its
+own controls. Topic paths preserve case; the tag generator provides aliases
+for older lowercase links on case-sensitive hosts.
 
 The family planner is a standalone interactive tool. Its dedicated layout
 retains content discovery metadata while excluding the article layout's remote

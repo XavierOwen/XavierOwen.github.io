@@ -1,0 +1,27 @@
+{% if page.content_id %}
+  {% assign path_key = page.reader_paths | first %}
+  {% assign path_info = site.data.reader_paths.paths[path_key] %}
+  <footer class="article-footer">
+    {% if path_info %}
+      <a data-reading-return="{{ page.content_id }}" data-ui-language-link href="{{ '/paths/' | append: path_key | append: '/' | relative_url }}"
+         data-zh-url="{{ '/paths/' | append: path_key | append: '/' | relative_url }}"
+         data-en-url="{{ '/en/paths/' | append: path_key | append: '/' | relative_url }}">
+        ← <span data-language-copy="zh">{{ path_info.label_zh }}</span><span data-language-copy="en">{{ path_info.label_en }}</span>
+      </a>
+    {% endif %}
+    {% if page.share %}
+      <button type="button" data-copy-link hidden><span data-language-copy="zh">复制链接</span><span data-language-copy="en">Copy link</span></button>
+      <span role="status" class="article-footer__status"></span>
+    {% endif %}
+  </footer>
+{% else %}
+  {% include page__taxonomy.html %}
+  {% if page.share %}{% include social-share.html %}{% endif %}
+  {% include post_pagination.html %}
+  {% if page.id and page.related and site.related_posts.size > 0 %}
+    <div class="page__related">
+      <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
+      <div class="grid__wrapper">{% for post in site.related_posts limit:4 %}{% include archive-single.html type="grid" %}{% endfor %}</div>
+    </div>
+  {% endif %}
+{% endif %}
