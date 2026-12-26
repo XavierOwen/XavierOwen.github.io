@@ -49,6 +49,20 @@ INDEX.fetch("items").each do |item|
     assert_includes!(html, ">中</a>", path)
     assert_includes!(html, ">EN</a>", path)
 
+    if version["language_sections"]
+      assert_includes!(html, "data-language-sections", path)
+      raise "#{path}: bilingual work shows a missing-translation notice" if html.match?(/<p [^>]*data-language-fallback/)
+      %w[zh en].each do |section|
+        label = version.fetch("language_sections").fetch(section)
+        assert_includes!(html, %(href="##{section}">#{CGI.escapeHTML(label)}</a>), path)
+        raise "#{path}: missing or duplicate ##{section} heading" unless html.scan(/<h[23]\b[^>]*\bid="#{section}"/).size == 1
+      end
+    elsif versions.size == 1
+      other = language == "zh" ? "en" : "zh"
+      assert_includes!(html, %(data-#{other}-available="false"), path)
+      assert_includes!(html, language == "zh" ? "The Chinese original is shown." : "现显示英文原文", path)
+    end
+
     if versions.keys.sort == %w[en zh]
       %w[zh en].each do |alternate_language|
         alternate_url = versions.fetch(alternate_language).fetch("url")
@@ -62,17 +76,5 @@ INDEX.fetch("items").each do |item|
     end
   end
 end
-
-chinese_only = INDEX.fetch("items").find { |item| item.fetch("versions").keys == ["zh"] }
-english_only = INDEX.fetch("items").find { |item| item.fetch("versions").keys == ["en"] }
-raise "fixture corpus needs a Chinese-only article" unless chinese_only
-raise "fixture corpus needs an English-only article" unless english_only
-
-chinese_html = rendered_file(chinese_only.dig("versions", "zh", "url")).read(encoding: "UTF-8")
-english_html = rendered_file(english_only.dig("versions", "en", "url")).read(encoding: "UTF-8")
-assert_includes!(chinese_html, %(data-en-available="false"), "Chinese fallback contract")
-assert_includes!(chinese_html, "The Chinese original is shown.", "English UI fallback copy")
-assert_includes!(english_html, %(data-zh-available="false"), "English fallback contract")
-assert_includes!(english_html, "现显示英文原文", "Chinese UI fallback copy")
 
 puts "Bilingual article static checks: passed for #{INDEX.fetch('items').length} conceptual items."

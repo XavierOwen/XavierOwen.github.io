@@ -50,6 +50,12 @@ small, stable interface (Markdown and front matter), while display complexity
 stays in the module that owns it. For example, article pages should invoke a
 single backlink module rather than each reimplementing detection logic.
 
+For a work written in both languages on one page, set `toc: true` and
+`language_sections: { zh: 中文, en: English }` in its front matter. Give the
+two section headings the IDs `#zh` and `#en` (see `_notes/flower-in-the-thorns.md`).
+Use specific link labels such as “English poem” when only part of the work
+is bilingual. Separate reviewed translations still use paired documents.
+
 The family planner is a standalone interactive tool. Its dedicated layout
 retains content discovery metadata while excluding the article layout's remote
 scripts. Personal records never enter Jekyll data or the generated content

@@ -12,6 +12,14 @@
   {% assign original_version = language_item.versions[language_item.original_language] %}
   {% assign zh_url = zh_version.url | default: original_version.url %}
   {% assign en_url = en_version.url | default: original_version.url %}
+  {% if page.language_sections %}
+  {% comment %}A bilingual original has one canonical page. Its sections need not be translations of one another.{% endcomment %}
+  <aside class="article-language" aria-label="本文语言 · Article languages"
+         data-language-context="article" data-language-current="{{ page.language }}"
+         data-language-sections data-zh-url="#zh" data-en-url="#en">
+    {% include article-sections.html labels=page.language_sections %}
+  </aside>
+  {% else %}
   <aside class="article-language"
          aria-label="Article language"
          data-language-context="article"
@@ -30,4 +38,5 @@
       <span data-language-copy="en">This work does not yet have an author-reviewed English version. The Chinese original is shown.</span>
     </p>
   </aside>
+  {% endif %}
 {% endif %}

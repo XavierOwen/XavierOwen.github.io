@@ -38,6 +38,23 @@
   border-bottom: 1px solid var(--global-border-color);
 }
 
+.article-sections {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  font: 600 0.88rem/1.5 $sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+
+  a {
+    padding: 0.35rem 0;
+    color: var(--global-link-color);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+}
+
 .article-language__fallback {
   max-width: 34rem;
   margin: 0;

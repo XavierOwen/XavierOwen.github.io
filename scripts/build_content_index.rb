@@ -65,6 +65,7 @@ class ContentIndexBuilder
       "language" => language,
       "title" => data["title"] || data.fetch("title_#{language}"),
       "summary" => data.fetch("summary_#{language}"),
+      "language_sections" => data["language_sections"],
       "url" => public_url(document),
       "date" => data["date"]&.to_s,
       "collection" => document.collection,

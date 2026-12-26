@@ -59,6 +59,15 @@
   line-height: 1.55;
 }
 
+.reader-path__tag {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.35rem 0;
+  color: inherit;
+  font-size: 0.9rem;
+  text-underline-offset: 0.22em;
+}
+
 .reader-path__section {
   padding-top: 3rem;
 }
@@ -123,6 +132,11 @@
   flex-direction: column;
   gap: 0.45rem;
   color: var(--global-text-color-light);
+
+  .article-sections {
+    gap: 0 0.7rem;
+    font-size: 0.8rem;
+  }
 }
 
 .reader-path__fallback {
@@ -155,6 +169,8 @@
 
   .reader-path__item-meta {
     flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 1rem;
     align-items: center;
     margin-bottom: 0.8rem;
   }

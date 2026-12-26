@@ -28,6 +28,8 @@ paths:
   notes-writing:
     label_zh: "笔记与写作"
     label_en: "Notes & Writing"
+    featured_tag: "公众号文章"
+    featured_tag_en: "WeChat essays and poems"
     eyebrow_zh: "在记录中辨认思想的形状"
     eyebrow_en: "Giving thought a shape through writing"
     description_zh: "学习笔记、读书摘录、诗歌与译写在这里相遇；它们保存思想生成时的纹理。"

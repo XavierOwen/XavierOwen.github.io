@@ -37,6 +37,9 @@ layout: default
     <p class="reader-path__eyebrow">{% if page.ui_language == "zh" %}{{ path.eyebrow_zh }}{% else %}{{ path.eyebrow_en }}{% endif %}</p>
     <h1>{% if page.ui_language == "zh" %}{{ path.label_zh }}{% else %}{{ path.label_en }}{% endif %}</h1>
     <p class="reader-path__description">{% if page.ui_language == "zh" %}{{ path.description_zh }}{% else %}{{ path.description_en }}{% endif %}</p>
+    {% if path.featured_tag %}
+      <a class="reader-path__tag" href="{{ site.tag_archive.path | append: path.featured_tag | append: '/' | relative_url }}">{% if page.ui_language == "zh" %}{{ path.featured_tag }}{% else %}{{ path.featured_tag_en }}{% endif %} →</a>
+    {% endif %}
   </header>
 
   {% if page.archive %}

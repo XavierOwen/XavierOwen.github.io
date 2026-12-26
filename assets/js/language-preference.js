@@ -109,7 +109,8 @@
       fallback.hidden = !needsFallback(contextType, currentLanguage, language, target.available);
     }
 
-    if (!allowRedirect || !needsRedirect(currentLanguage, language, target.available, target.url)) {
+    // Keep the reader's deep link when both languages are sections of one work.
+    if (context.hasAttribute("data-language-sections") || !allowRedirect || !needsRedirect(currentLanguage, language, target.available, target.url)) {
       return false;
     }
 
@@ -186,10 +187,10 @@
 
         const target = languageTarget(context.dataset, language);
         const currentLanguage = normalizeLanguage(context.dataset.languageCurrent);
-        if (!target.available || currentLanguage === language) {
+        if (!context.hasAttribute("data-language-sections") && (!target.available || currentLanguage === language)) {
           event.preventDefault();
-          updateContext(context, language, windowObject, false);
         }
+        updateContext(context, language, windowObject, false);
         announceLanguage(documentObject, language, "stored");
       });
     });

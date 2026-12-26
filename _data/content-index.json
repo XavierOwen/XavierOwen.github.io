@@ -2,6 +2,43 @@
   "schema_version": 1,
   "items": [
     {
+      "content_id": "a-riddle-for-my-love",
+      "date": "2025-05-21",
+      "original_language": "zh",
+      "reader_paths": [
+        "notes-writing"
+      ],
+      "representative_paths": [],
+      "aliases": [
+        "A Riddle for My Love",
+        "写给爱人，的字谜"
+      ],
+      "titles": {
+        "zh": "写给爱人，的字谜",
+        "en": "A Riddle for My Love"
+      },
+      "summaries": {
+        "zh": "四句藏着名字的诗，一封仙鸟捎来的信，和四章从零写起的英文短篇。谜底在篇末。",
+        "en": "A name hidden in four lines of Chinese verse, a letter carried by a bird, and four English chapters about Zero and Love. The answer comes last."
+      },
+      "versions": {
+        "zh": {
+          "language": "zh",
+          "title": "写给爱人，的字谜",
+          "summary": "四句藏着名字的诗，一封仙鸟捎来的信，和四章从零写起的英文短篇。谜底在篇末。",
+          "language_sections": {
+            "zh": "中文篇",
+            "en": "English chapters"
+          },
+          "url": "/notes/a-riddle-for-my-love/",
+          "date": "2025-05-21",
+          "collection": "notes",
+          "source_path": "_notes/a-riddle-for-my-love.md"
+        }
+      },
+      "backlinks": []
+    },
+    {
       "content_id": "active-learning-manifold-gp-regression",
       "date": "2025-06-26",
       "original_language": "en",
@@ -139,6 +176,39 @@
           "date": "2026-10-05",
           "collection": "projects",
           "source_path": "_projects/ash-promise-demo.md"
+        }
+      },
+      "backlinks": []
+    },
+    {
+      "content_id": "birthday-gift",
+      "date": "2024-09-28",
+      "original_language": "zh",
+      "reader_paths": [
+        "notes-writing"
+      ],
+      "representative_paths": [],
+      "aliases": [
+        "A Birthday Gift in Ink",
+        "寿礼图"
+      ],
+      "titles": {
+        "zh": "寿礼图",
+        "en": "A Birthday Gift in Ink"
+      },
+      "summaries": {
+        "zh": "莲池边，伞下人。一幅寿礼图，一段青受伞的来历，和几行祝寿的诗。",
+        "en": "A birthday drawing, a tale about the umbrella by the lotus pond, and a blessing in verse."
+      },
+      "versions": {
+        "zh": {
+          "language": "zh",
+          "title": "寿礼图",
+          "summary": "莲池边，伞下人。一幅寿礼图，一段青受伞的来历，和几行祝寿的诗。",
+          "url": "/notes/birthday-gift/",
+          "date": "2024-09-28",
+          "collection": "notes",
+          "source_path": "_notes/birthday-gift.md"
         }
       },
       "backlinks": []
@@ -448,6 +518,45 @@
       "backlinks": []
     },
     {
+      "content_id": "flower-in-the-thorns",
+      "date": "2025-08-08",
+      "original_language": "zh",
+      "reader_paths": [
+        "notes-writing"
+      ],
+      "representative_paths": [
+        "notes-writing"
+      ],
+      "aliases": [
+        "Flower in the Thorns",
+        "荆棘丛中花"
+      ],
+      "titles": {
+        "zh": "荆棘丛中花",
+        "en": "Flower in the Thorns"
+      },
+      "summaries": {
+        "zh": "清晨在雾里发现一朵花，迟疑、回望，等到天色再亮。中英两首诗写同一场等候。",
+        "en": "A flower glimpsed in the morning mist, the fear of reaching for it, and the long wait for dawn, in Chinese and English verse."
+      },
+      "versions": {
+        "zh": {
+          "language": "zh",
+          "title": "荆棘丛中花",
+          "summary": "清晨在雾里发现一朵花，迟疑、回望，等到天色再亮。中英两首诗写同一场等候。",
+          "language_sections": {
+            "zh": "中文",
+            "en": "English"
+          },
+          "url": "/notes/flower-in-the-thorns/",
+          "date": "2025-08-08",
+          "collection": "notes",
+          "source_path": "_notes/flower-in-the-thorns.md"
+        }
+      },
+      "backlinks": []
+    },
+    {
       "content_id": "gaussian-process-regression-thesis",
       "date": "2025-08-01",
       "original_language": "en",
@@ -549,6 +658,42 @@
           "date": "2025-08-23",
           "collection": "notes",
           "source_path": "_notes/Hello Algorithm笔记.md"
+        }
+      },
+      "backlinks": []
+    },
+    {
+      "content_id": "into-the-tigers-den",
+      "date": "2026-01-13",
+      "original_language": "zh",
+      "reader_paths": [
+        "faith-spirituality",
+        "notes-writing"
+      ],
+      "representative_paths": [
+        "notes-writing"
+      ],
+      "aliases": [
+        "How Can You Catch a Tiger Cub Without Entering Its Den?",
+        "不入虎穴，焉得虎子"
+      ],
+      "titles": {
+        "zh": "不入虎穴，焉得虎子",
+        "en": "How Can You Catch a Tiger Cub Without Entering Its Den?"
+      },
+      "summaries": {
+        "zh": "读熊十力《心书》，从少年脚下的一根枯草，想到画布与颜料、真与幻，以及道成肉身。",
+        "en": "A blade of dry grass in Xiong Shili’s Xinshu prompts a reflection on canvas and paint, reality and illusion, and the Incarnation."
+      },
+      "versions": {
+        "zh": {
+          "language": "zh",
+          "title": "不入虎穴，焉得虎子",
+          "summary": "读熊十力《心书》，从少年脚下的一根枯草，想到画布与颜料、真与幻，以及道成肉身。",
+          "url": "/notes/into-the-tigers-den/",
+          "date": "2026-01-13",
+          "collection": "notes",
+          "source_path": "_notes/into-the-tigers-den.md"
         }
       },
       "backlinks": []
@@ -1033,6 +1178,45 @@
       "backlinks": []
     },
     {
+      "content_id": "road-to-gehenna",
+      "date": "2025-05-19",
+      "original_language": "zh",
+      "reader_paths": [
+        "notes-writing"
+      ],
+      "representative_paths": [
+        "notes-writing"
+      ],
+      "aliases": [
+        "What Does “The Road to the Yellow Springs” Mean?",
+        "翻译翻译，什么叫黄泉路"
+      ],
+      "titles": {
+        "zh": "翻译翻译，什么叫黄泉路",
+        "en": "What Does “The Road to the Yellow Springs” Mean?"
+      },
+      "summaries": {
+        "zh": "把新耶路撒冷译作新长安，把乐园译作桃花源。《塔罗斯的法则》外传的四种结局，附英文原文。",
+        "en": "Four endings from The Talos Principle: Road to Gehenna, retold in Chinese with a new Chang’an and a Peach Blossom Spring alongside the English text."
+      },
+      "versions": {
+        "zh": {
+          "language": "zh",
+          "title": "翻译翻译，什么叫黄泉路",
+          "summary": "把新耶路撒冷译作新长安，把乐园译作桃花源。《塔罗斯的法则》外传的四种结局，附英文原文。",
+          "language_sections": {
+            "zh": "中文译文",
+            "en": "English original"
+          },
+          "url": "/notes/road-to-gehenna/",
+          "date": "2025-05-19",
+          "collection": "notes",
+          "source_path": "_notes/road-to-gehenna.md"
+        }
+      },
+      "backlinks": []
+    },
+    {
       "content_id": "scraper-church-affairs",
       "date": "2025-08-25",
       "original_language": "zh",
@@ -1245,6 +1429,46 @@
       "backlinks": []
     },
     {
+      "content_id": "self-denial-and-self-mastery",
+      "date": "2025-11-22",
+      "original_language": "zh",
+      "reader_paths": [
+        "faith-spirituality",
+        "notes-writing"
+      ],
+      "representative_paths": [
+        "faith-spirituality"
+      ],
+      "aliases": [
+        "Self-Denial as Self-Mastery",
+        "舍己乃是自勝"
+      ],
+      "titles": {
+        "zh": "舍己乃是自勝",
+        "en": "Self-Denial as Self-Mastery"
+      },
+      "summaries": {
+        "zh": "从《怪兽电力公司》里苏利文放下吓人的本领，谈反求诸己与舍己。篇末附中英双语《舍己歌》。",
+        "en": "What does Sulley give up when he learns to make children laugh? A reflection on self-mastery, closing with a poem in Chinese and English."
+      },
+      "versions": {
+        "zh": {
+          "language": "zh",
+          "title": "舍己乃是自勝",
+          "summary": "从《怪兽电力公司》里苏利文放下吓人的本领，谈反求诸己与舍己。篇末附中英双语《舍己歌》。",
+          "language_sections": {
+            "zh": "中文正文",
+            "en": "English poem"
+          },
+          "url": "/notes/self-denial-and-self-mastery/",
+          "date": "2025-11-22",
+          "collection": "notes",
+          "source_path": "_notes/self-denial-and-self-mastery.md"
+        }
+      },
+      "backlinks": []
+    },
+    {
       "content_id": "self-portrait-art",
       "date": "2019-08-25",
       "original_language": "en",
@@ -1305,6 +1529,10 @@
           "language": "zh",
           "title": "我曾七次鄙视自己的灵魂 改编",
           "summary": "在纪伯伦原诗及译文基础上，对灵魂、自欺与舍己主题所作的诗性改写。",
+          "language_sections": {
+            "zh": "中文译文",
+            "en": "English original"
+          },
           "url": "/note/我曾七次鄙视自己的灵魂",
           "date": "2025-09-21",
           "collection": "notes",
@@ -1554,6 +1782,39 @@
       "backlinks": []
     },
     {
+      "content_id": "thinking-of-you",
+      "date": "2025-02-14",
+      "original_language": "zh",
+      "reader_paths": [
+        "notes-writing"
+      ],
+      "representative_paths": [],
+      "aliases": [
+        "A Rhapsody of Longing",
+        "念君赋"
+      ],
+      "titles": {
+        "zh": "念君赋",
+        "en": "A Rhapsody of Longing"
+      },
+      "summaries": {
+        "zh": "从共撑一柄竹伞写到各隔山海，借上弦月、素琴与红豆寄相思。",
+        "en": "A shared bamboo umbrella gives way to seas and mountains between two people. A half moon, a qin and red beans carry the memory."
+      },
+      "versions": {
+        "zh": {
+          "language": "zh",
+          "title": "念君赋",
+          "summary": "从共撑一柄竹伞写到各隔山海，借上弦月、素琴与红豆寄相思。",
+          "url": "/notes/thinking-of-you/",
+          "date": "2025-02-14",
+          "collection": "notes",
+          "source_path": "_notes/thinking-of-you.md"
+        }
+      },
+      "backlinks": []
+    },
+    {
       "content_id": "timothy-epistles-preparation",
       "date": "2025-11-24",
       "original_language": "zh",
@@ -1582,6 +1843,43 @@
           "date": "2025-11-24",
           "collection": "spirits",
           "source_path": "_spirits/提摩太前后书预备.md"
+        }
+      },
+      "backlinks": []
+    },
+    {
+      "content_id": "to-the-midnight",
+      "date": "2025-06-21",
+      "original_language": "en",
+      "reader_paths": [
+        "notes-writing"
+      ],
+      "representative_paths": [],
+      "aliases": [
+        "To the midnight",
+        "致午夜"
+      ],
+      "titles": {
+        "zh": "致午夜",
+        "en": "To the midnight"
+      },
+      "summaries": {
+        "zh": "夜半虚掩的门、低垂的星和没说出口的告别，写成一首中英小诗。",
+        "en": "An English and Chinese poem about a door left ajar, low stars and a goodbye left unsaid."
+      },
+      "versions": {
+        "en": {
+          "language": "en",
+          "title": "To the midnight",
+          "summary": "An English and Chinese poem about a door left ajar, low stars and a goodbye left unsaid.",
+          "language_sections": {
+            "zh": "中文",
+            "en": "English"
+          },
+          "url": "/notes/to-the-midnight/",
+          "date": "2025-06-21",
+          "collection": "notes",
+          "source_path": "_notes/to-the-midnight.md"
         }
       },
       "backlinks": []
