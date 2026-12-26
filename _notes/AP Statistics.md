@@ -462,7 +462,17 @@ _Real scenario to analyze_: Now Consider the commute time data from the [previou
 
 **Calculations:**
 
-1. **Mean**: \\(\bar{x} = \frac{8+10+12+15+18+19+20+21+22+24+25+28+29+31+33+35+40+45+55+60}{20} = \frac{550}{20} = 27.5\\) minutes
+1. **Mean** (minutes):
+
+   <div>
+   \[
+   \begin{aligned}
+   \bar{x} &= \frac{1}{20}(8+10+12+15+18+19+20+21+22+24 \\
+   &\qquad +25+28+29+31+33+35+40+45+55+60) \\
+   &= \frac{550}{20} = 27.5
+   \end{aligned}
+   \]
+   </div>
 
 2. **Median**: The middle value between the 10th and 11th values: \\(\frac{24 + 25}{2} = 24.5\\) minutes
 
@@ -1448,6 +1458,9 @@ _Answer_: Results generalize to all US adults (random sample) **and** we can cla
 4. Possible confounders: exercise habits, diet, education level, genetics (people who drink coffee may also exercise more, eat healthier, etc.)
 
 ---
+
+## Unit 4: Probability
+
 ### Foundations of Probability
 
 #### Outcomes, events, and sample spaces
@@ -2533,8 +2546,18 @@ Test at α = 0.05.
 - Expected for Freshman/Daily: \\(\frac{100 \times 120}{300} = 40\\)
 - All expected counts: Freshman (40, 60), Sophomore (40, 60), Junior/Senior (40, 60)
 - Conditions: Random (assumed), Large Counts (all expected ≥ 5) ✓
-- \\(\chi^2 = \frac{(30-40)^2}{40} + \frac{(70-60)^2}{60} + \frac{(40-40)^2}{40} + \frac{(60-60)^2}{60} + \frac{(50-40)^2}{40} + \frac{(50-60)^2}{60}\\)
-  \\(= 2.5 + 1.667 + 0 + 0 + 2.5 + 1.667 = 8.334\\)
+- Chi-square statistic:
+
+  <div>
+  \[
+  \begin{aligned}
+  \chi^2 &= \frac{(30-40)^2}{40} + \frac{(70-60)^2}{60} \\
+  &\quad + \frac{(40-40)^2}{40} + \frac{(60-60)^2}{60} \\
+  &\quad + \frac{(50-40)^2}{40} + \frac{(50-60)^2}{60} \\
+  &= 2.5 + 1.667 + 0 + 0 + 2.5 + 1.667 = 8.334
+  \end{aligned}
+  \]
+  </div>
 - df = (3-1)(2-1) = 2
 - P-value ≈ 0.015
 - **Conclusion**: Since P-value (0.015) < α (0.05), we reject \\(H_0\\). There is convincing evidence that study habits and class year are not independent.
@@ -2576,15 +2599,34 @@ The χ² distribution theory requires expected counts ≥ 5 for the approximatio
 **8.3**
 - \\(H_0\\): Political affiliation distribution is the same across regions
 - Expected: Region A (45, 35, 20), Region B (45, 35, 20)
-- \\(\chi^2 = \frac{(40-45)^2}{45} + \frac{(30-35)^2}{35} + \frac{(30-20)^2}{20} + \frac{(50-45)^2}{45} + \frac{(40-35)^2}{35} + \frac{(10-20)^2}{20}\\)
-  \\(= 0.556 + 0.714 + 5 + 0.556 + 0.714 + 5 = 12.54\\)
+- Chi-square statistic:
+
+  <div>
+  \[
+  \begin{aligned}
+  \chi^2 &= \frac{(40-45)^2}{45} + \frac{(30-35)^2}{35} + \frac{(30-20)^2}{20} \\
+  &\quad + \frac{(50-45)^2}{45} + \frac{(40-35)^2}{35} + \frac{(10-20)^2}{20} \\
+  &= 0.556 + 0.714 + 5 + 0.556 + 0.714 + 5 = 12.54
+  \end{aligned}
+  \]
+  </div>
 - df = (2-1)(3-1) = 2, P-value ≈ 0.002
 - Reject \\(H_0\\). Evidence distributions differ across regions.
 
 **C8.1**
 - \\(H_0\\): Ratio is 9:3:3:1
 - Expected: 90, 30, 30, 10
-- \\(\chi^2 = \frac{(95-90)^2}{90} + \frac{(28-30)^2}{30} + \frac{(27-30)^2}{30} + \frac{(10-10)^2}{10} = 0.278 + 0.133 + 0.3 + 0 = 0.711\\)
+- Chi-square statistic:
+
+  <div>
+  \[
+  \begin{aligned}
+  \chi^2 &= \frac{(95-90)^2}{90} + \frac{(28-30)^2}{30} \\
+  &\quad + \frac{(27-30)^2}{30} + \frac{(10-10)^2}{10} \\
+  &= 0.278 + 0.133 + 0.3 + 0 = 0.711
+  \end{aligned}
+  \]
+  </div>
 - df = 3, P-value ≈ 0.87
 - Fail to reject \\(H_0\\). Data consistent with 9:3:3:1 model.
 - (No category deviates significantly; all contributions small)

@@ -1,22 +1,18 @@
 ---
 layout: archive
 permalink: /categories/
-title: "Posts by Category"
-author_profile: true
+title: "分类"
+author_profile: false
 ---
 
-{% include base_path %}
-{% assign all_docs = site.posts %}
-{% for collection_name in site.categorized_collections %}
-  {% assign collection = site[collection_name] %}
-  {% assign all_docs = all_docs | concat: collection %}
+{% assign docs = site.posts | concat: site.notes | concat: site.spirits | concat: site.projects | concat: site.publications %}
+{% assign categories = "" | split: "" %}
+{% for doc in docs %}
+  {% if doc.category %}{% assign categories = categories | push: doc.category %}{% endif %}
 {% endfor %}
-{% include group-by-array collection=all_docs field="categories" %}
-
-{% for category in group_names %}
-  {% assign posts = group_items[forloop.index0] %}
-  <h2 id="{{ category | slugify }}" class="archive__subtitle">{{ category }}</h2>
-  {% for post in posts %}
-    {% include archive-single.html %}
-  {% endfor %}
+{% assign categories = categories | uniq | sort_natural %}
+{% for category in categories %}
+  <h2 id="{{ category | slugify }}">{% include category-label.html key=category %}</h2>
+  {% assign entries = docs | where: "category", category | sort: "date" | reverse %}
+  {% for post in entries %}{% include archive-single.html %}{% endfor %}
 {% endfor %}

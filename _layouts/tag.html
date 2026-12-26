@@ -1,24 +1,12 @@
 ---
 layout: archive
-author_profile: true
+author_profile: false
 ---
 
-<div class="archive__navigation">
-  <p><a href="/tags/" class="btn btn--primary btn--small">← View All Tags</a></p>
-</div>
-
-Content tagged with <strong>{{ page.tag }}</strong>. Here you'll find all entries with this tag listed below.
-
-{% include base_path %}
-
-{% assign tagged_posts = site.posts | where: "tags", page.tag %}
-{% assign tagged_notes = site.notes | where: "tags", page.tag %}
-{% assign tagged_spirits = site.spirits | where: "tags", page.tag %}
-{% assign tagged_projects = site.projects | where: "tags", page.tag %}
-
-{% assign all_tagged = tagged_posts | concat: tagged_notes | concat: tagged_spirits | concat: tagged_projects %}
-{% assign sorted_tagged = all_tagged | sort: 'date' | reverse %}
-
-{% for post in sorted_tagged %}
+<p><a href="{{ '/tags/' | relative_url }}">← <span data-language-copy="zh">全部主题</span><span data-language-copy="en">All topics</span></a></p>
+{% assign docs = site.posts | concat: site.notes | concat: site.spirits | concat: site.projects | concat: site.publications %}
+{% assign tagged = docs | where: "tags", page.tag | sort: "date" | reverse %}
+<p>{{ tagged.size }} <span data-language-copy="zh">篇作品</span><span data-language-copy="en">works</span></p>
+{% for post in tagged %}
   {% include archive-single.html %}
 {% endfor %}

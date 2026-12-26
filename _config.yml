@@ -210,6 +210,20 @@ exclude:
   - .github
   - .jekyll-assets-cache
   - .sass-cache
+  # Local research, QA output, prototypes and development documentation are not public assets.
+  - .env
+  - .env.example
+  - AGENTS.md
+  - CONTEXT.md
+  - build
+  - docs
+  - local
+  - musixtex.log
+  - prototype
+  - scripts
+  - docker-compose.yaml
+  - Gemfile.lock
+  - package-lock.json
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor
@@ -221,7 +235,6 @@ exclude:
   - Gruntfile.js
   - gulpfile.js
   - LICENSE
-  - local
   - log
   - node_modules
   - package.json*

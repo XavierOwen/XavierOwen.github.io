@@ -52,6 +52,17 @@
   font-size: $type-size-4;
 }
 
+#main .page__content {
+  pre, .highlight, .table-scroll, mjx-container {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  mjx-container { padding-block: .2em; vertical-align: middle; }
+  // MathJax leaves inline TeX as display:inline, where max-width has no effect.
+  mjx-container:not([display="true"]) { display: inline-block; }
+  mjx-container[display="true"] { text-align: left; }
+}
+
 .page__content {
   h2 {
     padding-bottom: 0.5em;

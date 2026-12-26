@@ -2,6 +2,12 @@
 layout: archive
 title: "Sitemap"
 permalink: /sitemap/
+# Keep old theme demonstration URLs reachable without publishing sample text.
+redirect_from:
+  - /archive-layout-with-content/
+  - /non-menu-page/
+  - /nmp/
+  - /nmp.html
 author_profile: true
 ---
 

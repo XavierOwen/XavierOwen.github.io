@@ -1,0 +1,44 @@
+---
+layout: archive
+title: "主题标签"
+permalink: /tags/
+author_profile: false
+---
+
+{% assign docs = site.posts | concat: site.notes | concat: site.spirits | concat: site.projects | concat: site.publications %}
+{% assign tags = "" | split: "" %}
+{% for doc in docs %}
+  {% if doc.tags %}{% assign tags = tags | concat: doc.tags %}{% endif %}
+{% endfor %}
+{% assign tags = tags | uniq | sort_natural %}
+{% assign popular = "" | split: "" %}
+{% assign remaining = "" | split: "" %}
+{% for tag in tags %}
+  {% assign matches = docs | where: "tags", tag %}
+  {% if matches.size > 1 %}
+    {% assign popular = popular | push: tag %}
+  {% else %}
+    {% assign remaining = remaining | push: tag %}
+  {% endif %}
+{% endfor %}
+
+{% if popular contains "公众号文章" %}
+  {% assign newsletter = docs | where: "tags", "公众号文章" %}
+  <p><a href="{{ site.tag_archive.path | append: '公众号文章/' | relative_url }}">公众号文章 · {{ newsletter.size }} 篇</a></p>
+{% endif %}
+
+{% for group in (1..2) %}
+  {% if group == 1 %}
+    <h2>常用主题</h2>
+    {% assign group_tags = popular %}
+  {% else %}
+    <h2>其他主题</h2>
+    {% assign group_tags = remaining %}
+  {% endif %}
+  <ul class="taxonomy-tags">
+    {% for tag in group_tags %}
+      {% assign matches = docs | where: "tags", tag %}
+      <li><a href="{{ site.tag_archive.path | append: tag | append: '/' | relative_url }}">{{ tag | escape }}</a> <small>({{ matches.size }})</small></li>
+    {% endfor %}
+  </ul>
+{% endfor %}

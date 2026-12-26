@@ -174,8 +174,10 @@
 
 .greedy-nav {
   position: relative;
-  min-width: 250px;
+  min-width: 0;
   background: var(--global-bg-color);
+
+  .navicon { display: block; }
 
   a {
     display: block;
@@ -189,17 +191,21 @@
     }
   }
 
-  button {
+  > button {
     position: absolute;
     height: 2.5rem;
     right: 0;
     padding: 0 0.5rem;
     border: 0;
-    outline: none;
     background-color: var(--global-base-color);
     color: #fff;
     cursor: pointer;
     z-index: 100;
+
+    &:focus-visible {
+      outline: 2px solid var(--global-link-color);
+      outline-offset: 2px;
+    }
   }
 
   .visible-links {
@@ -226,11 +232,14 @@
     }
 
     #theme-toggle {
-      a {
+      a, button {
         width: 25px;
         display: flex;
         justify-content: center;
         cursor: pointer;
+        color: var(--global-masthead-link-color);
+        background: transparent;
+        border: 0;
       }
     }
 
@@ -268,7 +277,10 @@
     padding: 5px;
     border: 1px solid var(--global-border-color);
     border-radius: $border-radius;
-    background: #fff;
+    background: var(--global-bg-color);
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
     box-shadow: 0 0 10px rgba(#000, 0.25);
 
     a {

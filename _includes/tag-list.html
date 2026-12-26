@@ -1,20 +1,10 @@
-{% include base_path %}
-
-{% if site.tag_archive.path %}
-  {% comment %}
-    <!-- Sort alphabetically regardless of case e.g. a B c d E -->
-    <!-- modified from http://www.codeofclimber.ru/2015/sorting-site-tags-in-jekyll/ -->
-  {% endcomment %}
-  {% capture page_tags %}{% for tag in page.tags %}{{ tag | downcase }}#{{ tag }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
-  {% assign tag_hashes = (page_tags | split: ',' | sort:0) %}
-
+{% if page.tags.size > 0 %}
   <p class="page__taxonomy">
-    <span class="page__taxonomy-label"><i class="fa fa-fw fa-tags" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].tags_label | default: "Tags:" }} </span>
+    <span class="page__taxonomy-label"><span data-language-copy="zh">主题</span><span data-language-copy="en">Tags</span></span>
     <span itemprop="keywords">
-    {% for hash in tag_hashes %}
-      {% assign keyValue = hash | split: '#' %}
-      {% capture tag_word %}{{ keyValue[1] | strip_newlines }}{% endcapture %}
-      <a href="{{ site.tag_archive.path | append: tag_word | append: '/' | relative_url }}" class="page__taxonomy-item" rel="tag">{{ tag_word }}</a>{% unless forloop.last %}<span class="sep">, </span>{% endunless %}
+    {% assign tags = page.tags | sort_natural %}
+    {% for tag in tags %}
+      <a href="{{ site.tag_archive.path | append: tag | append: '/' | relative_url }}" class="page__taxonomy-item" rel="tag">{{ tag | escape }}</a>{% unless forloop.last %} · {% endunless %}
     {% endfor %}
     </span>
   </p>

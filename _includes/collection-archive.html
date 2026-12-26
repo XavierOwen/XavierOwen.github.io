@@ -1,0 +1,22 @@
+{% assign entries = site[include.collection] | sort: "date" | reverse %}
+{% assign groups = site[include.categories] %}
+{% assign listed_urls = "" | split: "" %}
+{% for group in groups %}
+  {% assign group_entries = entries | where: "category", group[0] %}
+  {% if group_entries.size > 0 %}
+    {% assign group_key = group[0] %}
+    <h2>{% include category-label.html key=group_key %}</h2>
+    {% for post in group_entries %}
+      {% assign listed_urls = listed_urls | push: post.url %}
+      {% include archive-single.html %}
+    {% endfor %}
+  {% endif %}
+{% endfor %}
+{% assign remaining = "" | split: "" %}
+{% for post in entries %}
+  {% unless listed_urls contains post.url %}{% assign remaining = remaining | push: post %}{% endunless %}
+{% endfor %}
+{% if remaining.size > 0 %}
+  <h2><span data-language-copy="zh">其他作品</span><span data-language-copy="en">Other works</span></h2>
+  {% for post in remaining %}{% include archive-single.html %}{% endfor %}
+{% endif %}

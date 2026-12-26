@@ -5,7 +5,7 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
-        <button aria-label="More navigation"><div class="navicon"></div></button>
+        <button type="button" aria-label="更多栏目 · More navigation"><span class="navicon"></span></button>
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg persist">
             <a href="{% if navigation_language == 'zh' %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}"
@@ -30,7 +30,7 @@
             <a class="masthead__language-choice" href="{{ page.url | relative_url }}" data-language-choice="en" aria-label="Choose English interface">EN</a>
           </li>
           <li id="theme-toggle" class="masthead__menu-item persist tail">
-            <a role="button" aria-label="Toggle color theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></a>
+            <button type="button" aria-label="切换明暗主题 · Toggle color theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i></button>
           </li>
         </ul>
         <ul class="hidden-links hidden"></ul>

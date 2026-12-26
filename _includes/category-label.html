@@ -1,0 +1,6 @@
+{%- assign kind = site.data.article_kinds[include.key] -%}
+{%- if kind -%}
+  <span data-language-copy="zh">{{ kind.zh | escape }}</span><span data-language-copy="en">{{ kind.en | escape }}</span>
+{%- else -%}
+  {{ include.key | escape }}
+{%- endif -%}
