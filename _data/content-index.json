@@ -381,6 +381,41 @@
       "backlinks": []
     },
     {
+      "content_id": "fcitx5-pinyin-macos",
+      "date": "2026-12-27",
+      "original_language": "zh",
+      "reader_paths": [
+        "projects-creation"
+      ],
+      "representative_paths": [
+        "projects-creation"
+      ],
+      "aliases": [
+        "Fcitx5 Pinyin for macOS",
+        "小企鹅拼音 · macOS 本地改进"
+      ],
+      "titles": {
+        "zh": "小企鹅拼音 · macOS 本地改进",
+        "en": "Fcitx5 Pinyin for macOS"
+      },
+      "summaries": {
+        "zh": "基于 Fcitx5 中文插件改进自动记词、简拼排序和键盘笔画筛选，附源码、构建脚本与隔离回归测试。",
+        "en": "A macOS Fcitx5 Pinyin modification for phrase learning, abbreviated input ranking, and keyboard-based stroke filtering, with source, build scripts, and isolated regression tests."
+      },
+      "versions": {
+        "zh": {
+          "language": "zh",
+          "title": "小企鹅拼音 · macOS 本地改进",
+          "summary": "基于 Fcitx5 中文插件改进自动记词、简拼排序和键盘笔画筛选，附源码、构建脚本与隔离回归测试。",
+          "url": "/projects/fcitx5-pinyin-macos/",
+          "date": "2026-12-27",
+          "collection": "projects",
+          "source_path": "_projects/fcitx5-pinyin-macos.md"
+        }
+      },
+      "backlinks": []
+    },
+    {
       "content_id": "finishing-the-course-in-full",
       "date": "2025-09-25",
       "original_language": "zh",
