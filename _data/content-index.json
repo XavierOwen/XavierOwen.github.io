@@ -399,14 +399,14 @@
         "en": "Fcitx5 Pinyin for macOS"
       },
       "summaries": {
-        "zh": "基于 Fcitx5 中文插件改进自动记词、简拼排序和键盘笔画筛选，附源码、构建脚本与隔离回归测试。",
-        "en": "A macOS Fcitx5 Pinyin modification for phrase learning, abbreviated input ranking, and keyboard-based stroke filtering, with source, build scripts, and isolated regression tests."
+        "zh": "基于 Fcitx5 中文插件改进中英标点与引号、自动记词、简拼排序和键盘笔画筛选，附源码、构建脚本与隔离回归测试。",
+        "en": "A macOS Fcitx5 Pinyin modification for punctuation and quote direction, phrase learning, abbreviated Pinyin ranking, and keyboard stroke filtering, with source and isolated regression tests."
       },
       "versions": {
         "zh": {
           "language": "zh",
           "title": "小企鹅拼音 · macOS 本地改进",
-          "summary": "基于 Fcitx5 中文插件改进自动记词、简拼排序和键盘笔画筛选，附源码、构建脚本与隔离回归测试。",
+          "summary": "基于 Fcitx5 中文插件改进中英标点与引号、自动记词、简拼排序和键盘笔画筛选，附源码、构建脚本与隔离回归测试。",
           "url": "/projects/fcitx5-pinyin-macos/",
           "date": "2026-12-27",
           "collection": "projects",

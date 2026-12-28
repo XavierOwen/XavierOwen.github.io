@@ -9,13 +9,13 @@ representative_paths:
 title: 小企鹅拼音 · macOS 本地改进
 title_zh: 小企鹅拼音 · macOS 本地改进
 title_en: Fcitx5 Pinyin for macOS
-summary_zh: 基于 Fcitx5 中文插件改进自动记词、简拼排序和键盘笔画筛选，附源码、构建脚本与隔离回归测试。
-summary_en: A macOS Fcitx5 Pinyin modification for phrase learning, abbreviated input ranking, and keyboard-based stroke filtering, with source, build scripts, and isolated regression tests.
+summary_zh: 基于 Fcitx5 中文插件改进中英标点与引号、自动记词、简拼排序和键盘笔画筛选，附源码、构建脚本与隔离回归测试。
+summary_en: A macOS Fcitx5 Pinyin modification for punctuation and quote direction, phrase learning, abbreviated Pinyin ranking, and keyboard stroke filtering, with source and isolated regression tests.
 collection: projects
 category: software
 permalink: /projects/fcitx5-pinyin-macos/
 date: 2026-12-27
-excerpt: 为 macOS 小企鹅拼音改进词语学习、简拼排序和全键盘选字。
+excerpt: 为 macOS 小企鹅拼音改进中英标点与引号、词语学习、简拼排序和全键盘选字。
 tags: [输入法, macOS, 开源软件]
 toc: true
 author_profile: false
@@ -28,6 +28,14 @@ share: false
 ## 为什么改这个输入法
 
 输入不常见的姓名时，逐字选过一遍，下次输入简拼仍可能要重新翻找。另一个问题出现在候选窗中。输入拼音后，选词、切换单字和笔画筛选需要在几种操作之间切换。我以 Fcitx5 macOS 0.4.2 为目标，修改当前账户使用的拼音插件，保留官方主程序。
+
+## 中英标点与引号
+
+在中文标点模式下，每按一次键输入一个引号。假设光标右边已有句号。输入 `什么叫“`，切到英文输入 `overcomer`，再切回拼音按双引号键，就会在句号前闭合引号，得到 `什么叫“overcomer”。`。也可以在拼音设置中将新引用的样式改为 `「」` 和 `『』`。
+
+小企鹅的中英文切换可以用左 `Shift`，标点由 `Ctrl+.` 单独切换，例如 `，` 和 `,`。在「全角字符」组件中绑定 `Shift+空格` 后，也可以切换字符宽度，例如 `１` 和 `1`。在拼音模式下按 `Ctrl+'` 或 `Ctrl+Shift+'`，可以临时输入半角 `'` 或 `"`，保留当前设置。
+
+混排时，中文句中的英文单词后可接中文逗号，如 `我在用 GitHub，`。英文词句中的 `hello,` 和 `don't` 仍使用半角标点。
 
 ## 自动记词与简拼
 
@@ -54,7 +62,9 @@ share: false
 
 ## 实现方式
 
-拼音插件在 `pinyin.cpp` 中处理学习、候选排序和保存。候选生成由 LibIME 完成，插件读取候选的完整读音，与用户词典和学习索引核对后调整顺序。这样简拼与混拼可以复用引擎已有的匹配能力。
+按下引号键时，`pinyin.cpp` 检查光标左侧当前行的文字，有尚未闭合的引号就输出对应的右引号。应用没有提供周围文字时，插件根据当前输入框内记住的开合状态判断。移动光标后，这个状态可能与实际位置不符。
+
+候选生成由 LibIME 完成。插件读取候选的完整读音，与用户词典和学习索引核对后调整顺序。这样简拼与混拼可以复用引擎已有的匹配能力。
 
 `pinyincandidate.cpp` 让键盘和鼠标共用同一组筛选动作。紧凑候选窗通过辅助文字显示焦点，笔画模式把输入的笔画交给原有筛选逻辑。左右选词则通过 Fcitx 的拼音配置绑定到上一项和下一项。
 
@@ -62,4 +72,4 @@ share: false
 
 仓库包含插件补丁、构建脚本、安装与回退脚本，以及基于 Fcitx 输入上下文的回归测试。构建针对 Apple Silicon 和 Fcitx5 macOS 0.4.2，需先安装对应的官方中文插件。其他版本需要核对接口并重新构建。
 
-隔离测试使用临时词库与独立配置，禁止测试进程联网，并限制其访问个人目录。按键测试覆盖候选移动、笔画连续输入、退格和筛选后的上屏。记词测试覆盖重启、同音词、简拼、混拼、敏感字段和忘词，并加入一万条合成历史检查排序。测试验证引擎接收按键后的行为，macOS 候选窗的实际绘制和各应用中的按键传递仍需真机检查。
+隔离测试使用临时词库与独立配置，禁止测试进程联网，并限制其访问个人目录。公开测试通过 40 项标点检查、36 项按键检查和 33 项记词检查。标点测试覆盖中英切换后的引号方向、混排和缺少周围文字等情况。按键测试覆盖候选移动、笔画连续输入、退格和筛选后的上屏。记词测试覆盖重启、同音词、简拼、混拼、敏感字段和忘词，并加入一万条合成历史检查排序。测试验证引擎收到按键后的行为。VS Code 里的实际输入、各应用中的按键传递和 macOS 候选窗绘制仍需实测。
